@@ -1,86 +1,81 @@
-# 예약 실행 하루 3회화 (2026-12-01)
+# crawl 잡 checkout에 ref: main (2026-12-01)
 
-직전 보고(예약 실행 누락 확인)는 3a30d8a의 이 파일에 있다.
+직전 보고(cron 3회화)는 23d51a4의 이 파일에 있다. 그중 "2. 동시 실행 방지"의 구멍을 막는 후속 조치다. 워크플로 변경은 b40faaa다.
 
 ## 바꾼 것
 
-`.github/workflows/crawl.yml` schedule을 하루 1회에서 **3회**로 늘렸다. 주석에 KST 시각과 배경을 적었다.
+`.github/workflows/crawl.yml`의 crawl 잡 첫 단계만 바꿨다.
 
-| cron (UTC) | KST |
-|---|---|
-| `37 21 * * *` | 06:37 (기존) |
-| `37 1 * * *` | 10:37 (추가) |
-| `37 5 * * *` | 14:37 (추가) |
+```yaml
+      # 2026-12-01: ref 없으면 실행 생성 시점 SHA를 받아, concurrency로 대기하던 실행이 앞 실행의 push(data/·site/)를 못 보고 돌다 rebase 충돌한다(11-27 run 45952748962, site/data.json 등 6파일).
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+```
 
-- 그 밖에는 `docs/NEXT.md`에 "2026-12-01 기록 — 예약 실행 누락과 cron 3회화" 절을 추가하고 머리 줄 날짜를 고쳤다.
-- 수집 로직·필터·메일 내용은 건드리지 않았다. `RUN_GAP_WARN_HOURS = 30`(`sources/notify_mail.py:337`)도 **그대로** 뒀다.
+- 바꾸지 않은 것:
+  - fetch-depth를 포함한 다른 설정, detect·build·deploy 잡
+  - cron, 수집 로직·필터·메일 내용
+  - `RUN_GAP_WARN_HOURS = 30`
+- `docs/NEXT.md`의 "2026-12-01 기록" 절에 후속 항목을 추가했다.
 
-## 먼저 확인한 것
+## 확인 1. `ref: main`으로 깨지는 데가 있는가 → 찾지 못했다
 
-### 1. 커밋 단계가 변경 없을 때 건너뛰는가 → 건너뛴다. 다만 실제로는 매번 변경이 생긴다
+먼저 동작을 확인했다. `ref`를 주면 checkout은 이벤트 SHA가 아니라 **체크아웃 시점의 `refs/heads/main`**을 받는다. build 잡(이미 `ref: main`)의 run 46343832071 로그가 근거다.
 
-- 커밋: `git diff --cached --quiet || git commit -m ...`. 스테이징된 변경이 없으면 커밋하지 않는다. **빈 커밋은 생기지 않는다.**
-- push 루프는 커밋이 없어도 돈다. `git pull --rebase` 후 `git push`를 하고, 보낼 것이 없으면 그대로 성공(exit 0)한다.
-- **그러나 매 실행마다 바뀌는 파일이 있다.** 같은 날 두 번째 실행의 실제 사례로 확인했다. 11/30 17:33 KST에 push 트리거로 crawl이 돌아 커밋 d23fbe7을 만들었다.
-  - `data/ops_state.json`: 실행 시각이 한 줄 추가된다(`"2026-11-30T17:33:41+09:00"`).
-  - `site/data.json`: `meta.generated_at`이 바뀐다.
-  - 그 밖에 `source_cache.json`·`source_health.json`·`EXCLUDED_LOG.md` 등도 바뀌었다.
-- 따라서 하루 3회면 **봇 커밋 "chore: 정책 데이터 갱신"이 하루 최대 3개** 생길 것으로 본다. 빈 커밋은 아니지만 히스토리가 그만큼 는다. 실제 개수는 아직 확인하지 않았다.
-- 봇 push는 `GITHUB_TOKEN`으로 하므로 push 트리거 실행을 다시 만들지 않는다. 지금까지 매일 봇 커밋 뒤에 연쇄 실행이 없었던 것과 같다.
+```
+fetch ... origin +refs/heads/main*:refs/remotes/origin/main* ...
+git checkout --progress --force -B main refs/remotes/origin/main
+git log -1 --format=%H  →  1d63ebf…   (이 실행의 이벤트 SHA는 4e8bda4)
+```
 
-### 2. 동시 실행 방지(concurrency) → 있다. 하지만 줄 선 실행이 낡은 데이터로 도는 구멍이 있다
+로컬 브랜치는 전과 똑같이 `main`(origin/main 추적)이다. ref 없던 crawl 잡도 `-B main refs/remotes/origin/main`이었고, 차이는 받아 오는 커밋뿐이다.
 
-- 워크플로 전체에 다음이 걸려 있다. 따라서 **두 실행이 동시에 수집·쓰기를 하지는 않는다.** 하나가 도는 동안 다른 하나는 대기한다.
-  ```yaml
-  concurrency:
-    group: pages
-    cancel-in-progress: false
+| 단계 | 전제 | 영향 |
+|---|---|---|
+| **이전 data.json 백업** (`cp site/data.json /tmp/pw_prev_data.json`) | 체크아웃된 `site/data.json`이 "지난번에 반영·발송까지 끝난 상태"라는 것 | **오히려 전제에 맞게 된다.** 전에는 대기 실행이 앞 실행 이전의 data.json을 기준으로 삼았다. 그러면 앞 실행이 이미 메일로 보낸 항목을 다시 신규로 볼 수 있었다(sent_log도 같이 낡았으므로). 이제 기준점이 최신이다. |
+| **`git pull --rebase origin main` → push** | 로컬이 `main` 브랜치이고 origin/main 위에 커밋 하나를 올린다는 것 | 그대로 성립한다. 실행 도중(수집 3~4분)에 사용자가 push하는 경우는 전처럼 이 단계가 받는다. 사용자가 같은 데이터 파일을 건드리면 여전히 충돌할 수 있지만, 이번 변경과는 무관하다. |
+| detect 잡 | `github.event.before/after`로 diff | 자기 checkout(fetch-depth 0)을 따로 쓰므로 영향 없다. |
+| push 트리거 crawl (summary_cache 변경 시) | push된 요약 캐시를 읽는다 | 최신 main에는 그 push가 이미 들어 있으므로 영향 없다. |
+| 메일·first_seen·sent_log | 최신 이력을 읽는다 | 대기 실행에서도 최신을 읽는다. 이 부분이 고치려던 것이다. |
+
+변경으로 달라지는 점(깨짐은 아님):
+
+- **워크플로 정의와 코드 버전이 어긋날 수 있다.** 워크플로 YAML은 여전히 이벤트 SHA 기준으로 읽힌다. 코드(`sources/`)는 체크아웃 시점의 main이다. 실행 생성과 시작 사이에 crawl.yml 자체가 바뀌면 옛 YAML로 새 코드를 돌린다. 지금 구조에서 문제가 될 조합은 찾지 못했다.
+- **main 이외 브랜치에서 workflow_dispatch를 하면 이제도 main 코드로 수집한다.** 커밋·push는 원래부터 `origin main` 고정이었다. 지금 그렇게 쓰는 경우는 없다.
+
+## 확인 2. 11-27 중복 메일이 실제로 나갔는가 → 나가지 않았다(로그로 확인)
+
+run 45952748962(`gh run view --log`)에서 본 것:
+
+- crawl 체크아웃: `fetch ... +99389f9…:refs/remotes/origin/main` → `git log -1` = **99389f9**. 이벤트 SHA다.
+- 메일 단계 출력 전체(설정 로그 제외):
   ```
-- 대기 중 실행은 그룹당 하나만 남는다. 더 새 실행이 들어오면 앞서 기다리던 것은 취소된다. 11/27 run 45952589303이 cancelled였던 것이 이 동작이다.
-- **구멍**: crawl 잡의 `actions/checkout@v4`에는 `ref`가 없다. 그래서 실행이 **생성된 시점의 SHA**를 받는다(build 잡은 `ref: main`).
-  - 앞 실행이 끝나기를 기다리던 실행은 앞 실행이 push한 `sent_log.json`·`first_seen.json`·`site/data.json`을 보지 못한다. 낡은 상태에서 수집하고 메일 단계까지 돈 뒤 커밋한다.
-  - 그 뒤 `git pull --rebase`에서 충돌해 실패한다.
-  - **실제로 일어났다**: 11/27 push 실행 45952748962의 `--log-failed`는 다음과 같다.
-    ```
-    CONFLICT (content): Merge conflict in site/data.json
-    error: could not apply 061d9e1... chore: 정책 데이터 갱신 2026-11-27
-    git pull --rebase 실패
-    ##[error]git push 3회 시도 후에도 실패 — origin/main과 충돌했을 가능성. 수동으로 확인 필요
-    ```
-- **판단**: concurrency를 새로 추가할 필요는 없다(이미 있다).
-  - 예약 실행끼리는 4시간 간격이고 1회 실행은 약 4분이다. 그래도 GitHub 지연이 4~8시간으로 들쭉날쭉해서, 두 예약 실행이 몰려 생성되면 위 상황이 생길 수 있다.
-  - 결과는 두 가지다. 기록은 데이터 충돌로 그 실행이 실패하는 것으로 끝나고, 조용한 손상은 없다. 다만 메일은 커밋 **전** 단계라, 낡은 `sent_log`로 판정한 **중복 메일이 나갈 가능성**이 있다(미검증).
-  - 막으려면 crawl 잡 checkout에 `ref: main`을 넣는 방법이 있다. 이번 변경과 섞지 않으려고 **고치지 않았다.** 별도 판단이 필요하다.
+  [tax] 활성 세목 6개: ...
+  [main] 개별 제외 id 2개(설정 파일)
+  [notify_mail] 신규 항목이 없어 메일을 보내지 않습니다.
+  ```
+- 커밋 단계: `pull --rebase` 시점에 origin/main은 `99389f9..85c873c`였다. 앞 실행(45952476291)의 봇 커밋 85c873c를 놓친 것이다. 충돌한 파일은 6개다: `ops_state.json`, `source_cache.json`, `source_health.json`, `EFFECTIVE_DATE_GAPS.md`, `EXCLUDED_LOG.md`, `site/data.json`.
 
-### 3. 1회 실행 시간 → 약 4분(전체), crawl 잡 3.5~4분
+`sent_log.json`의 11-27 기록 대조(`git log -- data/sent_log.json`):
 
-`gh run view <id> --json jobs`로 최근 예약 실행 3건을 확인했다.
+| 커밋 | 시각(KST) | 내용 |
+|---|---|---|
+| 53cc876 | 12:49 | 그날 예약 실행 봇 커밋 |
+| e6588f9 | 14:23 | 감리지적사례 56건 "처리됨" 수동 기록 |
 
-| run | crawl | build | deploy | 전체(시작→종료) |
-|---|---|---|---|---|
-| 46343832071 (11-30) | 3m55s | 6s | 9s | 4m20s |
-| 46216565331 (11-29) | 3m14s | 7s | 13s | 3m44s |
-| 46103155791 (11-28) | 3m36s | 5s | 14s | 4m06s |
-
-- 최근 10건 예약 실행의 전체 시간은 3m44s~4m32s다(`gh run list --event schedule`의 startedAt→updatedAt).
-- 하루 3회면 약 **12~14분/일**, 30일이면 약 6~7시간이다. 잡 단위 분 올림으로 계산하면 1회에 약 6분(crawl 4 + build 1 + deploy 1)이고, 하루 약 18분이다.
-- 저장소가 **public**이라 GitHub 표준 러너 사용 시간은 과금 대상이 아니다. 요금제 한도는 이번에 따로 조회하지 않았다.
+- 둘 다 45952748962가 받은 99389f9에 이미 들어 있었다. 놓친 85c873c는 `sent_log.json`을 바꾸지 않았다(위 6파일에 없다).
+- 따라서 이 실행의 sent_log는 낡지 않았다. 메일 판정 결과도 신규 0건이라 발송하지 않았다.
+- **한계**: 받은편지함은 보지 않았다. "나가지 않았다"는 근거는 실행 로그와 sent_log 이력이다.
 
 ## 검증
 
-- **테스트**: `python -m pytest -q` 결과 **998 passed**(33.8s). 워크플로 변경은 테스트 대상이 아니라 숫자는 그대로다.
-- **YAML 파싱**: `yaml.safe_load`로 읽은 결과가 `schedule = [{'cron': '37 21 * * *'}, {'cron': '37 1 * * *'}, {'cron': '37 5 * * *'}]`다. actionlint는 로컬에 없어 돌리지 않았다.
-- 이 push는 `site/**`·`data/**` 밖의 파일(`.github/`, `docs/`)만 바꾸므로 push 트리거 실행이 생기지 않는다. 수동 실행도 하지 않았다.
+- `python -m pytest -q` → **998 passed**(28.3s).
+- YAML 파싱: crawl 첫 단계가 `{'uses': 'actions/checkout@v4', 'with': {'ref': 'main'}}`다. detect는 `fetch-depth: 0` 그대로, schedule 3개도 그대로다.
+- 이 push는 `.github/`·`docs/`만 바꾸므로 push 트리거 실행이 생기지 않는다. 수동 실행도 하지 않았다.
 
-## 미검증 (다음 예약 실행 후 확인)
+## 미검증 (다음 실행 후 확인)
 
-- 12/02에 세 cron(06:37·10:37·14:37 KST)이 **모두 실행을 생성하는지**. `gh run list --event schedule --limit 5`로 본다.
-- 같은 날 2·3번째 실행이 봇 커밋을 매번 만드는지. 메일이 하루 여러 통으로 나뉘는지.
-- 두 예약 실행이 몰려 생성됐을 때 위 2번 구멍(낡은 checkout → rebase 충돌, 중복 메일)이 실제로 생기는지.
-- `RUN_GAP_WARN_HOURS = 30` 재산정. 일주일(~12/08) 데이터를 모은 뒤 정한다(`docs/NEXT.md`).
-- 12/01 누락 원인은 여전히 모른다.
-
-## 참고: 이 작업 중 생긴 실행
-
-- 12-01 07:53 UTC(**16:53 KST**)에 **workflow_dispatch** 실행 46602081822가 돌아 success로 끝났다. 봇 커밋은 6f3933b다. 이 세션에서 돌린 것이 아니다.
-- 17:06 KST 기준으로 12-01 **schedule** 실행은 여전히 0건이다.
+- 다음 예약 실행 crawl 잡 로그의 `fetch`가 `+refs/heads/main*`이고, `git log -1`이 이벤트 SHA가 아니라 최신 main인지.
+- 두 실행이 실제로 줄 섰을 때 뒤 실행이 충돌 없이 성공하는지. 자연 발생을 기다려야 한다.
+- 직전 보고의 미검증 항목(cron 3개 생성, 하루 커밋 수, `RUN_GAP_WARN_HOURS` 재산정)은 그대로 남아 있다.
