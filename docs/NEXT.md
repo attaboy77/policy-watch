@@ -23,9 +23,21 @@
   - **동시 실행**: 워크플로 전체에 `concurrency: pages`(`cancel-in-progress: false`)가 있어 동시에 돌지는 않고 줄을 선다.
     - 다만 crawl 잡의 checkout이 이벤트 SHA를 쓴다(`ref: main` 아님). 그래서 줄 서 있던 실행이 앞 실행이 push한 데이터를 못 보고 낡은 데이터로 돌 수 있다. 그러면 rebase 충돌로 실패할 수 있다.
     - 11/27 push 실행 45952748962 실패가 바로 이 경우였다(`site/data.json` 충돌).
-    - 예약 실행끼리는 4시간 간격이지만 지연이 4~8시간이라 겹칠 수 있다. **고치지 않았다**(별도 판단).
+    - 예약 실행끼리는 4시간 간격이지만 지연이 4~8시간이라 겹칠 수 있다. → **같은 날 후속 조치로 해결**(아래 "crawl checkout에 ref: main").
   - **cron 3개 문법**: 로컬 YAML 파싱만 했다. 실제로 세 시각 모두 생성되는지는 12/02 예약 실행으로 확인할 것(`gh run list --event schedule`).
   - **11/27 과제(수집 시각 지연 12월 재측정)와의 관계**: 이제 하루 첫 실행이 06:37분의 것인지 10:37분의 것인지 섞인다. 재측정할 때는 어느 cron에서 생긴 실행인지 구분해서 봐야 한다. `gh run list`에는 cron 구분이 보이지 않아 생성 시각으로 가려야 한다.
+- **후속 — crawl checkout에 `ref: main`**
+  - **원인**: crawl 잡의 `actions/checkout@v4`에 `ref`가 없어 실행이 **생성 시점 SHA**를 받았다. concurrency로 줄 서 있던 실행은 앞 실행이 push한 `data/`·`site/`를 못 본 채 수집·메일·커밋을 했다. 그 뒤 `git pull --rebase`에서 충돌했다.
+  - **실제 사례**: 11-27 run 45952748962.
+    - 이벤트 SHA 99389f9를 체크아웃했는데, 그사이 origin/main은 앞 실행의 봇 커밋 85c873c까지 가 있었다.
+    - `ops_state.json`·`source_cache.json`·`source_health.json`·`EFFECTIVE_DATE_GAPS.md`·`EXCLUDED_LOG.md`·`site/data.json` 6파일이 충돌했고, 3회 재시도 후 실패했다.
+  - **조치**: build 잡과 같이 `with: ref: main`을 넣었다(주석 한 줄 포함). fetch-depth 등 다른 설정은 그대로다.
+    - build 잡 로그(run 46343832071)로 확인했다. `ref: main`이면 체크아웃 시점의 최신 main(봇 커밋 1d63ebf)을 받는다. 로컬 브랜치도 전과 같이 `main`(origin/main 추적)이다.
+  - **중복 메일 여부(11-27)**: **나가지 않았다(로그로 확인)**.
+    - 45952748962의 메일 단계 출력은 `[notify_mail] 신규 항목이 없어 메일을 보내지 않습니다.` 한 줄뿐이었다.
+    - 11-27 `sent_log.json` 변경은 53cc876(예약 실행)과 e6588f9(감리지적사례 56건 수동 기록) 둘뿐이다. 둘 다 이 실행이 받은 99389f9에 이미 들어 있었다. 놓친 85c873c는 sent_log를 바꾸지 않았다.
+    - 받은편지함 자체는 보지 않았다.
+  - **미검증**: 다음 예약 실행에서 crawl 잡 로그의 `git log -1` SHA가 이벤트 SHA가 아니라 최신 main인지. 실제로 두 실행이 줄 섰을 때 뒤 실행이 성공하는지.
 
 ## 2026-11-28 기록 — SUMMARY_SYSTEM_PROMPT impact 규칙 통일 (해결)
 
