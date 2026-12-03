@@ -42,6 +42,70 @@
     "2026-12-02T17:06:34+09:00",
     "2026-12-03T02:03:27+09:00",
     "2026-12-03T08:20:59+09:00",
-    "2026-12-03T14:38:47+09:00"
-  ]
+    "2026-12-03T14:38:47+09:00",
+    "2026-12-03T15:22:59+09:00"
+  ],
+  "mail_pending": {
+    "ad3eb07128f39d2d": {
+      "held_on": "2026-12-03",
+      "item": {
+        "id": "ad3eb07128f39d2d",
+        "category": "tax",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-03",
+        "collected_at": "2026-12-03T15:22:36+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "머니투데이",
+          "domain": "https://www.mt.co.kr/policy/2026/12/03/2026120309465936334",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 20,
+        "final_score": 48.5,
+        "matched_keywords": [
+          "개정안",
+          "조세특례제한법"
+        ],
+        "urls": {
+          "news": "https://www.mt.co.kr/policy/2026/12/03/2026120309465936334",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 10,
+        "duplicate_sources": [
+          "머니투데이",
+          "이데일리",
+          "wolyo.co.kr",
+          "journal25.com",
+          "sejungilbo.com",
+          "dongbangilbo.co.kr",
+          "nbnnews.co.kr",
+          "newsian.co.kr",
+          "inews24.com",
+          "breaknews.com",
+          "newsclaim.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-03"
+      }
+    }
+  }
 }
