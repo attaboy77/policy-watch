@@ -128,17 +128,19 @@ def _use_fallback(name: str, reason: str, cache: dict, health: dict, now_iso: st
     label = SOURCE_LABELS.get(name, name)
     if fallback_items is None:
         fallback_items = cache.get(name) or []
-    entry = {"name": name, "reason": reason, "consecutive_failures": consecutive}
+    # 2026-12-03: 경고 문구의 일수는 failing_since(실패 시작 날짜)로 센다 — consecutive_failures는 실행 횟수.
+    entry = {"name": name, "reason": reason, "consecutive_failures": consecutive,
+             "failing_since": health[name].get("failing_since")}
     if fallback_items:
         items.extend(fallback_items)
         entry["used_fallback"] = True
         entry["fallback_count"] = len(fallback_items)
         print(f"[main] {label}({name}) 수집 실패({reason}) → 전일 캐시 {len(fallback_items)}건으로 대체 "
-              f"(연속 {consecutive}일째 실패)")
+              f"(연속 {consecutive}회째 실패)")
     else:
         entry["used_fallback"] = False
         print(f"[main] {label}({name}) 수집 실패({reason}) → 캐시된 이전 데이터 없음, 0건 "
-              f"(연속 {consecutive}일째 실패)")
+              f"(연속 {consecutive}회째 실패)")
     sources_failed.append(entry)
 
 

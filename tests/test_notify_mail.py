@@ -111,24 +111,28 @@ class TestFallbackNoticeLines:
 
     def test_fallback_used_produces_line_with_known_label(self):
         meta = {"sources_failed": [
-            {"name": "nts", "reason": "timeout", "used_fallback": True, "consecutive_failures": 1},
+            {"name": "nts", "reason": "timeout", "used_fallback": True, "consecutive_failures": 1,
+             "failing_since": "2026-12-03"},
         ]}
-        lines = nm.fallback_notice_lines(meta)
+        lines = nm.fallback_notice_lines(meta, today=date(2026, 12, 3))
         assert lines == ["국세청 수집 실패로 전일 데이터 사용 (연속 1일째)"]
 
     def test_unknown_source_name_falls_back_to_raw_name(self):
         meta = {"sources_failed": [
-            {"name": "mystery_source", "reason": "x", "used_fallback": True, "consecutive_failures": 3},
+            {"name": "mystery_source", "reason": "x", "used_fallback": True, "consecutive_failures": 7,
+             "failing_since": "2026-12-01"},
         ]}
-        lines = nm.fallback_notice_lines(meta)
+        lines = nm.fallback_notice_lines(meta, today=date(2026, 12, 3))
         assert lines == ["mystery_source 수집 실패로 전일 데이터 사용 (연속 3일째)"]
 
     def test_multiple_fallback_sources_each_get_a_line(self):
         meta = {"sources_failed": [
-            {"name": "nts", "reason": "x", "used_fallback": True, "consecutive_failures": 1},
-            {"name": "google_news", "reason": "y", "used_fallback": True, "consecutive_failures": 2},
+            {"name": "nts", "reason": "x", "used_fallback": True, "consecutive_failures": 1,
+             "failing_since": "2026-12-03"},
+            {"name": "google_news", "reason": "y", "used_fallback": True, "consecutive_failures": 5,
+             "failing_since": "2026-12-02"},
         ]}
-        assert nm.fallback_notice_lines(meta) == [
+        assert nm.fallback_notice_lines(meta, today=date(2026, 12, 3)) == [
             "국세청 수집 실패로 전일 데이터 사용 (연속 1일째)",
             "구글 뉴스 수집 실패로 전일 데이터 사용 (연속 2일째)",
         ]
@@ -621,7 +625,8 @@ class TestRunGating:
         current.write_text(json.dumps({
             "items": [_item(id=i) for i in current_ids],
             "meta": {"sources_failed": [
-                {"name": "nts", "reason": "timeout", "used_fallback": True, "consecutive_failures": 2},
+                {"name": "nts", "reason": "timeout", "used_fallback": True, "consecutive_failures": 4,
+                 "failing_since": (datetime.now(nm._KST).date() - timedelta(days=1)).isoformat()},
             ]},
         }), encoding="utf-8")
         self._write_data(prev, [_item(id=i) for i in prev_ids])
@@ -790,8 +795,9 @@ class TestExcludeStaticItems:
 
 class TestPartialFallbackNotice:
     def test_fss_b2_fallback_line(self):
-        meta = {"sources_failed": [{"name": "fss_b2", "used_fallback": True, "consecutive_failures": 2}]}
-        assert nm.fallback_notice_lines(meta) == [
+        meta = {"sources_failed": [{"name": "fss_b2", "used_fallback": True, "consecutive_failures": 2,
+                                    "failing_since": "2026-12-02"}]}
+        assert nm.fallback_notice_lines(meta, today=date(2026, 12, 3)) == [
             "금융감독원(내부회계 자료 게시판) 수집 실패로 전일 데이터 사용 (연속 2일째)"]
 
 

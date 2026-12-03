@@ -146,17 +146,34 @@ def decode_notice_lines(meta: dict) -> list[str]:
     return [f"구글 뉴스 URL 복원 실패율 높음: {failed}/{attempted}건 실패({pct}%){detail}"]
 
 
-def fallback_notice_lines(meta: dict) -> list[str]:
+FAILING_SINCE_UNKNOWN = " (연속 실패 — 시작일 기록 없음)"
+
+
+def failing_days(failing_since: str | None, today) -> int | None:
+    """실패 시작 날짜부터 오늘까지 며칠째인지(같은 날이면 1). 날짜가 없거나 깨졌으면 None."""
+    start = _parse_date_str(failing_since)
+    if start is None:
+        return None
+    return max((today - start).days, 0) + 1
+
+
+def fallback_notice_lines(meta: dict, today=None) -> list[str]:
     """2026-09-07: meta.sources_failed 중 전일 캐시로 대체된(used_fallback) 소스를
     "OO 수집 실패로 전일 데이터 사용" 한 줄씩으로 뽑는다. 연속 실패 중이면
-    "(연속 N일째)"를 붙여 며칠째 안 고쳐지고 있는지 바로 보이게 한다."""
+    "(연속 N일째)"를 붙여 며칠째 안 고쳐지고 있는지 바로 보이게 한다.
+
+    2026-12-03: N은 실패 시작 날짜(`failing_since`, `_source_health.record_failure`)부터 오늘(KST)까지
+    일수다. 예전엔 consecutive_failures(실행 횟수)를 그대로 써서 하루 3회 실행이면 하루 만에 "3일째"가
+    됐다. failing_since가 없으면(필드 도입 전 데이터·도입 전부터 이어진 실패) 횟수로 추정하지 않고
+    FAILING_SINCE_UNKNOWN을 붙인다."""
+    today = today or _now_kst().date()
     lines = []
     for src in meta.get("sources_failed") or []:
         if not src.get("used_fallback"):
             continue
         label = SOURCE_LABELS.get(src.get("name"), src.get("name"))
-        consecutive = src.get("consecutive_failures")
-        streak = f" (연속 {consecutive}일째)" if consecutive else ""
+        days = failing_days(src.get("failing_since"), today)
+        streak = f" (연속 {days}일째)" if days else FAILING_SINCE_UNKNOWN
         lines.append(f"{label} 수집 실패로 전일 데이터 사용{streak}")
     return lines
 

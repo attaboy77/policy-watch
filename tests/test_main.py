@@ -105,7 +105,8 @@ class TestCollectAllOfficialFallback:
         assert items == []
         assert ok == []
         assert failed == [{"name": "nts", "reason": "connect timeout",
-                            "consecutive_failures": 1, "used_fallback": False}]
+                            "consecutive_failures": 1, "failing_since": main._now_kst_iso()[:10],
+                            "used_fallback": False}]
 
     def test_failure_with_prior_cache_falls_back_to_it(self, monkeypatch, tmp_path):
         _isolate_cache_health(monkeypatch, tmp_path)
@@ -120,7 +121,8 @@ class TestCollectAllOfficialFallback:
         assert items == [{"id": "n1"}, {"id": "n2"}]
         assert ok == []
         assert failed == [{"name": "nts", "reason": "connect timeout",
-                            "consecutive_failures": 1, "used_fallback": True, "fallback_count": 2}]
+                            "consecutive_failures": 1, "failing_since": main._now_kst_iso()[:10],
+                            "used_fallback": True, "fallback_count": 2}]
 
     def test_consecutive_failures_increment_across_runs(self, monkeypatch, tmp_path):
         _isolate_cache_health(monkeypatch, tmp_path)
@@ -414,6 +416,7 @@ class TestCollectAllPartialFallback:
         assert items == [{"id": "k_new"}, {"id": "f1"}, {"id": "f2"}]  # B3 전일분(k_old)은 안 씀
         assert ok == ["fss"]
         assert failed == [{"name": "fss_b2", "reason": "타임아웃", "consecutive_failures": 1,
+                           "failing_since": main._now_kst_iso()[:10],
                            "used_fallback": True, "fallback_count": 2}]
         assert sh.load_cache()["fss"] == items  # 다음 날도 B2 전일분이 남아 있게
         health = sh.load_health()

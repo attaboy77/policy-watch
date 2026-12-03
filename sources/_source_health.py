@@ -17,7 +17,12 @@ data/source_cache.json  : {source_name: [item, ...]}
     build_data_json() 파이프라인에 그대로 다시 넣을 수 있는 모양이라
     실패 시 이 캐시를 이번 실행의 raw_items에 그대로 합치면 된다.
 data/source_health.json : {source_name: {consecutive_failures, last_success_at,
-                                          last_failure_at, last_failure_reason}}
+                                          last_failure_at, last_failure_reason,
+                                          failing_since}}
+    consecutive_failures는 연속 실패한 "실행 횟수"다(하루 3회 실행이라 일수가 아님).
+    2026-12-03: failing_since(이번 연속 실패가 시작된 KST 날짜 "YYYY-MM-DD")를 따로 둔다 —
+    경고 문구의 "(연속 N일째)"는 이 날짜로 센다(`notify_mail.fallback_notice_lines`).
+    성공하면 지운다. 필드 도입 전부터 이어진 연속 실패는 시작일을 모르므로 None으로 둔다.
 
 **둘 다 git 추적 대상**(crawl.yml의 "변경사항 커밋" 단계 git add 목록에 포함
 돼야 함) — GitHub Actions는 매 실행 새 VM이라, 이 파일들이 커밋돼 있지 않으면
@@ -75,9 +80,15 @@ def record_success(health: dict, name: str, when_iso: str) -> None:
 
 
 def record_failure(health: dict, name: str, reason: str, when_iso: str) -> int:
-    """실패 기록 후 갱신된 연속 실패 횟수를 반환(며칠째 계속 실패 중인지 추적용)."""
+    """실패 기록 후 갱신된 연속 실패 "실행" 횟수를 반환한다(일수는 `failing_since`로 센다)."""
     entry = health.setdefault(name, {"consecutive_failures": 0, "last_success_at": None})
-    entry["consecutive_failures"] = entry.get("consecutive_failures", 0) + 1
+    prior = entry.get("consecutive_failures", 0)
+    if prior == 0:
+        entry["failing_since"] = when_iso[:10]  # when_iso는 KST ISO 시각
+    elif "failing_since" not in entry:
+        # 2026-12-03 도입 전부터 이어진 연속 실패 — 시작일을 모른다(횟수로 추정하지 않는다).
+        entry["failing_since"] = None
+    entry["consecutive_failures"] = prior + 1
     entry["last_failure_at"] = when_iso
     entry["last_failure_reason"] = reason
     return entry["consecutive_failures"]
