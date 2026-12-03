@@ -1,6 +1,6 @@
 # 필터 제외 목록 (EXCLUDED_LOG)
 
-생성 시각: 2026-12-03 15:22:59 +0900
+생성 시각: 2026-12-04 06:17:53 +0900
 
 이번 수집 실행에서 필터에 걸려 빠진 항목 전부다(2026-10-29부터 — 규칙과 사유 코드는
 `docs/FILTER_RULES.md`). `excluded:…`는 정제 파이프라인(`main.build_data_json`),
@@ -10,13 +10,13 @@
 `sources/_config.py`의 해당 키워드를 빼거나 예외 조건을 추가할 것.
 
 - 금감원 심사·감리지적사례 중 FSS/24xx 이전·공개번호 없는 행: 178건 (제목은 남기지 않음)
-- 네이버 검색 결과 중 카테고리 미분류: 1366건 (제목은 남기지 않음)
+- 네이버 검색 결과 중 카테고리 미분류: 1378건 (제목은 남기지 않음)
 
 | 사유 | 건수 |
 |---|---|
 | excluded:company_event | 2 |
-| excluded:company_self_activity | 10 |
-| excluded:corporate_pr | 3 |
+| excluded:company_self_activity | 11 |
+| excluded:corporate_pr | 2 |
 | excluded:doc_variant_merged | 1 |
 | excluded:duplicate_exact | 3 |
 | excluded:financial | 11 |
@@ -25,22 +25,21 @@
 | excluded:foreign_tax | 18 |
 | excluded:industry_specific | 9 |
 | excluded:manual_id | 2 |
-| excluded:no_regulatory_signal | 76 |
-| excluded:other_industry_tax | 27 |
+| excluded:no_regulatory_signal | 72 |
+| excluded:other_industry_tax | 14 |
 | excluded:related_news_attached | 2 |
-| excluded:similar_news_merged | 121 |
+| excluded:similar_news_merged | 132 |
 | excluded:smb_only | 11 |
 | excluded:standard_setter_governance | 1 |
-| collect:event_announcement | 32 |
+| collect:event_announcement | 31 |
 | collect:incident | 1 |
 | collect:law_name_mismatch | 7 |
-| collect:no_category | 293 |
-| collect:noise_keyword | 9 |
+| collect:no_category | 280 |
+| collect:noise_keyword | 5 |
 | collect:non_kifrs | 33 |
-| collect:old_year | 8 |
 | collect:out_of_scope | 206 |
-| collect:out_of_window | 193 |
-| collect:tax_subject | 35 |
+| collect:out_of_window | 190 |
+| collect:tax_subject | 55 |
 
 ## excluded:company_event (2건)
 
@@ -49,26 +48,26 @@
 | tax | financialreview.co.kr | [강동형 칼럼] 대손세액공제, 부도보다 대손확정일이 가른다 | http://www.financialreview.co.kr/news/articleView.html?idxno=46483 |  |
 | esg | 임팩트온 | GRI, 금융업 공시표준 3종 확정…대출·투자·보험인수 영향까지 공시 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTFBpcXlqWEtjdEg1SjU2LThva1BfVjIxNFY1dWhaWVpEODJxY1ZWOU9ZYTNvRnNYS09PMF8xenhvOXZ5am85alI4clBuWHJmVUZ5TDhvendLYlpNWHdmb3FPVkk0ci1JaEsyWEE?oc=5 |  |
 
-## excluded:company_self_activity (10건)
+## excluded:company_self_activity (11건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
 | tax | 한국세정신문 | 장상록 한국지방세연구학회장, '재개발·재건축 취득세 실무' 발간 | https://www.taxtimes.co.kr/news/article.html?no=277994 |  |
-| tax | 머니투데이 | "조특법 개정안, 자사주 소각을 주주환원 실적으로 인정"-대신 | https://www.mt.co.kr/stock/2026/12/03/2026120308104873676 |  |
 | tax | etoday.co.kr | K배터리 세액공제, 시행령이 본게임…셀사는 환급, 소재사는 국산 인정... | https://www.etoday.co.kr/news/view/2656523 |  |
 | tax | lawandp.com | 광장, 2026년 세법개정안 국제조세 쟁점 정리…CFC 15%·자사주 의제배당 포함 - 아주로앤피 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE1MY1JPRzFiZi1za3hBNHItdmF6ODB1MDdFaUw1ZUpmZ3M1c1RaUmJUemV5SV85TFNZSDBORE10OE1NWjVqTnRxbWxuSjlFZTJoV21FT3FLS0UxQQ?oc=5 |  |
 | kifrs | view.asiae.co.kr | 화우, 장석일 전 금감원 전문심의위원 영입…회계감리 대응 강화 | https://view.asiae.co.kr/article/2026112613375378875 |  |
 | kifrs | futurechosun.com | 회계기준은 제각각, 보고는 중복…‘회계기본법’ 제정 목소리 나와 | https://futurechosun.com/?p=163501 |  |
 | esg | ESG경제 | TNFD, ISSB에 자연 관련 공시 기준서 도입 촉구 | https://www.esgeconomy.com/news/articleView.html?idxno=17565 |  |
 | esg | econonews.co.kr | 대한상의, 2028년 ESG 공시 의무화 앞두고 기업 대응방안 모색 - 이코노뉴스 | https://news.google.com/rss/articles/CBMib0FVX3lxTE1oa0dFSXdCZmRFSE1ndjY2S0tNR3FqUFdPakZ6QUM5QnV2SmtWWXFfR2t3RXl1ZEtyRUJELWFuMXZvVDJfV0RueXNrVVl6OFFEZUxwVllFT09hMnpyekFEWThkeHVOd3dNc1Z2SHVtaw?oc=5 |  |
+| esg | etoday.co.kr | [ESGX 이슈 5] EU, 역외기업 지속가능성 공시 완화안 재검토…공시 범위... | https://www.etoday.co.kr/news/view/2656297 |  |
 | esg | joongdo.co.kr | 인천항만공사, '2025 지속가능경영보고서' 발간…5개년 ESG 정량 성과 공... | https://www.joongdo.co.kr/web/view.php?key=20261130010010289 |  |
+| esg | wolyo.co.kr | 한정애, 'ESG 공시 의무화법' 발의…"기업 지속가능성도 사업보고서에" - 월요신문 | https://news.google.com/rss/articles/CBMiakFVX3lxTE4wRXg3TmtESjhFek4yekpHOUctaUFWSXlfTlJiTDU2NWVQZEV1UDZLWV9vTEVDUjVrczU1SG50SHRaZ0NwZ05yUURjQzJBbWR3R1JHaHNxQUdJOFZwbUxnNU9FYm9EUTFGV3c?oc=5 |  |
 | esg | m.ekn.kr | TNFD, “자연공시 실무서 아닌 공시기준으로”…ISSB에 제도 강화 권고 - 에너지경제신문 | https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZRHhKeVl5Yi1rVTdJcGwyQ0dnUUFyR01SZGQtX252WTRVaTU1NEVDQVFmSncwcHYtMDZwbW1qUmhjN052U1IzSks1Ym5ISXhYWHNkdGo5bHg3Qzg?oc=5 |  |
 
-## excluded:corporate_pr (3건)
+## excluded:corporate_pr (2건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
-| icfr | ddaily.co.kr | “횡령 방지 내부통제 공시 확대”…금감원, 기업 회계관리 강화 | https://www.ddaily.co.kr/page/view/2026120115030072514 |  |
 | icfr | asiae.co.kr | 중대 보안 취약점 방치 땐 CEO 책임…금융당국, 금융사 내부통제 강화 추진 - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE1wVHBFeHhiNjhDb1pVRzYwbXFYTmRrZmhpOFNWS0laVUNkeGZ4NUdGQVY2eGJBWmdlRHJ6SFFsaEM5bW5RQ0FyazRqY0tUWmhnRHJYVjdLSUZwUjJRd2Y3TQ?oc=5 |  |
 | tax | 매일경제 | 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... | https://www.mk.co.kr/article/12225148 |  |
 
@@ -92,14 +91,14 @@
 |---|---|---|---|---|
 | kifrs | newspim.com | 금감원, PRS 회계처리 기준 명확화…증권사 채권 인식 기준 제시 - 뉴스핌 | https://news.google.com/rss/articles/CBMiXEFVX3lxTFBrUVZBR3FrcFpHbWlfaDhZZmZNQ2ZjeTN1dXlaOVdKWDF2SGRCQ2tHVmRad3FRdEtMNlpDbFdObnAzeE0yaC1PRm00eUZFd2ZIRWpWcTljTy11UGd4?oc=5 |  |
 | kifrs | g-enews.com | 금감원·회계기준원, “증권사 PRS, 대출채권으로 분류해야” - 글로벌이코노믹 | https://news.google.com/rss/articles/CBMiiAFBVV95cUxQVXJMaUVwdFd0aExSY0xzNU16VlhVY1hiMEQyMEpyQktzSHBVVUEySFE1RHFIRER3Sm8zQjZ4VzZKVlNEejhLSnd0WURnemllLTFKU1R6ZFlmRHY4NnlvdHJ4RWRiRi04REVHeWhGbzNwbzBJWVhkUUlSbWlzTTRPWXhWbFVKak8w?oc=5 |  |
-| kifrs | newsfc.co.kr | 금감원 “증권사 PRS, 주식 아닌 대출채권으로 인식해야” - 금융소비자뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTFAzdWVLS3YtXzBYd0ZBWGZtUEVCVk4xWnNzRzlIRFpjb0VMRUN4cUg3RnhhTVdzZG9TWTNFeGtZOVFMZlRTYUtMd2NiQi1qVFpOVlg0ejhDV2ZPRXJ5Snl5NVMyNnhpMW11NXc?oc=5 |  |
 | kifrs | news1.kr | PRS 회계처리, 증권사 조건부 채권 인식…기업은 추가 논의 - 뉴스1 | https://news.google.com/rss/articles/CBMiY0FVX3lxTE4zWUMwR1RRdThaMnYzRFN1LVJjS0tPQnVRdEdYVThVZFR1NUF1N1NOLXZyNVJhNERHbXBFVHlqbWFNSDQ2V0szcThJclZfaGttbm9EYnBhWXhmRmtSdTM5d0hIZw?oc=5 |  |
 | kifrs | kbthink.com | 금감원 "증권사 PRS, 주식·파생상품 아닌 대출채권" - KB Think | https://news.google.com/rss/articles/CBMickFVX3lxTFB3SVpiaGFIZVFwSGVEQVpFSDhKZi1IWktiUWtjaEFLYTE4S3dvcDc2LWpvczdpZ2ptMUs0NkVvRXVsVllFX1JRM0JZTDV2al9xRlNEakx5TmwwV2txcVBtX1FfUUNtN0NqamxUcDVMUjYxQQ?oc=5 |  |
+| kifrs | newsfc.co.kr | 금감원 “증권사 PRS, 주식 아닌 대출채권으로 인식해야” - 금융소비자뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTFAzdWVLS3YtXzBYd0ZBWGZtUEVCVk4xWnNzRzlIRFpjb0VMRUN4cUg3RnhhTVdzZG9TWTNFeGtZOVFMZlRTYUtMd2NiQi1qVFpOVlg0ejhDV2ZPRXJ5Snl5NVMyNnhpMW11NXc?oc=5 |  |
 | kifrs | asiae.co.kr | 기업이 위험 떠안는 PRS…금감원, 증권사 회계처리 대출채권으로 - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTFAyTFd2ei0yblJSZ184MmR4c25ndDRJMmo2YkVrWFI2OEpGMkJaTkdoUlYtX01YVktYTVBJVktXS1htN0NCdTlrSm9WTkRjSXNodGNjZkFwRVJHQ2ptbEZSZg?oc=5 |  |
-| kifrs | 파이낸셜뉴스 | 금감원, 증권사 PRS 회계기준 확정..."위험·보상 기업에 있다면 채권" - 파이낸셜뉴스 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5bFR0ZV9raEVpelBkMlBiT1lfbXp6eG9UY1BQMW00ZnVzYTRnYVpySzkwbkg4NWhrbmFDNGtzVkpwVVZPNkVFekNkRGptQ3JUWFlaZGQtYzR0dw?oc=5 |  |
-| kifrs | biz.chosun.com | 금감원 “기업에 위험 남는 PRS, 증권사는 대출채권으로 인식해야” - Chosunbiz | https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMUo4LW5nTWU5R2hhMF8ydG41LTNFMU1tRE1GZ2hGbEY5eXduakhSQnVZVGp1QkprcXYwYnk3YXlJRzZlVVpGNFFwNjJDVE9TM2RtdjZWQjZSaU9GNUsxNEUzT1RCbE55a2VNOUxKYTNQVlRnZHpIeEc4ZGR0U19mSVlvMS1vWjFw0gGcAUFVX3lxTE9ZcWZJbGJOY29LbDZZU0hBS2pwcUVjUFo1cTdWTXFhZ1ZlclVfYWFwY2NUX1Y5RVk4dVg2bTFBOTVtWUxrY1VUV0ZmVlhYQkF0X3NMT0FUekFBeHV4eVVYdURpaGpGc0dtLU41ajdUS1Zsb2l3YTFvdmV1eEJKbFlPT29iaURvVFFNM1d3RkZBOEt1eUY0a19fUTVOMw?oc=5 |  |
 | kifrs | biz.sbs.co.kr | 증권사 PRS 회계기준 마련…위험·보상 양도자에 남으면 대출채권 - SBS Biz | https://news.google.com/rss/articles/CBMiU0FVX3lxTE5rRkFPd3JrYktZd21EeVNjSU1DT3NNb2M5ZWhxOHEydkR1NHBrOXlIMXdOejIzbUtBMWV6Zk1NNXhNYnNsQU9Ic0U2S1A4UzY3WEZJ0gFYQVVfeXFMUHlSWFNHdlI5ejl4alJ6eDgzLW1jYTA0NTVqRnZsWUdVSHhDNmhLYlBlRWoxaXZzMm9IRjNyOVZDdmVyTmo3aUNxX2tKdDRBR2lXeHZvdndrSA?oc=5 |  |
+| kifrs | 파이낸셜뉴스 | 금감원, 증권사 PRS 회계기준 확정..."위험·보상 기업에 있다면 채권" - 파이낸셜뉴스 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5bFR0ZV9raEVpelBkMlBiT1lfbXp6eG9UY1BQMW00ZnVzYTRnYVpySzkwbkg4NWhrbmFDNGtzVkpwVVZPNkVFekNkRGptQ3JUWFlaZGQtYzR0dw?oc=5 |  |
 | kifrs | 이데일리 | 금감원 “증권사 PRS, 주식 아닌 대출채권으로 인식해야” - 이데일리 | https://news.google.com/rss/articles/CBMigAFBVV95cUxQMUdkOHRiS0otZzl2bDRUSnVqcFN6aVRDWHBGeGM0U2wwaEFtOC00Zk1PWDVlclRheGhaTnBPbWhOVmg0ZXlTcDZNcUY0UnlsYW9nQmVzR1NWalZNUWEwWXRWZklIWWNqcWgwUmdmX3RoQmRBd2hYQ2djdTVFRjNiZA?oc=5 |  |
+| kifrs | biz.chosun.com | 금감원 “기업에 위험 남는 PRS, 증권사는 대출채권으로 인식해야” - Chosunbiz | https://news.google.com/rss/articles/CBMiiAFBVV95cUxOMUo4LW5nTWU5R2hhMF8ydG41LTNFMU1tRE1GZ2hGbEY5eXduakhSQnVZVGp1QkprcXYwYnk3YXlJRzZlVVpGNFFwNjJDVE9TM2RtdjZWQjZSaU9GNUsxNEUzT1RCbE55a2VNOUxKYTNQVlRnZHpIeEc4ZGR0U19mSVlvMS1vWjFw0gGcAUFVX3lxTE9ZcWZJbGJOY29LbDZZU0hBS2pwcUVjUFo1cTdWTXFhZ1ZlclVfYWFwY2NUX1Y5RVk4dVg2bTFBOTVtWUxrY1VUV0ZmVlhYQkF0X3NMT0FUekFBeHV4eVVYdURpaGpGc0dtLU41ajdUS1Zsb2l3YTFvdmV1eEJKbFlPT29iaURvVFFNM1d3RkZBOEt1eUY0a19fUTVOMw?oc=5 |  |
 | icfr | newsworks.co.kr | 금감원, 증권사 발행어음·IMA 내부통제 '고삐'…모범규준·TF 가동 - 뉴스웍스 | https://news.google.com/rss/articles/CBMib0FVX3lxTE1vbk55YWxXWG1IdVdWeUQ4N3hRTENQNTJ2MU5vRHVoSUd3aEFWbzMtMEdSalNOQ0V0c295d3FFbENLQ1oyQWZLZEhwU2xianFXd2hkLUlQcmNIUHYtODg3LWhEblNvV0RVTHpubE1ya9IBc0FVX3lxTFBVWkwtM3MzbHl6RzhDaTRSd3BBVnRINjFTQWVhTms3UGQ1YjJpbU95NmFMd2JacXZnOFlSaHdRQzAyeVI3V05hVzB5amM0UE5qZXdxVVRhX2FpSHBmUzh1aU1mQVR4d3BYVmgyNnZTRDBuNDg?oc=5 |  |
 
 ## excluded:foreign (1건)
@@ -159,12 +158,12 @@
 | kifrs | 한국회계기준원 | 공정한 표시와 IFRS 회계기준서의 준수 IAS 1 ‘재무제표 표시’[IAS 8 ‘재무제표의 작성 기준’] | https://www.kasb.or.kr/front/board/View016002.do?siteCd=002000000000000&seq=40688&ctgCd=016002&replySummary=Y | 결론이 '별도 기준 제정 없이 현행 규정으로 충분' — 바뀌는 게 없음 (KASB 질의회신 '공정한 표시와 IFRS 회계기준서의 준수', 10/30) |
 | tax | 일간NTN | [국세 예규] 상시 주거용 임대 오피스텔 양도 때 부가세는? "사실판단 해... | http://www.intn.co.kr/news/articleView.html?idxno=2053355 | 주거용 오피스텔 임대·양도 부가세 — 제조업 법인과 무관 (일간NTN [국세 예규] 상시 주거용 임대 오피스텔 양도 때 부가세는?, 11/20) |
 
-## excluded:no_regulatory_signal (76건)
+## excluded:no_regulatory_signal (72건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
 | icfr | 한국세정신문 | 연결내부회계관리제도, 2029년부터 자산 5천억 이상 상장사로 확대 | https://www.taxtimes.co.kr/news/article.html?no=278058 |  |
-| icfr | hansbiz.co.kr | 2029년 연결내부회계관리 확대…자산 5천억원 이상 상장사 대상 | http://www.hansbiz.co.kr/news/articleView.html?idxno=889148 |  |
+| icfr | enewstoday.co.kr | 신외감법, ‘감사 품질·투자자 보호’ 개선 효과 미비 - 이뉴스투데이 | https://news.google.com/rss/articles/CBMicEFVX3lxTFBETExmZXlycGxuSndvSW5tRENIdmdVeFVya1RSOHZZdmlUb2lsUXVvMFVCWHpoTDJWQXEtNWF1X2htRG1fWHRuRDB3VGFxUjUyaG5La3FhMW1uYTkxZjN1YTAweFVZOHdiZ19FejdxelrSAXRBVV95cUxPOEFoSERVakpVNHBWMFc3d0VycnRMSkxoanFtSFhmUS1BTndKclpYaFlQTzhqQlZTWkkzOHcwUlNKQWhjWXJfWkJJQWxvMnh3ZmxxcTQ0dFpqQjZsc2Z4TmNyeWVXYjdsWi1lbTdhRUNPeDVOUw?oc=5 |  |
 | icfr | insjournal.co.kr | GA 검사 대응, 정도영업이 답이다...③"서류만 갖춰선 부족", 상시 내부통제로 '취약점'부터 잡아야 - 보험저널 | https://news.google.com/rss/articles/CBMib0FVX3lxTE1wNE1tMXlPTk1hQXNhbzcxdm1CbkFKbHBnNzk3VGRKc3FwX1c0cU1seVVWNmlKMVA0Uzl2dGR0cllJSHZpa2w4a3hpT0Z0TzhKby0yUm9OaUtieC03aGlnU2M1WXp1NmdVdGJzNnNfTQ?oc=5 |  |
 | icfr | news1.kr | 최운열 한공회장, 세계에 신외감법 성과 알려…"韓 회계투명성 껑충" - 뉴스1 | https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ITUEzOUMwcWJBVFF4cWRyT2NmZ2xKeHh1V2o0RVhVVmF6T3RkYUxzMGlCRFVtZ0pqNkdMV1hpUTdRaWpCOXVIc0lQY0Q2NUZCcHRoR3pCdnZNTkVyZFpR?oc=5 |  |
 | icfr | lawtalk.co.kr | 회사 재무제표를 부풀렸는데 외감법 위반으로 처벌되나요 - 로톡 | https://news.google.com/rss/articles/CBMiT0FVX3lxTE5SNHVGNVhqcF9pRjBSSFEtUzNPWWtJQldRYVAyY1hXZW1xaFB3ZWdKd1JHcXhXQ2YwQWU4cVBnWXNPcHZwYlhmU3NMWk9fd2M?oc=5 |  |
@@ -173,19 +172,15 @@
 | tax | 한국세정신문 | 111일 만에 전입신고…실거주 확인 땐 취득세 감면 | https://www.taxtimes.co.kr/news/article.html?no=277876 |  |
 | tax | 일간NTN | 세무법인HKL '稅相 읽기'(67) 대도시 내 부동산 취득세 중과, '형식' 아닌... | https://www.intn.co.kr/news/articleView.html?idxno=3000354 |  |
 | tax | 일간NTN | 세무법인HKL '稅相 읽기'(64) 토지의 무상사용과 재산세 비과세의 실질 | http://www.intn.co.kr/news/articleView.html?idxno=2054488 |  |
-| tax | 매일경제 | 기아 'EV5' 244만원 세액공제땐 … 中 BYD보다 131만원 싸진다 | https://www.mk.co.kr/article/12224307 |  |
+| tax | 파이낸셜뉴스 | 지방교부세 보강 이어 법인세 지방이양까지..재정분권 논의 본격화 | https://www.fnnews.com/news/202612031640114025 |  |
 | tax | 이데일리 | “형 집이 왜 내 집이야?”…잠깐 얹혀살았을 뿐인데 '재산세 2배'[세금... | https://www.edaily.co.kr/News/Read?newsId=01079126645650312&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article |  |
-| tax | 서울경제 | 승용차 개소세 보전 예산 ‘0원’…국내 생산 세액공제도 공회전 | https://www.sedaily.com/article/20119059?ref=naver |  |
-| tax | 서울경제 | 與, SK ‘트리니티팹’ 지원 기업 법인세 감면 추진 | https://www.sedaily.com/article/20118946?ref=naver |  |
 | tax | sejungilbo.com | [`26 본회의 통과-조특법] 월세 세액공제 한도 1400만원으로 확대…'국내... | https://www.sejungilbo.com/news/articleView.html?idxno=61411 |  |
-| tax | sejungilbo.com | [`26 본회의 통과-법인세법] 비사업용 토지 추가과세 20% 상향…자사주... | https://www.sejungilbo.com/news/articleView.html?idxno=61414 |  |
 | tax | sejungilbo.com | [법인세법] 정부안 대비 주요 수정내용 상세본 - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTE1ucXhPYy1mZkxZcm1NQ0lpMXpkRGtDemY1bElpc1paanVhOFJqaTUxYjFxcFNOUHFYWXcwQjBpV1Q4a0doNmlXZGR2MkhNNUtXcXh2a2FhaEsyb01ZZmo3ejlUbzRqSHhkMXpSMw?oc=5 |  |
-| tax | sentv.co.kr | 게임 제작비도 세액공제 받는다…중소 게임사 내년부터 10% 혜택 | https://www.sentv.co.kr/article/view/sentv202612030134 |  |
+| tax | niceeconomy.co.kr | 반도체 시험시설 특례 통과…세수추계·부가세 빠져 | https://www.niceeconomy.co.kr/news/articleView.html?idxno=92163 |  |
+| tax | gokorea.kr | 태양광·배터리 직접지원 논의 착수, 적자기업도 생산세액공제 가능해지... | https://www.gokorea.kr/news/articleView.html?idxno=887891 |  |
 | tax | hidomin.com | 인적용역 사업소득 원천징수세율 2%로 인하 | https://www.hidomin.com/news/articleView.html?idxno=732201 |  |
 | tax | hidomin.com | 인구감소지역 주택 취득 세제 혜택 연장 | https://www.hidomin.com/news/articleView.html?idxno=732196 |  |
-| tax | news.tvchosun.com | 정부, 적자 배터리·태양광에 세액공제 현금환급 검토…국회 요구에 정... | https://news.tvchosun.com/site/data/html_dir/2026/12/02/2026120290230.html |  |
-| tax | joongangenews.com | 적자기업도 생산세액공제 혜택 받나...국회, 직접 환급·보조금 검토 주... | https://www.joongangenews.com/news/articleView.html?idxno=568327 |  |
-| tax | biz.chosun.com | [단독] 세액공제 못 받는 적자 K-배터리…정부, 직접환급·보조금 검토키... | https://biz.chosun.com/industry/company/2026/12/02/CTWR25SWCRBBHNOGKLPJ2FFKAU/?utm_source=naver&utm_medium=original&utm_campaign=biz |  |
+| tax | ajunews.com | [AJU+MONEY] 헬스장·공연비도 연말정산 혜택…문화비 소득공제 '막차' 타... | https://www.ajunews.com/view/20261203110712142 |  |
 | tax | sejungilbo.com | [`26 본회의 통과-부가세법] 음식점 의제매입·신용카드 세액공제 특례... | https://www.sejungilbo.com/news/articleView.html?idxno=61417 |  |
 | tax | taxwatch.co.kr | 작년엔 안 됐는데 올해는 된다?…연말정산 체크포인트 | https://www.taxwatch.co.kr/article/tax/2026/11/27/0001/naver |  |
 | tax | news.tf.co.kr | 다가오는 LG家 윤관 '법인세 불복' 2심…'세금 회피 검머외' 꼬리표 뗄까 | https://news.tf.co.kr/read/economy/2395881.htm |  |
@@ -196,6 +191,8 @@
 | tax | fieldnews.kr | [단독] 국세청 조사대로 법인세 낸 인천공항공사, 4년치 환급 거부 뒤집... | http://www.fieldnews.kr/news/articleView.html?idxno=33316 |  |
 | tax | updownnews.co.kr | 기아, 현대카드 포인트 부담분 부가세 환급 불발…"결정 존중·소송 취하... | https://www.updownnews.co.kr/news/articleView.html?idxno=319665 |  |
 | tax | sejungilbo.com | [판세] 과세기간이 다른 여러 국가의 소득, 외국납부세액공제 계산방식... | https://www.sejungilbo.com/news/articleView.html?idxno=60678 |  |
+| tax | kyeonggi.com | 추미애 제안 ‘지방세제 개편 3대 과제’ 국회 입법 절차 돌입 - 경기일보 | https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VUkZjcmNGVThXaXFwdlpfS0pUVjVMQXJMYUJ4YnF5TVo0SjRHcXZiekNScnkzeWhaT25kWkhFTlhabGZZdmxnSllpU2YwWG53YjFfT3lzUWlSMkE?oc=5 |  |
+| tax | contents.premium.naver.com | [2026 세제개편] 지금 안 팔면 세금만 4.5억 더 냅니다. 등록임대 아파트 매도 골든타임 총정리 - 네이버 프리미엄콘텐츠 | https://news.google.com/rss/articles/CBMiigFBVV95cUxQWDlDRG51cXFJa0EzNEE4QzMwY1RIQ0IyanVjZ1V2ZG14Qzd5a2x1Z3lZRnU1b1Y2N3Mtakx0eUFHTVhnODNXNWlJYzVrVml3aFJmUzhiMmJSLTNJRjZCblBkRmZhekwyTjBtM1NOTkplVU01QkZ6NnBucnBZTnNrXzZ4Z3E3TktILUE?oc=5 |  |
 | tax | sejungilbo.com | [절세톡톡] 일시적2주택 취득세, 용도변경도 종전주택처분일까요? | https://www.sejungilbo.com/news/articleView.html?idxno=61088 |  |
 | tax | sejungilbo.com | [절세톡톡] 매매계약에 따라 상가로 용도변경후 양도한 경우 부가가치세... | https://www.sejungilbo.com/news/articleView.html?idxno=59962 |  |
 | tax | sejungilbo.com | [판세] 사업 관련성 없는 지출의 매입세액공제 여부와 부가세법상 '수입... | https://www.sejungilbo.com/news/articleView.html?idxno=60677 |  |
@@ -203,15 +200,15 @@
 | kifrs | 조세일보 | 금감원, 회계법인·감사반 회계현안 설명회…감리 지적사례·감독방향 공유 - 조세일보 | https://news.google.com/rss/articles/CBMib0FVX3lxTE9QNkxtSHNHWFpFUEpRYlRZR1hERTBjbHA5aWlnVEtpVFVBdWt3OHI4NTJPUUMtTXd3WTh6TmRqWEhqLTBVQlg2VFoxaTNESUdSMUFWVXpvVEZQak9MZ2RSMjk5ZHBJVzhZeHdPbXVONA?oc=5 |  |
 | kifrs | 일간NTN | 한국회계기준원, 투자자 전문위원회 확대 | https://www.intn.co.kr/news/articleView.html?idxno=3000418 |  |
 | kifrs | 머니투데이 | "PRS는 대출" 금융당국, 회계처리 기준 손본다...기업은 자금조달 '비상' - 머니투데이 | https://news.google.com/rss/articles/CBMiaEFVX3lxTFBUSmhWQWNlYi05cTZQSW1maE5WaXVMcW1FaEJheGxWYW9YMkN5dVRnWmQ5Y0RwLUdlZDZ5QzRJSHZCVGRTQWhidzE5VnpLT1VoUHZmdXNUWUlycTJ6Q1JtY3B2R0RhQjg50gFuQVVfeXFMTkg2anExMnltRDNqdDJuZnNveGxzM0FTUW5UYkdNZG53YVV4ZFdaSGtMcHQwUzE4M25fQXBTTjFJYVRfYnNpODM0NThBS3RrampVUWVQS2RfZHR2YWhZN0pyT2RTRlpOX2JQTFg5Y0E?oc=5 |  |
-| kifrs | 매일경제 | 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 - 매일경제 마켓 | https://news.google.com/rss/articles/CBMiUkFVX3lxTE1ITUwxLW9nQWx4U0gycHlMdWxqVDAyeHRvLWxqRnpKT2FjVDI0SXluZlRQeWF5RWNlbHlmZEhPUGZYekhlZk1pUGNoSkRzRVdkbHc?oc=5 |  |
 | kifrs | 한국경제 | 관광객 2000만 시대, 낙수효과 계산서 [재무제표 AI 독해] - 한경매거진 | https://news.google.com/rss/articles/CBMibEFVX3lxTFBmMDVaNmMwUTF4S08zTEU5M1JfRm4xSnk3ZXVYdnNmSVR6OVdZR0dGQXVnS1BEV0g4WklRUklGRVZCdER5Z2tYWlJoVXA5NTd5dFBYZkFLTE41LWZtVF80LXlnU0lSTU9jXzNybg?oc=5 |  |
 | kifrs | 한국경제 | 회계기준원, 투자자 전문위원회 12인으로 확대…위원장에 이현승 LHS운용... | https://www.hankyung.com/article/202611200435r |  |
 | kifrs | 이데일리 | 지평, 금융감독원 출신 이은영 수석전문위원 영입 - 이데일리 | https://news.google.com/rss/articles/CBMigAFBVV95cUxPOVNpN0taM1g0WTB4RHVlaGUxd2VGd09RSzRnV2lmZ2xDSWdBWUxZbkhZUnhoM0dZN2JtaVYzU2dBWFZnYmZpeDNqanpyenNKWEtERGtpQVFSYmdDNDUzSmRKNm1nNmtuU0xPOFQ2emN3R3h2bENHbkVrMzVCamJQRw?oc=5 |  |
-| kifrs | 머니투데이 | 금감원 "PRS, 진성매각 아니면 '대출'"…기준은 추가 논의 - 머니투데이 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zRGNSX21ZZXBQMUtMeGFUSHprdWxtVEU0Qnl4NFUxa1ZtUnptWFRuY3hzOVpQdE85cEg4b3ZOc05XRlpvNzNRUkQ5emdfdzRGY0NmZEFjVTZ6ejdTempYZy16YUZWcEdn0gFuQVVfeXFMT3Z6VEZKLXFEV0VIeC16VXJTanNSMW0yQXdaUU1jdXpKemdOZ25MOXJtVzlxZy1aSmNyRUJ0SVZwYUFsTU4wcFpjd2Vha29NWFFSbU9IYk9tVUJyRlpockFPTmJvS21SbzF0SVAxNlE?oc=5 |  |
-| kifrs | viva100.com | 금감원, 회계감리 지적사례 11건 공개…매출 부풀리고 손실 은폐 - 브릿지경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE1LcHBHTXVGWFJqamwtYVVCeWV6M3Z3a19ua2pkYXI4UmM2TlNrUjJ5Y1BJaUc1bi1aOEpwaWptdlpSc2xXM2tETV9KdHByVzBWZ29xWnpqYUtsZw?oc=5 |  |
-| kifrs | etoday.co.kr | 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 | https://news.google.com/rss/articles/CBMiVEFVX3lxTFBwM2dRdVdadG43Sjl5bVVWTUxVa0w1aVl4WEdyaEIwYTNpU19mbkV0d1R3eVhNZ2V2c3Fsc2F5NkJSTGtpam4zZnNYaTlDeWJxMWlaTg?oc=5 |  |
+| kifrs | 매일경제 | 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 인식" - 매일경제 마켓 | https://news.google.com/rss/articles/CBMiUkFVX3lxTE5LNk9ieThVa1pNRUw3eW51cVpNWHg4MWZ5Q0pNZzFyZ3VXVnlscHRZaExYLTNySk82aDBscjdTQjVIVmlUVU5OblBiUm5saVV1X3c?oc=5 |  |
+| kifrs | mediapen.com | 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 | https://www.mediapen.com/news/view/1141837 |  |
+| kifrs | fntoday.co.kr | 케일럼, 분기보고서 재무제표 계정과목 정정… 종속기업투자 1,988,559,426원 - 파이낸스투데이 | https://news.google.com/rss/articles/CBMibEFVX3lxTE44Sk04YkVSNGdQX1RfenZyT2gwbGJtUlJ6RDNKU1VZT1hQNkR3ZFNjaFZHMnR2YXB4OU44UUFIM19wdEk4VG13Y24wdmUycE1MaFpYazVicXJBdkwtcF9mMFBQb2IteEtHTFNrUQ?oc=5 |  |
+| kifrs | autodaily.co.kr | 고려아연, MBK·영풍 투자손실 주장 반박⋯“844억원 이미 재무제표 반영” - 엠투데이 | https://news.google.com/rss/articles/CBMib0FVX3lxTE15SW9ydWJTSDRJSWprU0tVRTZIeEUyNzh3dmROWE43cXpsUTFieUQyeUliOTdxQjdtVUItb1c5NDc1UVhNdFVsdGJabFB2MEU1Q3hMWndCc1Ytb3JhX0diQUNtQ2o3djFEUzRoQU1Bcw?oc=5 |  |
 | kifrs | biz.newdaily.co.kr | 국제시세·회계기준 무시, 손실보전액 30%도 못 미쳐 … 석유 최고가격제 법정 공방 불가피 - 뉴데일리 경제 | https://news.google.com/rss/articles/CBMie0FVX3lxTE53OEVJRWFSQlJTMDdCNzFYNUhMZFFnMlprNldRYUdibk9TNEJkTnkzbWJiV1pjMTBDQXo3bWo4V01KVTUxZ0dzT05sWVJSclNtZXMwY0h2U1lGQUs5MzdhLUFMR0Q5ZDZQREE1VEJuMl9yVE5YQklzcUM0Z9IBgAFBVV95cUxNSVZvVVlIQVlpcVJtbGFzcWJiZURaX3JMUTk4NzNmSWFuNHFWeDJHSkotVDl1NFViOEdUTEpWQ0x3MGZGSnkweTVTMXpCSkh2bGw0SUN3bzNOV3hpZndQa0xYQ2lVdWRsQzk2aVl4UVpQQy1oNjRMeHR4ZFpicUZfcw?oc=5 |  |
-| kifrs | datatooza.com | CH 로빈슨, RXO 인수 관련 프로포마 결합 재무제표 공시 - 데이터투자 | https://news.google.com/rss/articles/CBMic0FVX3lxTE1scWQwckhWYXVHM3pGdWppdHZadXFoWHZLSWlycmo0UGJMemRrSXFNamJpS1FmcUNrNUNmbXJ0a0hVd09RMzFOZVI4bWJkU1VnZUZ4QS1LTzRJa2JOMmF6czFoeTlscEQtUXBCbkpkenNXa28?oc=5 |  |
+| kifrs | livebiz.today | [재무제표 이야기] LG화학, 체질 개선 끝에 기대되는 ‘2027년 모멘텀’ - 생생비즈플러스 | https://news.google.com/rss/articles/CBMibEFVX3lxTFB2V2xobHJnVmg2UVdOVjlER3k1T1ZDU2F3NlY5M0ZZdTlEN2NGaEdsaE15N0FrbXFYMXJSdTBkZDlpSlJWejBDSEFFbDh6UW9qLUd4RXEwWFp6ZldRN2xjbTIwX2RYM3RySk92eg?oc=5 |  |
 | kifrs | biz.chosun.com | [단독] 10대 그룹 CFO 내달 회동…국제회계기준 발언권 확대 논의 - Chosunbiz | https://news.google.com/rss/articles/CBMihAFBVV95cUxPbm9pdFYyUTV6YUU2ZkpEdVFVNmwyOXcyeF9TV3dMazRZdTRsMEJvYVNrSlJpSG5oODZkb2lJQ0tsRGNjbktXXzZkdlJTalNiYWJBVDhrUmktM3FUT2k0eWJ4SHJBdHNCdDVnNmUtUklSWnVsOU01X1NLcjVqQmhiRHFZNk7SAZgBQVVfeXFMTlVZMGMxWGMwdXg3SktMZ0JMSmZacFR1Z0g2WlFBZXZscVBvck9qYmdDa01qMFlJUEVCNjhaX1VIMkVKdkV0OERYYkRpWTdkQU96SDEzX0NXbFppN0hUMG9waHlEbHdwd05YQXM5UUZXV3J3cno2TzZpNjBhcG9zaUwtQ21zU05rWWdYVExsZFJlOERuQzNSSzI?oc=5 |  |
 | kifrs | asiatoday.co.kr | 밀양시, 내년 예산 ‘일반회계’ 기준 1조원 시대 개막 - 아시아투데이 | https://news.google.com/rss/articles/CBMibkFVX3lxTE02S0pLVk1XNmQxZkt1M2lsRngtMWZFaFJxQmEtdmdPUWFWOEt0c01jdDVzZGdWNDQ0dlphdDlxOHlMa3MtOEIwcFlsa0c5c1d5eWxEeU9sVDBuaDBMcTZMQVpONlk4ZlF4NVd1RWVB?oc=5 |  |
 | kifrs | ntoday.co.kr | 영업이익의 재정의…15년 만에 바뀌는 기업 성적표 - 투데이신문 | https://news.google.com/rss/articles/CBMia0FVX3lxTE9BdG9oM2NYdjRkZ2hCei1KdS1jcmtfbWI5TDU4SXVTenRVV1kzdkZIVFh1VWN6aGpWTEhRWWNGQ3VoT2tEeFN6cmNUWXhkd3hkd0d5NFpiZGJjR21tMkswMEdfWjVzTzdibV9V0gFvQVVfeXFMTUhOdGRDLTZTVGZPbHBEdDZJZUhhWVFRVl9QZmxDZ3d5YTFhSHlCczFuTEx6RklFcUV0aXVGVHpIZ0xkU2JaaDhCXzlMdFNMU0RoZHViYmJhZmlBOWNnYnhYSDltOGE3VDdhdkwzMDdZ?oc=5 |  |
@@ -219,10 +216,9 @@
 | kifrs | ebn.co.kr | '감독회계 포획'에 갇힌 K-IFRS17…보험사 회계 착시와 주주환원 훼손 | https://www.ebn.co.kr/news/articleView.html?idxno=1729955 |  |
 | esg | ESG경제 | ESG 공시 확대 요구한 국민연금…정작 투자 활용 기준은 불투명 | https://www.esgeconomy.com/news/articleView.html?idxno=17621 |  |
 | esg | 임팩트온 | KSSB “EU, ISSB 공시 인정하고 필요한 정보만 추가해야”…해외 공시매체 인터뷰서 밝혀 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1QTEJtQU9nQkpqX1BCR24zM1RuQlNhNGJqQXlTUmpCNWJtNVh0VkM0TS1TbFJmYW5GbHpGNWVzbTdSMUVJSElhOFk2LURqX1B2OWNhby1aTHRqWE5oS0FwazFqNWxRb1pVSGc?oc=5 |  |
-| esg | 임팩트온 | 한국 기업 ESG 공시 아태 2위…자발적 공시 평가 반영하니 1위 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1nVEhIaldGUWdTUzdQQjVqNE5kZTREWDFkb25GX1BfdmpyRDFJRGxtOFAtdUdXc09sV0hvVlhhaXZ0UkdzV2VFZzRyUXRrTUs1dzhxU2NiQUN2aWxOTVpSM1BFYjR0OXN1VXc?oc=5 |  |
 | esg | 임팩트온 | GRI, 식음료 산업 전용 공시기준 만든다 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE84ZFBJaEdtUlNMazEzdVRFN241MXNlMTRkZUtucld6Ry0xRkROaXlYcjhtdUQ4amE2MGczNDI5SXRhNmNmZXp0X0ZmaFZwRDRRa2hDMHA3RURNUEpJWU13SzYtTmh5WjZ0Z1E?oc=5 |  |
-| esg | 임팩트온 | 노르웨이 국부펀드, EU 역외기업 공시에 자발적 ISSB 보고서 활용 요구 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1MWmtQakwyaG5XUW92Vk9OUGdQaWpYbFI4N2ZGNG9DNko2V01IRVo0RTM1bUkwcUIwc1MtNGMzZFFlTG96Zmpoc2hDc1VKYlFETHQ3b1Q3cWJ6ZjVZdXh1Tl9kVUE5blRvOUE?oc=5 |  |
 | esg | 임팩트온 | ISSB, 22일 자연공시 초안 공개…사업장 위치·가치사슬까지 평가 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE5ibFRYdXJrMWtJRnhPUW1NTUR6bEZ1OWZ1ZUp4UmZIZ3hYNFUwZW5DUk4yZEhUSk5MVTZNdnQzaC1zajl0TzA5Tm9OTjI2SEdKaVE4WnN5NWFrVzRDYlp6MmtzbW5sU0dCX1E?oc=5 |  |
+| esg | 임팩트온 | 노르웨이 국부펀드, EU 역외기업 공시에 자발적 ISSB 보고서 활용 요구 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1MWmtQakwyaG5XUW92Vk9OUGdQaWpYbFI4N2ZGNG9DNko2V01IRVo0RTM1bUkwcUIwc1MtNGMzZFFlTG96Zmpoc2hDc1VKYlFETHQ3b1Q3cWJ6ZjVZdXh1Tl9kVUE5blRvOUE?oc=5 |  |
 | esg | 임팩트온 | ISSB, 자연위험 노출 자산 금액·비율 공시 제안…공급망 위치도 반영 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE5CaDVvOUluQ2JzNGRGNUxQaWctYVY0eEdyS0ZWTXQ3S3d6RmlZaG1CaWdJTkh6NFVuQktFYWZ5UUdVWnl2eWw1VGJDNjFELU9LTy1Ua2ptRFFabVR3aXNpLWhxQ3lsRFFla3c?oc=5 |  |
 | esg | 임팩트온 | 일본 금융청, 인적자본에 주목한 이유..."ESG 공시, 투자자에게 쓸모 있어야" - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1wbl9FYkhYT2Q4MXJBcnRNSTJEb2ZrNnZEUXdob1FWRUdqcGdwd2JodXNrQXdGV25UNWVZeC1ZSDBxLUZFYWRRcS1zMzcwb19SbVROYmdIVERrRkZmYkRSQ1FhaHBsQk5lNEE?oc=5 |  |
 | esg | CPA뉴스 | 2028년 시작되는 지속가능성(ESG) 공시 제도화 - CPA뉴스 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE9YWWlTdzE5aE13VmhNQk4yZUJtZ0c1OVFDSzEzTFdlTDM3WnlMTHUxVzVPMVdtTTd0RHNNUko4alpKZXJFcmVlM2x6elFHTmp0TDIzVjVERjdScWk4U3Uza2htRTJuNXBz?oc=5 |  |
@@ -232,18 +228,19 @@
 | esg | biz.chosun.com | [2026 ESG] 선우희연 교수 “지속가능성 공시 인증, 국제기준 기반한 ‘... | https://biz.chosun.com/stock/stock_general/2026/12/02/43IWLCRWZBDO3KLQLYO6ONHA4U/?utm_source=naver&utm_medium=original&utm_campaign=biz |  |
 | esg | fetv.co.kr | 하나금융, CDP 기후변화 대응 '리더십 A'…탄소중립·ESG 공시 선제 대응 | https://www.fetv.co.kr/news/articleView.html?idxno=314620 |  |
 | esg | biz.chosun.com | [2026 ESG] “기업들 ESG 공시 준비 막막…내년 상반기까지 인증기준 확... | https://biz.chosun.com/stock/stock_general/2026/12/02/R2VXKC7IVBE6RAMERDOLRXUN2Q/?utm_source=naver&utm_medium=original&utm_campaign=biz |  |
-| esg | netzeronews.kr | ISSB, 스코프3·금융배출량 디지털 공시체계 개편 - 넷제로뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTE5maUMwMVNPaE1tN2tMRVlnUDQxMk5JVmhTNjFxVVVLRk80cVlhb0M5NlNMWkVPTVNucmhZQzZra3p3YWVEUGZMYzFRNTkxOWpSVVpiLTJab2JONUUtckJBV2oybXd3U2FSZmfSAW5BVV95cUxPeTk2RGtlRWlNb1QyT0pZUFBKTjItWXlUNGVKaW8xRUlYSmY5NWp1N1ZVQ0RkR0tqWmxndHctRS1EbXRwdndjcTF4cTBwdWJiU3VnNUdkeWlIQjFTLTBobWJNOENnZzJYNWpQT1VhQQ?oc=5 |  |
 | esg | kpenews.com | [ESG전략] 사회공헌 프로젝트 인정 한화호텔·최신 ESG 공시 기준 적용 ... | https://kpenews.com/View.aspx?No=4328948 |  |
 | esg | energydaily.co.kr | [초점] 환경정보 공개가 '기업 경쟁력'…ESG 공시·EU 공급망 규제 대응... | https://www.energydaily.co.kr/news/articleView.html?idxno=205428 |  |
-| esg | seoulfn.com | 회계기준원, KSSB 공시기준 전문가 TF 가동···실무 쟁점 52건 논의 - 서울파이낸스 | https://news.google.com/rss/articles/CBMiakFVX3lxTFBycHhoWWZqWWRDeFVnV3k5UHZWYktkOFRyaUdodjBSV21ZRmhPSzZNaXk0b3JrVW5UbmFzaklYNmtTWFlza0ticG9fS2JRNnl0VFNYQndsLTVxZXY2VDZyRWtzeVdtWXdyTGc?oc=5 |  |
+| esg | joseplus.com | 회계기준원, KSSB 공시기준 파일럿 테스트…전문가 TF 논의 착수 - 조세플러스 | https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RaUpIeDFhcmlxZnNlRzdmaGpSQlVFSmNZVW5SZEE1a3JEQVEtQzc0MGJBWlg4dVRiSF80ZmREakM4NGVqbTJYcFhQNURTVV9DZ0J5T3JBd2TSAVNBVV95cUxQVXlNZWU5R19CVWs4MUZ3S3lnTEhGRGxmTlZCcXcwM1I2RkpwMWhDN2x0TkNkTlhyaGdKZ0FoZmU1T1BxRElhZ1N3M09ZaTJqTDAzYw?oc=5 |  |
 | esg | fairn.co.kr | BSI 영국표준협회, 지속가능성 공시 대응 세미나 - 공정뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTFBwelNZa29VbG4wQ2ItN3hhemZZQk96bmVOMUloemI3bGp2TXBtYnhLMnc3OEtlbC1PMmM4WUtzRUZ3TmJUQmU5bGJ2cHl4bm5WZkswTVplc21mbk91dVI3S1ZUM09TdVhjTmc?oc=5 |  |
 | esg | hellot.net | [ESG 칼럼] 2028년부터 본격화되는 지속가능성 공시제도, 지금 무엇을 준비할 것인가 - 헬로티 | https://news.google.com/rss/articles/CBMiX0FVX3lxTFBjZ0hCNjdsZ18ySnhycVRpbW5jZk1CVkZrZzVVMnQwdUtNRW1PTjZEMjZDSGZCbXJEQTh6cWhfUmkyNWI5cHFNejczel9GVFpaMkhQWm5sN2l1RnRhemdR?oc=5 |  |
 | esg | netzeronews.kr | 글로벌 금융기관 15곳, ISSB에 '자연공시' 독립기준 촉구 - 넷제로뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTFBWSU1hS3pCWXdscVV2YWZpVnlUNDNxRElVemdIeC1ZWWhWMnc4cGJEaDFYUkpyZHM5MGlGM2dGTEFvREYzUV9XbHFyZ0sxNUJXbFVpZ0xPSmdCUk5ONU9rODB0MXF5RTVrbkHSAW5BVV95cUxQQ2F5ZmhEaVFoZkNzSWpPUGtMM3NoYjdMTGYzQXE5LUFPRkFqa2t5ZU5EZTRCVXNwdzRXeXl5SmQtVFBEbzJfeUxmSURiSEdwZ3dFbkViMFBrdV9xbFJZYVV1MEhkNU5PYmFpNmJOdw?oc=5 |  |
 
-## excluded:other_industry_tax (27건)
+## excluded:other_industry_tax (14건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
+| tax | gokorea.kr | 전기차 국내생산세액공제 포함, 대구 부품업계 숙원 풀렸다 | https://www.gokorea.kr/news/articleView.html?idxno=887895 |  |
+| tax | financialpost.co.kr | 전기차 세액공제안 국회 통과… 현대차그룹, '차값 인하' 카드 꺼낼까 | https://www.financialpost.co.kr/news/articleView.html?idxno=304861 |  |
 | tax | chosun.com | 정의선 “생산세액공제 혜택 소비자에게 돌려 전기차 가격 낮출 것” | https://www.chosun.com/economy/auto/2026/12/03/XPYF6CP6WFFQDLF3DMKPFN4U3U/?utm_source=naver&utm_medium=referral&utm_campaign=naver-news |  |
 | tax | jnilbo.com | 전기차 시장, 중국산 공세에 안방 흔들…국내업계 세액공제·배터리 구... | https://www.jnilbo.com/news/articleView.html?idxno=90000089485 |  |
 | tax | donga.com | 정의선 “국내 생산 전기차 세액공제 감사…상생 생태계 만들 것” | https://www.donga.com/news/Economy/article/all/20261203/135136227/2 |  |
@@ -251,26 +248,11 @@
 | tax | biz.heraldcorp.com | 자동차업계 “전기차 생산세액공제 환영…국내 생산기반 강화 계기” | https://biz.heraldcorp.com/article/10957780?ref=naver |  |
 | tax | news1.kr | 車산업협회, 전기차 국내생산세액공제 국회 통과에 "환영" | https://www.news1.kr/industry/auto-industry/6374235 |  |
 | tax | businessplus.kr | [뉴스+]전기차 세액공제 시대…현대차그룹·중견 3사·중국 업체의 '엇갈... | https://www.businessplus.kr/news/articleView.html?idxno=120851 |  |
-| tax | donga.com | ‘배터리 구독’에 생산세액공제…국산 전기차 싸진다 | https://www.donga.com/news/Economy/article/all/20261202/135131353/1 |  |
-| tax | khan.co.kr | 전기차 세액공제 ‘수출분 제외’…소비자가 체감할 가격 정책이 관건 | https://www.khan.co.kr/article/202612021630011 |  |
-| tax | lawtv.kr | 중국산 공세 막으려 서두른 전기차 세액공제... 통상 분쟁 불씨 가능성... | https://www.lawtv.kr/news/articleView.html?idxno=61581 |  |
-| tax | newstomato.com | 전기차 생산세액공제 시동…공제액·외국산 배터리 변수 | http://www.newstomato.com/ReadNews.aspx?no=1322651&inflow=N |  |
-| tax | news.bizwatch.co.kr | 국산 전기차 세액공제 가시화에도…여전히 복잡한 셈법 | https://news.bizwatch.co.kr/article/industry/2026/12/02/0007 |  |
-| tax | ilovepc.co.kr | 대당 250만원? 400만원?... 국내산 전기차 세액공제, 첫 단추 뀄다 | https://www.ilovepc.co.kr/news/articleView.html?idxno=61531 |  |
 | tax | 조세일보 | 전기차 부품도 생산세액공제 인정… 전기차 감가상각비 상향도 | http://www.joseilbo.com/news/news_read.php?uid=580882&class=7&grp= |  |
 | tax | newsis.com | 국산 전기차 배터리 리스 2년간 허용…핵심부품도 생산세액공제 | https://www.newsis.com/view/NISX20261201_0003890801 |  |
 | tax | view.asiae.co.kr | 실거주 1주택 종부세 공제 14억…전기차 생산세액공제도 재경위 통과 | https://view.asiae.co.kr/article/2026113019051408016 |  |
 | tax | biz.chosun.com | 전기차도 국내생산 세액공제… 가상자산 과세는 2년 유예 | https://biz.chosun.com/policy/policy_sub/2026/11/30/47WJOP4KXZDATNLKJA7WY7FXIA/?utm_source=naver&utm_medium=original&utm_campaign=biz |  |
-| tax | inews24.com | 車업계, 전기차 생산세액공제 국회 통과 환영…공은 '시행령'으로 | http://www.inews24.com/view/2033363 |  |
-| tax | issuenbiz.com | 전기차 세액공제 문턱 넘었지만…국산차 경쟁력 살아날까 | http://www.issuenbiz.com/news/articleView.html?idxno=82280 |  |
-| tax | segye.com | 추경호 대구시장 건의로 국내생산세액공제 대상에 ‘전기차’ 포함 | https://www.segye.com/newsView/20261203509939?OutUrl=naver |  |
-| tax | sidae.com | 정의선 회장 "전기차 세액공제 힘입어 협력사와 상생" | https://www.sidae.com/article/2026120311342531168 |  |
-| tax | hankookilbo.com | 정의선 "전기차 국내생산세액공제 감사…고객 부담 경감 모색할 것" | https://www.hankookilbo.com/news/article/A2026120311420001922?did=NA |  |
-| tax | etnews.com | 전기차 국내생산세액공제 국회 본회의 통과…車업계 “제조기반 유지 기... | https://www.etnews.com/20261203000107 |  |
-| tax | inews24.com | 추경호의 ‘현장 전화’ 통했다…전기차 국내생산 세액공제 대상 포함 | http://www.inews24.com/view/2033239 |  |
-| tax | newsis.com | 車업계 "전기차 국내 생산 세액공제 국회 통과 환영…생태계 성장 기여... | https://www.newsis.com/view/NISX20261203_0003893642 |  |
-| tax | sentv.co.kr | 전기차 국내생산 세액공제 국회 본회의 통과…車업계 “환영” | https://www.sentv.co.kr/article/view/sentv202612030008 |  |
-| tax | biz.chosun.com | 추경호, 車부품업계 목소리 정부에 전달… 전기차 국내생산세액공제 대... | https://biz.chosun.com/topics/topics_social/2026/12/02/GIT3I5HVHVFLVBI6VZG5ZE32DY/?utm_source=naver&utm_medium=original&utm_campaign=biz |  |
+| tax | economist.co.kr | 전기차 생산에 세액공제…차값 낮추고 국내 투자 늘릴까 | https://economist.co.kr/article/view/ecn202612010040 |  |
 
 ## excluded:related_news_attached (2건)
 
@@ -279,13 +261,15 @@
 | kifrs | 이데일리 | 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 | https://www.edaily.co.kr/News/Read?newsId=01207046645650968&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article | → 관련 보도로 붙음: 2026년도 K-IFRS 제,개정 내용 설명회 개최 |
 | kifrs | tfmedia.co.kr | 회계기준원, 내년 K-IFRS 제1118호 시행…투자자들에 주요이슈 설명 | https://www.tfmedia.co.kr/news/article.html?no=208000 | → 관련 보도로 붙음: 2027년 K-IFRS 제1118호 시행, 준비상황을 점검하세요 |
 
-## excluded:similar_news_merged (121건)
+## excluded:similar_news_merged (132건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
-| icfr | mediapen.com | 2029년부터 연결내부회계관리 자산 5000억 이상 상장사로 확대 | https://www.mediapen.com/news/view/1141513 | → 대표: 연결내부회계관리제도, 2029년부터 자산 5천억 이상 상장사로 확대 |
-| icfr | pointdaily.co.kr | 금감원, 내년부터 횡령 예방 내부통제 공시 전면 확대 | https://www.pointdaily.co.kr/news/articleView.html?idxno=328176 | → 대표: “횡령 방지 내부통제 공시 확대”…금감원, 기업 회계관리 강화 |
 | tax | 이데일리 | 소공연 “신용카드 매출 세액공제 1년 연장 환영…상시화 필요” | https://www.edaily.co.kr/News/Read?newsId=03424326645674912&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
+| tax | pinpointnews.co.kr | 소공연, 신용카드 매출 세액공제 1년 연장 '환영'...상시화 촉구 | https://www.pinpointnews.co.kr/news/articleView.html?idxno=510975 | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
+| tax | m-i.kr | 소공연, 신용카드 매출 세액공제 1년 연장 환영 | https://www.m-i.kr/news/articleView.html?idxno=2026977 | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
+| tax | yna.co.kr | 소공연 "신용카드 매출 세액공제 우대 연장 환영…상시화해야" | https://www.yna.co.kr/view/AKR20261203168500030?input=1195m | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
+| tax | sentv.co.kr | 소공연, 신용카드 매출 세액공제 1년 연장 환영…“상시화 필요” | https://www.sentv.co.kr/article/view/sentv202612030233 | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
 | tax | biz.chosun.com | 소공연, 카드 매출 세액공제 연장 환영…상시화 요구 | https://biz.chosun.com/industry/business-venture/2026/12/03/DR57XIADWJHALELDTLL2DDDOEI/?utm_source=naver&utm_medium=original&utm_campaign=biz | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
 | tax | newsis.com | "카드 매출 세액공제 유지에 안도…항구화 해야" | https://www.newsis.com/view/NISX20261203_0003894504 | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
 | tax | dailypharm.com | 매약 비중 큰 약국 세부담 피했다…카드세액공제 현행 유지 | https://www.dailypharm.com/user/news/345217?REFERER=NP | → 대표: 세무사회 "카드 매출 세액공제 현행 유지…전자신고 세액공제 원상회복... |
@@ -295,9 +279,23 @@
 | tax | yonhapnewstv.co.kr | 조세심판원 "전입신고 늦어도 실거주 땐 취득세 감면" | http://www.yonhapnewstv.co.kr/news/AKR20261120103447oGO | → 대표: 111일 만에 전입신고…실거주 확인 땐 취득세 감면 |
 | tax | yna.co.kr | 조세심판원 "전입신고 지연돼도 실거주 확인시 취득세 감면" | https://www.yna.co.kr/view/AKR20261119156700001?input=1195m | → 대표: 111일 만에 전입신고…실거주 확인 땐 취득세 감면 |
 | tax | taxwatch.co.kr | 111일 만에 전입신고…취득세 감면 인정된 이유 | https://www.taxwatch.co.kr/article/tax/2026/11/19/0002/naver | → 대표: 111일 만에 전입신고…실거주 확인 땐 취득세 감면 |
-| tax | tfmedia.co.kr | '자사주 소각 주주환원 인정' 조특법 개정안 국회 통과 여부에 증권가 ... | https://www.tfmedia.co.kr/news/article.html?no=209418 | → 대표: "조특법 개정안, 자사주 소각을 주주환원 실적으로 인정"-대신 |
 | tax | 이데일리 | 게임업계 “중소기업 제작비 세액공제 환영” | https://www.edaily.co.kr/News/Read?newsId=03391526645674912&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | cstimes.com | 내년부터 중소 게임사 제작비 10% 세액공제…조특법 개정안 국회 통과 | https://www.cstimes.com/news/articleView.html?idxno=730571 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | byline.network | 게임산업 숙원 첫발, 업계 “제작비 세액공제 환영” | https://byline.network/?p=9004111222630453 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | game.dailyesports.com | 게임업계 4개 협회, 제작비 세액공제 도입 환영…“제도 안착·확대 위해... | http://game.dailyesports.com/view.php?ud=20261203172305614621ad998911_26 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | ziksir.com | 게임업계, 제작비 세액공제 도입 환영…지원 대상 확대 촉구 | https://www.ziksir.com/news/articleView.html?idxno=155718 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | asiatime.co.kr | 내년부터 게임 제작비 10% 세액공제…업계 "환영" | https://www.asiatime.co.kr/article/20261203500438 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | sateconomy.co.kr | 게임 제작비 세액공제 첫 도입…숙원 푼 게임업계 쌍수들어 환영 | https://sateconomy.co.kr/news/view/1065597472441212 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | getnews.co.kr | 게임업계 숙원 제작비 10% 세액공제…내년 1월부터 도입 | https://www.getnews.co.kr/news/articleView.html?idxno=889453 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | fomos.kr | 게임업계 4개 협회, 게임 제작비 세액공제 통과 환영 | https://www.fomos.kr/redirect/news_view?news_cate_id=2&entry_id=157872 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | theviewers.co.kr | 게임업계 “게임 콘텐츠 제작비용 세액공제 환영” | https://theviewers.co.kr/View.aspx?No=4342293 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | ebn.co.kr | 중소 게임사, 내년부터 국내 제작비 10% 세액공제…업계 "환영" | https://www.ebn.co.kr/news/articleView.html?idxno=1733886 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | ceoscoredaily.com | 게임 제작비 세액공제 국회 문턱 넘었다… 업계 “새로운 출발 환영” | https://www.ceoscoredaily.com/page/view/2026120315163402972 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | asiaa.co.kr | 게임업계, '제작비 세액공제' 국회 통과 환영..."중소 개발사 여력 확대... | https://www.asiaa.co.kr/news/articleView.html?idxno=274367 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | zdnet.co.kr | 중소 게임사 제작비 10% 세액공제 신설…내년 지출분부터 적용 | https://zdnet.co.kr/view/?no=20261203151336 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | biz.newdaily.co.kr | 게임 4대 협회 “게임 제작비 세액공제 도입 환영 … 게임 개발에 최선... | https://biz.newdaily.co.kr/site/data/html/2026/12/03/2026120350296.html | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | sisunnews.co.kr | 게임 제작비 세액공제 국회 통과…4개 협회 "전체 기업으로 확대" | http://www.sisunnews.co.kr/news/articleView.html?idxno=251021 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
+| tax | industrynews.co.kr | 게임 업계 "제작비 세액공제 첫 도입…환영, 대기업·업데이트 비용 확... | https://www.industrynews.co.kr/news/articleView.html?idxno=90758 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | seoulfn.com | 중소 게임사 제작비 10% 세액공제···업데이트·유지보수 비용은 제외 | https://www.seoulfn.com/news/articleView.html?idxno=644817 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | 4th.kr | 게임 제작비 첫 세액공제..출시 뒤 업데이트 비용은 과제 | http://www.4th.kr/news/articleView.html?idxno=2123340 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | worktoday.co.kr | 게임업계 4개 협회, 게임 콘텐츠 제작비 세액공제 도입 환영 | http://www.worktoday.co.kr/news/articleView.html?idxno=93148 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
@@ -316,44 +314,42 @@
 | tax | kmib.co.kr | 중소 게임사 제작비 10% 세액공제 국회 통과… 내년부터 적용 | https://www.kmib.co.kr/article/20261203500452 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | gamemeca.com | 중소 게임사 제작비 10% 세액공제, 국회 본회의 통과 | https://www.gamemeca.com/mv.php?inflow=naver_s&gid=1784718 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | inven.co.kr | 중소 게임사 제작비 10% 세액공제 국회 통과, 2027년 발생분부터 적용 | https://www.inven.co.kr/webzine/news/?news=324128 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
-| tax | newstomato.com | 게임 제작비 세액공제 첫 발…투자 부담 완화는 미지수 | http://www.newstomato.com/ReadNews.aspx?no=1322705&inflow=N | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
-| tax | gamemeca.com | 게임 제작비 10% 세액공제, 중소업체부터 물꼬 텄다 | https://www.gamemeca.com/mv.php?inflow=naver_s&gid=1784600 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
-| tax | etnews.com | 게임 제작비 세액공제 국회 본회의 통과... K게임 투자 확대 마중물 | https://www.etnews.com/20261202000534 | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
-| tax | 이데일리 | ‘첨단산업 생산세액공제법’ 국회 통과…임대형 AI데이터센터도 세제... | https://www.edaily.co.kr/News/Read?newsId=04723206645674584&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
+| tax | dailian.co.kr | 소공연, 카드매출 세액공제 연장 환영…“상시화해야” | https://www.dailian.co.kr/news/view/1723305/?sc=Naver | → 대표: 게임업계 “제작비 세액공제 도입 ‘환영’…제도 안착·확대 ‘노력’... |
 | tax | wolyo.co.kr | 중소게임사에 10% 세액공제, 조특법 개정안 국회 본회의 통과 | https://www.wolyo.co.kr/news/articleView.html?idxno=321434 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | journal25.com | 용인 JTX, 부가세 영세율 적용 길 열려…세법개정안 국회 상임위 통과 - 저널25방송 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5tU0lkREc0RGlLWEVzS2U1T2VQd0FxeHdGaVlqVmhlUlhTbjkwb3MzaWY0MTVIMzhUWk9KUXBnNHhTNWtoTkZvRENpMUt0WVFNcnZQNHd2UlhGcGdDSFU1ck0xYkxKUW9TOHptMQ?oc=5 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
+| tax | incheonilbo.com | 용인시 건의 철도건설용역에 따른 부가세 세법 개정안, 국회 상임위 통과 - 인천일보 | https://news.google.com/rss/articles/CBMicEFVX3lxTE9aWldMbzVMaWg1YWNuZHJfSUxsWjdFaU11aWVWMjhIa044TmdSRmowVDV0WTZOU0FHZXZtTUNESmM1cEowdUtMbDRRNFdpT3pGZHAxeFE0VnZ3N3Fyc0Y3amF3SG1ESk92VVVUT1p5NXg?oc=5 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | sejungilbo.com | 26 본회의 통과-법인세법] 비사업용 토지 추가과세 20% 상향…자사주 처분이익은 비과세 - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTFBfRTJCem5RdVlYMVE3ZXc0bnQtR051N1ZSMjAyNkpUamMtRWhzWGVkNEtGZzJWQ2VhVkVWNERsaVVjY3M5TTJSUHVKRHlCcDA1THV3YlQ5V0h1MTNpdmZRNmpIRzlPb0ZxSHpsSA?oc=5 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | dongbangilbo.co.kr | 용인시 JTX '부가세 영세율' 길 열렸다…세법개정안 국회 상임위 통과 - 동방일보 | https://news.google.com/rss/articles/CBMic0FVX3lxTE53X3JWMzVwa0U2XzZQMkVXLXRoS2hkdG1NemlMNzd4WUNILUp4LVI3a0loOThvM0FnRW95akZ6RDJYMHlOVXdKMUgwZ0hiZTNHYXllT29VSFRYdmU5UFM1VHdVbEh2bWhqYlVtYnZYYVFwSjA?oc=5 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | nbnnews.co.kr | 용인시, JTX 사업 부가세 영세율 확대 세법개정안 국회 상임위 통과 - 내외뉴스통신 | https://news.google.com/rss/articles/CBMibEFVX3lxTE9DX1NEZTZOajV6TldrN0x5cllJN0F4TlRyMlZkYWRQOWo2SFQxYTFnOG5jWUpVa3F5ZmxKMG9kSklkZTN0Z2FtMTlUOC1Zd1N0bU1GMENyZF95aFhFdWM5Yl85RDdYZFlSWDVuV9IBcEFVX3lxTE1zbUpNbEJfbm9NS0hrQWF6ajY5eWdKbnJMUDk0TzdudkxoNUE3UUFlb01BUmNVeVUtS3h5Mk83WTRLdmVHU2pWUzcyc1lvbDkyTG81UEo4ekNWMm4xLUJrN21qNFVVemZyOWR6UG1vQ3E?oc=5 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | newsian.co.kr | 서삼석 의원 대표발의 면세유 지원법 국회 통과…어업·섬 여객선 면세... | https://www.newsian.co.kr/news/articleView.html?idxno=102564 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | inews24.com | 국회 본회의 통과한 게임 세액공제 A to Z…"어디까지 적용되나요?" | http://www.inews24.com/view/2033245 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
-| tax | breaknews.com | 황정아 의원, 첨단산업 생산세액공제·SMR 지원법 본회의 통과… | http://www.breaknews.com/1256239 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
+| tax | gukjenews.com | 임종득 대표발의 조세특례제한법 개정안 2건 본회의 통과…농업·지방소... | https://www.gukjenews.com/news/articleView.html?idxno=3771889 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | newsclaim.co.kr | 조지연 발의 조세특례제한법 4건 국회 본회의 통과 | https://www.newsclaim.co.kr/news/articleView.html?idxno=3085383 | → 대표: 임종득 의원 대표발의 '조세특례제한법 개정안' 국회 본회의 통과 |
 | tax | koscaj.com | 국회 재경위, 세법개정안 15건 의결···도시철도 건설용역 영세율 대상... | https://www.koscaj.com/news/articleView.html?idxno=327758 | → 대표: [세법개정안 재경위 통과] ‘도시철도 영세율’ 경과조치 대상 확대로 ... |
 | tax | hanaronews.kr | 용인 JTX, 철도용역 부가세 영세율 적용 길 열려…세법개정안 상임위 통과 - 팔당유역신문 | https://news.google.com/rss/articles/CBMia0FVX3lxTE1TU2N3bm9VNHBqLS01UVJETzJCQTR0S0ZpcGVtQUlyZnFvQ3JwMW9zcll4ZkJiaHpVVWFZazZtT0RBNDNkOXNKMkpWeUxGNFlhZTNQc2NVYjlGVm1NVkhsZ1BJVmFrUmVNNlZF?oc=5 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
 | tax | asiatoday.co.kr | 용인시, 중부권광역급행철도 사업 ‘청신호’…부가세 영세율 적용 세법개정안 상임위 통과 - 아시아투데이 | https://news.google.com/rss/articles/CBMibkFVX3lxTE5sUS00a0JkZnhWREFEVmZOVEhXWHRlWnB5X2V4NGlmcVFPZDJIS0loX3RtRWY1WldvMzZZR1ZjN2ktODI0Q0FRWGlDVmRkUExSc2UxbThGZl91R3BTZHdJY1RNMFJxVmdPOGhoT0tB?oc=5 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
 | tax | etnews.com | 이상일 용인시장 건의한 'JTX 영세율 확대'…세법 개정안 상임위 통과 | https://www.etnews.com/20261201000453 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
 | tax | news1.kr | [속보] '전기차 국내생산세액공제' 등 세법개정안, 野퇴장 속 재경위 통과 - 뉴스1 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CbDBsY3YwWVZWTG52QmVQcWp3Z1dzTlNJVDRkcktYM3ZrOExhZjdNUDFSSllEaVY4MTVGb3I4NFhCWnd3a1ppemVVbU8zWFdja3VqUVhUc2dGZw?oc=5 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
+| tax | suwonnews.co.kr | 용인특례시, 중부권광역급행철도(JTX) 사업 ‘청신호’…부가세 영세율 적용 받도록 세법개정 - 수원뉴스 | https://news.google.com/rss/articles/CBMibkFVX3lxTFBfUzYwcUhVLUF4dk5vQzItc1dGQ3hkQkZNT29HMFEzaUZ1TkhEaTBUdmZIZEU2dWt1WWgzcmRGRVlLTGVhTWVodEo5Z1RNYUtxVTY0aTNnNkdfdTc2VEIxYnlBclNQM0k3RU4xZkRB?oc=5 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
+| tax | joongangenews.com | 용인특례시, 중부권광역급행철도(JTX) 사업 '청신호'…'부가세 영세율 적용' 세법개정 - 중앙이코노미뉴스 | https://news.google.com/rss/articles/CBMickFVX3lxTFBzLVJkY2FUNjBENFZvdmFNWlJkMUFGMnN4M3JOWnZ5R25nS1hBSkhGX3NWYnlJMWxOZWhUS190YVBkeXJDRVZCLUotMDU3ZFprT1lSOWE5OF8xZWVPVVB4akxMSTJSQTNrMDNXT2g3TG0tUQ?oc=5 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
 | tax | etoday.co.kr | JTX 부가세 '최대 9000억' 피할 길 열렸다…이상일 건의 9일만에 상임위... | https://www.etoday.co.kr/news/view/2655461 | → 대표: "'용인특례시 JTX 사업' 영세율 적용 확대"…세법개정안 상임위 통과 - 뉴스핌 |
-| tax | smedaily.co.kr | 내년부터 중소 게임업체 세액공제 | http://www.smedaily.co.kr/news/articleView.html?idxno=366916 | → 대표: 게임 제작비도 세액공제 받는다…중소 게임사 내년부터 10% 혜택 |
-| tax | greened.kr | KG모빌리티에 세제 혜택…BYD도 웃는 생산세액공제 | https://www.greened.kr/news/articleView.html?idxno=356237 | → 대표: 인구감소지역 주택 취득 세제 혜택 연장 |
+| tax | sentv.co.kr | 게임 제작비도 세액공제 받는다…중소 게임사 내년부터 10% 혜택 | https://www.sentv.co.kr/article/view/sentv202612030134 | → 대표: 게임 제작비도 세액공제 대상에···중소 개발사 투자 부담 완화 |
 | tax | thereport.co.kr | 용인 지나는 JTX, 건설비 부가세 0% 적용 길 열려 | https://www.thereport.co.kr/news/articleView.html?idxno=93985 | → 대표: JTX 부가세 부담 완화 길 열려…진천군, 7000억 절감 기대 |
-| tax | newsis.com | [단독]적자기업도 생산세액공제 혜택 받나…정부 "직접환급·제3자 양도... | https://www.newsis.com/view/NISX20261202_0003892498 | → 대표: 적자기업도 생산세액공제 혜택 받나...국회, 직접 환급·보조금 검토 주... |
+| tax | news.ifm.kr | 추미애 지사 '지방세제 개편안' 국회로…지방소비세율 25.3%→40.3% - 경인방송 뉴스 | https://news.google.com/rss/articles/CBMiZEFVX3lxTE0yTlpFX243TktMVXNrRWxyUGF4ZjVRNUMzQ1J6Vm5JTFhYM3BLR04zNjFGWkVMeXp5SG9JTE90WHZnajloQkRXNjB6dl82eC1tWURISjV5d3BjYXM2c1FWNVdON0vSAWhBVV95cUxNNWdtNnZSYW0wN0hDR2QzUFRuNFVVOE1WeFBlTXZnSDNjRVRKa2ZaWW5pNHZkbnNkLXZ1b3B6UXRNc0N6NGJWTWpPYXR6RFFXdTllcUNYVFVPMWlJeVhoZmxRT1FXenhNZg?oc=5 | → 대표: 추미애 제안 ‘지방세제 개편 3대 과제’ 국회 입법 절차 돌입 - 경기일보 |
+| tax | ibsnews.kr | 추미애 지사 제안한 지방세제 구조 개편안 국회 입법 절차 돌입 - ibs뉴스 | https://news.google.com/rss/articles/CBMiSEFVX3lxTE40c3pKaU04Rk85UUNJVk1fakFPcFVwU1NIem5qU3VDS3JDdnQtWFlCX1Z0TkxRaHdEaGUzcjBJWkloWElFYnlqTw?oc=5 | → 대표: 추미애 제안 ‘지방세제 개편 3대 과제’ 국회 입법 절차 돌입 - 경기일보 |
 | kifrs | 조세일보 | 금감원, 회계법인·감사반 회계현안 설명회…감리 지적사례·감독방향 ... | http://www.joseilbo.com/news/news_read.php?uid=580980&class=18&grp= | → 대표: 금감원, 회계법인·감사반 회계현안 설명회…감리 지적사례·감독방향 공유 - 조세일보 |
 | kifrs | 한국경제 | "PRS는 대출"…25조 자금조달 시장 막히나 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjRnJoYWNhZFdCZ25CTEpCS3hJVEZuY2RPYkxaUktpWUtoaUUyQUM5VVRjR29KMnVtNDg1anBqR0tHQ0Z6Z2RzZE9hWjdZc3Q5dnpyQmk4eU44dw?oc=5 | → 대표: "PRS는 대출" 금융당국, 회계처리 기준 손본다...기업은 자금조달 '비상' - 머니투데이 |
 | kifrs | asiae.co.kr | IFRS, PRS 회계처리 판단 보류…금융당국 기준 정립 예정 - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE9qR0lJOW5aYXN4Uk9LXzVwR1NYZFJaSFBCYjZDeWRnbi1BNVQ3OWh4ek4zNFlIelotdThfZ3BGVUF4WV9UU1VaaUkxUmVIV0c3bi1TbmJFQmZBeXNFRlZsNg?oc=5 | → 대표: "PRS는 대출" 금융당국, 회계처리 기준 손본다...기업은 자금조달 '비상' - 머니투데이 |
-| kifrs | srtimes.kr | 금감원, 상반기 회계심사·감리 지적사례 11건 공개 - SR타임스 | https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBFR1hnWEotcFNaZkFZMTJSNkw2bWR5ODJkeG1YZ2tZaVViZzRiWElfS0ZfOHhSdEhMSEthc2c1UDZxcEVFTkJPd1FSX3hzM1RNdHV4M1hoQUZWWW1iaXhneDA1M2JsT2fSAWtBVV95cUxPeURKRnpYSmZfTm1JVW9mM1lkWFN2bktTWjdod1BiWlNQUmw2eTUwdFZEUy1JcVVXNkRPaHNsREdzb0ZKYWZSNHBBdEJ5dlFPd0Q2eklZZ3hjUlprUEoybkpSb3NNS1pVdkdPMA?oc=5 | → 대표: 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 - 매일경제 마켓 |
-| kifrs | srtimes.kr | 금감원, 상반기 회계심사·감리 지적사례 11건 공개 | http://www.srtimes.kr/news/articleView.html?idxno=219278 | → 대표: 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 - 매일경제 마켓 |
-| kifrs | yna.co.kr | 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 | https://www.yna.co.kr/view/AKR20261202067000002?input=1195m | → 대표: 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 - 매일경제 마켓 |
 | kifrs | 이데일리 | 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 - 이데일리 | https://news.google.com/rss/articles/CBMigAFBVV95cUxQNWxObDM0QWZ5cW5EbS1oVXFjTnVDaUF2SXljLVNvaGw3TDBzekI2X1VibEcydm8wdGZaYkU4aTVGMHhGOER6NEh6YWc2aTBnQ1I1eXVNSXNjYjN1U1FEU0RSSlBGMTRONzh6S01SZzFKRExBak5SLTIzT0xxeG0wcw?oc=5 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
 | kifrs | ajunews.com | 금감원, 내년 새 회계기준 시행 앞두고 K-IFRS 설명회 개최 | https://www.ajunews.com/view/20261130073816481 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
 | kifrs | ajunews.com | 금감원, 내년 새 회계기준 시행 앞두고 K-IFRS 설명회 개최 - 아주경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSWUhzU094bmMyaHd6Q0tUUWYyZ1gwVkVFRkRHOVRGa1ROYWFjdGVjbGpyb3oxZU8xajV2Q1dhSUM5b3NMeVFHNUN0SFQtdmw1SVlTQ19hLS1DQdIBWEFVX3lxTFBQbnkwYS10LXE3Wk1YalRUbTA5ZnZreEN3eVpEaFhXX1lQVzFUMVBQMnRnN29FNmxQQXFuUFpiVFZnVWNvN3RWZ3RiZXJtTTdaY1VRUU9OckI?oc=5 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
 | kifrs | dailian.co.kr | 실무사례까지…금감원, K-IFRS 제·개정 내용 설명회 개최 | https://www.dailian.co.kr/news/view/1720784/?sc=Naver | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
 | kifrs | yna.co.kr | [게시판] 금감원, 내달 회계기준 제·개정 설명회 | https://www.yna.co.kr/view/AKR20261128054000002?input=1195m | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
 | kifrs | view.asiae.co.kr | 금감원, 내달 K-IFRS 제·개정 설명회…선착순 각 350명 | https://view.asiae.co.kr/article/2026112716555610618 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
-| kifrs | asiae.co.kr | 금감원, 내달 K-IFRS 제·개정 설명회…선착순 각 350명 - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aVkV0UmNheFNlVjdRUFkwa0F5bzJfZnJCZDlrSEJwZHp5WjN6cENMN1RidFhuQ19KVTBYVDV3SjlwNzF5NkdkOVc2SFR5SW9wcVNiU1JVdFpLZndra3VpMA?oc=5 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
 | kifrs | dailian.co.kr | 실무사례까지…금감원, K-IFRS 제·개정 내용 설명회 개최 - 데일리안 | https://news.google.com/rss/articles/CBMi-AFBVV95cUxPa1loaFFPVjBZZmxoSk5KclJDZUxSeTJrMFdnTGVpaHRxNUZiMzhKNk5HVHdMcHl3cmRGZWRLc2lsdXNYQTZ6VUpWVmRPQWh2elM0eWV6eGx6cUJqX2J1VFpJYmhZSWRpWTFuTi1kY0VvVjd4Unl3ZmNyVjdHRUEtNXlWUzZfR19kWGtpYjEyUnZCdWppSGJFMkYxcUl3ZldybHM1YmNEcXp0d2JSOUZ0Y3hBNnoyWHFybGpkRTc3VGZWSGVCNnhKbHlGVl94UmRpRWJUTERrQmZvRGdZelJwa05mMUQtLUlMYlRFSlF3ZUtyV09xRGxxWA?oc=5 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
-| kifrs | yna.co.kr | [게시판] 금감원, 내달 회계기준 제·개정 설명회 - 연합뉴스 | https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBaTBXQXdxd01sd0pMeTgtWjJpTUJYUFdpdmhUVFpYNDl0bGhqd09BWjdoZElDRkZ5NUx0clVQb2xfcUVPRUdMd1Y5bVBOUjByMnUtaVRfYkdJSGvSAWBBVV95cUxNYlFEbU1DRjU5czg3V0Z4U0dwcXU3ZXhYTVR3eGVXajlkLTVPWnNFSWh3cEJjWW90Q1hLekNLS0F0Z0U2Y0VGUW5kOVdCdnJUQy1kTGNlRnc5QThUT2xKbzQ?oc=5 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
+| kifrs | asiae.co.kr | 금감원, 내달 K-IFRS 제·개정 설명회…선착순 각 350명 - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aVkV0UmNheFNlVjdRUFkwa0F5bzJfZnJCZDlrSEJwZHp5WjN6cENMN1RidFhuQ19KVTBYVDV3SjlwNzF5NkdkOVc2SFR5SW9wcVNiU1JVdFpLZndra3VpMA?oc=5 | → 대표: 금감원, ‘2026년도 K-IFRS 제·개정 내용 설명회’ 개최 |
+| kifrs | asiatime.co.kr | 금감원, 내달 회계기준 개정 설명회…실무 대응 지원 | https://www.asiatime.co.kr/article/20261127500383 | → 대표: [게시판] 금감원, 내달 회계기준 제·개정 설명회 - 매일경제 마켓 |
+| kifrs | asiatime.co.kr | 금감원, 내달 회계기준 개정 설명회…실무 대응 지원 - 아시아타임즈 | https://news.google.com/rss/articles/CBMiXkFVX3lxTE50NjJXOU02Y05zWWRsR2VwTHFLUmJvYi12Wk1fMUtCTURzQWNheVNkeGNjdFdjNllvZVBrX291VWtXTl9iMzhLLWFFUmpmVjd1MG9tcjNBODFBYUJnVmc?oc=5 | → 대표: [게시판] 금감원, 내달 회계기준 제·개정 설명회 - 매일경제 마켓 |
 | kifrs | 이데일리 | 금감원, ‘2026년 회계법인·감사반 설명회’ 개최…내년 중점 회계이슈 점검 - 이데일리 | https://news.google.com/rss/articles/CBMigAFBVV95cUxNZnRVc2hhanM2WXQzWWZfSDFLLTFUQ0VjVHFyRmw4dFpLVkVxcHVqY1l4OWNCTDMwUDdnWFF3SUpPdEVDcEhJeGFKdFNxUzRFN1BQRzBLcHRjOXdPMUtlSmVnZTRjNGJzeHZOYUpXdVFoc21FcWJNRHBUMUZoMDdRNw?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | econovill.com | “내년 회계기준, 어떻게 달라지나”…금감원, 내달 K-IFRS 설명회 - ER 이코노믹리뷰 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5yYlRNMEZRampHZjFkSHBMd0dybVlsY0d6SFV6TlFSSmtTTFl2OV9kSWk1NVZsejFmT250RC1hOWNIY2N2dVdodDRVV01RRnlXZHdDNG50QVRwRDd5c0g4UFdDSWNIT2dFQ3J2Zg?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | econovill.com | "내년 회계기준, 어떻게 달라지나"…금감원, 내달 K-IFRS 설명회 | https://www.econovill.com/news/articleView.html?idxno=758832 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
@@ -363,46 +359,43 @@
 | kifrs | pointdaily.co.kr | 새 'K-IFRS' 도입 대비…금감원, 내달 제·개정 설명회 연다 - 포인트데일리 | https://news.google.com/rss/articles/CBMicEFVX3lxTFAySDhGdWZHcmIzSG5Gb2ZDN0dzMFNHLVNsWC1iUENvQmlXeWJhM2lGOHZsV1Z6NkMwMVlLaFpTaEJXQlVaRjhIMl9ONG9yc1MxeDV1WktQRVdzYnBkamFWTWNwcUxfQ202QkxEQkxpM2vSAXRBVV95cUxNcXVOdzlST3ZMVXoxd2QwZ1ZjYnQwSVpOZWNveXAtUjQxVW5DYWZoZlVFSndiV1NsS0J2MER0SHp1dnNEYTNDblZGOXlSaFlnWkphZlM5Z3hFTHJwN2RuVlk0aHJZQTQ1d3FEaXlCeUsybjVOWQ?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | tradersunion.com | 금융감독원, 2026년도 K-IFRS 개정 설명회 개최 - Traders Union | https://news.google.com/rss/articles/CBMilAFBVV95cUxQNlJ5RjJTaXJrOV9feXNCRUNiRGxPaEtkdy1RaFFXR2w2a2xLcmo2WGxWZDVRWTAyRmxGalgzVGM1OWxBY3VGRkVzencyYjA1MldnZ29pQ1RzekJVSFFxNzZHTjdRRGQwdUh5cUZKVFVlVVlTTkx6RGctUFNhLU1YNlRPSm84VGdGbXFZaUdwU3JORnZJ?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | pointdaily.co.kr | 새 'K-IFRS' 도입 대비…금감원, 내달 제·개정 설명회 연다 | https://www.pointdaily.co.kr/news/articleView.html?idxno=327957 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
-| kifrs | asiatime.co.kr | 금감원, 내달 회계기준 개정 설명회…실무 대응 지원 | https://www.asiatime.co.kr/article/20261127500383 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | news1.kr | 금감원, 내달 K-IFRS 개정 설명회…기업 회계 실무자 등 대상 | https://www.news1.kr/finance/financial-policy/6369594 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | news1.kr | 금감원, 내달 K-IFRS 개정 설명회…기업 회계 실무자 등 대상 - 뉴스1 | https://news.google.com/rss/articles/CBMiY0FVX3lxTFBxU3lva0d3WDJRcHlZSXlHNXlWSlZjY3hxRGZaZ0ltUVEtWm5IUjZZbi03X0JwOHk4V2NoX1U4TmVNX1ctUFNRTE5uc1B6RjBOVHl3MGNGTkdXN080Nl9oeEExUQ?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
-| kifrs | asiatime.co.kr | 금감원, 내달 회계기준 개정 설명회…실무 대응 지원 - 아시아타임즈 | https://news.google.com/rss/articles/CBMiXkFVX3lxTE50NjJXOU02Y05zWWRsR2VwTHFLUmJvYi12Wk1fMUtCTURzQWNheVNkeGNjdFdjNllvZVBrX291VWtXTl9iMzhLLWFFUmpmVjd1MG9tcjNBODFBYUJnVmc?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | mediapen.com | 금감원, 내년 새 회계기준 시행 대비 설명회 개최 - 미디어펜 | https://news.google.com/rss/articles/CBMiVEFVX3lxTE80dGNxVlhWZnZzWC1RRkVqbzROekU5MjM2Qi1FZnQ0Q1V1cTZjSVhCcVpZSW1QakJrcUV4cVdEYVNrblJoTjBRVFZmYTh4OUhYVTF3RtIBWEFVX3lxTE13ejNXVnNXOTZxT0xIR19sZHZRcXU5OHdDMkdjTHdYMmliM0xKdkh3a1hqRTVtT3NsV1hRY2JHeWFSUjltWVhVSVNVbkw0OUtxNzNGaXJaQ3Q?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
-| kifrs | etnews.com | 금감원, 2027년 새 회계기준 시행 앞두고 설명회 - 전자신문 | https://news.google.com/rss/articles/CBMiTkFVX3lxTE9qQUZNQldEb2hZX2RCblF2QUxCSlRuRC12Z0JRNTV5V1JkMTRaaWdSQnVNcEctZkp0RktKcS1ZcHlqSXFZSG9LR2dfcXJZZw?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | etoday.co.kr | 금감원, 내년 새 국제회계기준 시행 앞두고 기업·감사인 설명회 - 이투데이 | https://news.google.com/rss/articles/CBMiVEFVX3lxTE0tenNoWWpQV1pCTkEzR09lU1MtdUlkcFR0Q21xVndvOW9lNV9mWklja3pBd0liVEFDNzc0Mkczc3VWQm5rMV9xeUw2WTBGVnpfV0lDSQ?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
+| kifrs | etnews.com | 금감원, 2027년 새 회계기준 시행 앞두고 설명회 - 전자신문 | https://news.google.com/rss/articles/CBMiTkFVX3lxTE9qQUZNQldEb2hZX2RCblF2QUxCSlRuRC12Z0JRNTV5V1JkMTRaaWdSQnVNcEctZkp0RktKcS1ZcHlqSXFZSG9LR2dfcXJZZw?oc=5 | → 대표: 2027년 K-IFRS 제1118호 시행 대비…금감원, 설명회 두 차례 연다 |
 | kifrs | tfmedia.co.kr | 회계기준위, ‘IFRS 19 자회사 공시’ 국내 도입 않기로 - 조세금융신문 | https://news.google.com/rss/articles/CBMiY0FVX3lxTE1uY3NwYVpRRFByS1AxeGNkTmpsb2tGLVVlSUJxSEZrRTBoOGVuU2NFSzBaZ2U0VEhiRGNtMHVZUlVYd3FJcVB5NXlIYXQ4RFFidEp3c1BQdDlGdHNYZDdhRGthOA?oc=5 | → 대표: 자회사 공시 줄여주는 'IFRS 19' 국내 도입 안 한다…"수요·효과 불분명" - 한국경제 |
-| kifrs | 서울경제 | 금감원 “기업에 위험 남는 PRS, 대출 채권으로 인식해야” - 서울경제 | https://news.google.com/rss/articles/CBMiUkFVX3lxTFBGVkdiU1NNcFdadEk1bmxvcnBSR0lTekRVWHpBdTJhcDNaR3lkOG1Zdl9lbXJtaW5jT3BsenFuZy10X1Z6bHJDY3dFZ2c3LVNSWnfSAVNBVV95cUxQNl9TMEsyRW1yclduZDRIcEp2RUFEYTJQS2xqYkNZby1Pa2VVb0hEV3k5SjhBVGhFajFzelFvRTBhUFhjOGtRRmpmRVQ1Qlc4dnBxaw?oc=5 | → 대표: 금감원 "PRS, 진성매각 아니면 '대출'"…기준은 추가 논의 - 머니투데이 |
-| kifrs | dosyahaber.com | 금감원, 위험 남긴 PRS 계약 양수자 '대출채권' 회계처리 기준 제시 - Dosya Haber | https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZQ0FlVzQ1dG1nZG1oT1dRdktVc0RpOHNpcC1JWmU2UEFMQnZNVzlBc0FCTWgtY2tJM19HbEdhMy1lNmRuWkl4UjBLS1FpSkNQdm8zc19mV3VOVGVQTEJHNFRvajc?oc=5 | → 대표: 금감원 "PRS, 진성매각 아니면 '대출'"…기준은 추가 논의 - 머니투데이 |
-| kifrs | safemoney.co.kr | 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 분류" - 세이프머니 | https://news.google.com/rss/articles/CBMibkFVX3lxTE96YVhtd3VFRE41OEZBTnc1OU90THF1UU53OWtPUjEzbkVIWk5PWTJ6TzZTdUZBZ0dSR1BhN1E2ZFJ2YXZ3Qm1uN1pFSHlINFN0X3lfa0p4MFRhSDFpdGptTFdXamRjR1lUM29tbzhn?oc=5 | → 대표: 금감원 "PRS, 진성매각 아니면 '대출'"…기준은 추가 논의 - 머니투데이 |
-| kifrs | viva100.com | 금감원, 회계감리 지적사례 11건 공개…매출 부풀리고 손실 은폐 | https://www.viva100.com/article/20261202500859 | → 대표: 금감원, 회계감리 지적사례 11건 공개…매출 부풀리고 손실 은폐 - 브릿지경제 |
-| kifrs | mediapen.com | 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 | https://www.mediapen.com/news/view/1141837 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | etoday.co.kr | 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공... | https://www.etoday.co.kr/news/view/2655696 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | g-enews.com | “상장 유지하려 매출 뻥튀기”…금감원, 회계심사·감리 지적사례 11건 적발 - 글로벌이코노믹 | https://news.google.com/rss/articles/CBMihwFBVV95cUxNZ0JiZW9mTnJyNWZLQWpTT0pDcjY1dTdCOTFFb2daQWRtbGloWVNjZjNibU9sazk5OWpTUmc2Z29WNzBYQVN4UWtYZ3lZLXRvTE42MDdoUl9XT0RtUTlaQWUtTHhHcU1vMWN0NzhvY3JpV1R1RnBkc3NLQmlZYWk2YVJrUmhqRXc?oc=5 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | news1.kr | 관리종목 피하려 매출 뻥튀기…회계심사·감리 지적사례 공개 - 뉴스1 | https://news.google.com/rss/articles/CBMiY0FVX3lxTFBSVHV4U1hPNEgta0RWOHZ0ejVqU21KVVZ1RmZWc2U0S2xMX19rVkpXYllSOGNzcjNkMHNNaVV2cFZjMW91el80NWREWHJZeXZZM0dXdllMelduVkFwT29rek5aOA?oc=5 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | g-enews.com | “상장 유지하려 매출 뻥튀기”…금감원, 회계심사·감리 지적사례 11건... | https://www.g-enews.com/view.php?ud=20261202151400494923c501012_1 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | news1.kr | 관리종목 피하려 매출 뻥튀기…회계심사·감리 지적사례 공개 | https://www.news1.kr/finance/financial-policy/6373458 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | dt.co.kr | 관리종목 피하려 매출 부풀리기…상반기 회계·감리 지적 사례 공개 | https://www.dt.co.kr/article/12098433?ref=naver | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | asiae.co.kr | "매출 부풀리고 재고 수량 조작" 금감원, 회계감리 위반 사례 11건 공개 - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SQy1nVi01ZVVhZlRoZTV3MlFJLXZfR2MwQkNBZDVLMzZSQ1plUldGZVpuVVZDLVJ0MXBmYVQ0WDJFdnUybGdtZERSMjlGSzlnOFFlQTUzYnVrTFhNQTVzYg?oc=5 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | pointe.co.kr | "연결서 손상처리하고 별도선 누락"…금감원, 2026년 상반기 회계감리 ... | https://www.pointe.co.kr/news/articleView.html?idxno=88755 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
-| kifrs | view.asiae.co.kr | "매출 부풀리고 재고 수량 조작" 금감원, 회계감리 위반 사례 11건 공개 | https://view.asiae.co.kr/article/2026120209124294393 | → 대표: 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공개 - 이투데이 |
+| kifrs | 머니투데이 | 금감원 "PRS, 진성매각 아니면 '대출'"…기준은 추가 논의 - 머니투데이 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zRGNSX21ZZXBQMUtMeGFUSHprdWxtVEU0Qnl4NFUxa1ZtUnptWFRuY3hzOVpQdE85cEg4b3ZOc05XRlpvNzNRUkQ5emdfdzRGY0NmZEFjVTZ6ejdTempYZy16YUZWcEdn0gFuQVVfeXFMT3Z6VEZKLXFEV0VIeC16VXJTanNSMW0yQXdaUU1jdXpKemdOZ25MOXJtVzlxZy1aSmNyRUJ0SVZwYUFsTU4wcFpjd2Vha29NWFFSbU9IYk9tVUJyRlpockFPTmJvS21SbzF0SVAxNlE?oc=5 | → 대표: 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 인식" - 매일경제 마켓 |
+| kifrs | 서울경제 | 금감원 “기업에 위험 남는 PRS, 대출 채권으로 인식해야” - 서울경제 | https://news.google.com/rss/articles/CBMiUkFVX3lxTFBGVkdiU1NNcFdadEk1bmxvcnBSR0lTekRVWHpBdTJhcDNaR3lkOG1Zdl9lbXJtaW5jT3BsenFuZy10X1Z6bHJDY3dFZ2c3LVNSWnfSAVNBVV95cUxQNl9TMEsyRW1yclduZDRIcEp2RUFEYTJQS2xqYkNZby1Pa2VVb0hEV3k5SjhBVGhFajFzelFvRTBhUFhjOGtRRmpmRVQ1Qlc4dnBxaw?oc=5 | → 대표: 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 인식" - 매일경제 마켓 |
+| kifrs | safemoney.co.kr | 금감원, PRS 양수자 회계처리 기준 제시 - 세이프머니 | https://news.google.com/rss/articles/CBMibkFVX3lxTE96YVhtd3VFRE41OEZBTnc1OU90THF1UU53OWtPUjEzbkVIWk5PWTJ6TzZTdUZBZ0dSR1BhN1E2ZFJ2YXZ3Qm1uN1pFSHlINFN0X3lfa0p4MFRhSDFpdGptTFdXamRjR1lUM29tbzhn?oc=5 | → 대표: 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 인식" - 매일경제 마켓 |
+| kifrs | dosyahaber.com | 금감원, 위험 남긴 PRS 계약 양수자 '대출채권' 회계처리 기준 제시 - Dosya Haber | https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZQ0FlVzQ1dG1nZG1oT1dRdktVc0RpOHNpcC1JWmU2UEFMQnZNVzlBc0FCTWgtY2tJM19HbEdhMy1lNmRuWkl4UjBLS1FpSkNQdm8zc19mV3VOVGVQTEJHNFRvajc?oc=5 | → 대표: 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 인식" - 매일경제 마켓 |
+| kifrs | gokorea.kr | 금감원 "PRS 위험 양도자에 남으면 대출채권 인식"·회계기준 제시 - 공감신문 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE1mWTRKNGh4TFJPdGQ3bE5XOFNOeDZHUDlsU1ppUTl3aFJhLVN6RVo2WHZNUWFOb29Oc1U2eFJEMS1DWnBZZHY0bU84dG5wa2lNSHNBMHA3VHZBVUFxeEFuUzV4SnhiSU1w?oc=5 | → 대표: 금감원 "PRS 위험·보상 양도자에 남으면 대출채권 인식" - 매일경제 마켓 |
+| kifrs | viva100.com | 금감원, 회계감리 지적사례 11건 공개…매출 부풀리고 손실 은폐 | https://www.viva100.com/article/20261202500859 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | etoday.co.kr | 관리종목 지정 피하려 매출 부풀려…금감원, 회계감리 지적사례 11건 공... | https://www.etoday.co.kr/news/view/2655696 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | yna.co.kr | 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 - 연합뉴스 | https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtMWMxOHl0eVNxNlgtS3FWQlpfZDJlRTJ1M1FZR3Q3bmlOQlRqVW5ILTNtcWw4TWVwYnFsUEtfbGdQbTdRZDBGYkZmMnlRMktpbjRKLWV6eG9IOWvSAWBBVV95cUxNUUVMZ2g4Z0Q1RHJqX09zSGt6RTkwVUMxa1dPYndMdmp3RGpMc2xheUtDdTRoY2lBRzdYVkNQOWpJckxHLXNHSmdLNVhPUGxyQ1ZqUVBiX3laU25lYUljQUM?oc=5 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | g-enews.com | “상장 유지하려 매출 뻥튀기”…금감원, 회계심사·감리 지적사례 11건... | https://www.g-enews.com/view.php?ud=20261202151400494923c501012_1 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | news1.kr | 관리종목 피하려 매출 뻥튀기…회계심사·감리 지적사례 공개 | https://www.news1.kr/finance/financial-policy/6373458 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | srtimes.kr | 금감원, 상반기 회계심사·감리 지적사례 11건 공개 | http://www.srtimes.kr/news/articleView.html?idxno=219278 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | dt.co.kr | 관리종목 피하려 매출 부풀리기…상반기 회계·감리 지적 사례 공개 | https://www.dt.co.kr/article/12098433?ref=naver | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | yna.co.kr | 금감원, '매출 부풀리기' 등 회계심사·감리 지적사례 11건 공개 | https://www.yna.co.kr/view/AKR20261202067000002?input=1195m | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | pointe.co.kr | "연결서 손상처리하고 별도선 누락"…금감원, 2026년 상반기 회계감리 ... | https://www.pointe.co.kr/news/articleView.html?idxno=88755 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
+| kifrs | view.asiae.co.kr | "매출 부풀리고 재고 수량 조작" 금감원, 회계감리 위반 사례 11건 공개 | https://view.asiae.co.kr/article/2026120209124294393 | → 대표: 관리종목 피하려 매출 부풀리기…금감원, 회계감리 지적사례 공개 |
 | esg | 임팩트온 | 美 강제노동 규제 따르다 中서 제재받을 수도…공급망 실사 딜레마 | https://www.impacton.net/news/articleView.html?idxno=30917 | → 대표: EU 배터리 공급망 실사 완화…면제기준 5배 확대, 대기업 협력사 관리 의... |
 | esg | 이데일리 | ESG 의무공시 1년여 앞으로…“기업 법적 리스크 대비 서둘러야” - 마켓인 | https://news.google.com/rss/articles/CBMic0FVX3lxTE5RU3E5Sy1HWThETU15X0xDOC1lRWxRekFqTkNkcTZCaWdSVUhOcFl3Q0IyN25TREtMVGxQNWUwZ0haU0lOWG9fVmF4TG9YWUZmbC1udmtibzNVU05KNVZmMlpnT1lISEtwOS1ocXE5dmNiVVU?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | amenews.kr | “ESG 공시 의무화 대비 탄소관리·법적 리스크 대응 시급” | http://amenews.kr/news/view.php?idx=68947 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | newsis.com | "ESG 공시 의무화, 법적 리스크 선제 대응해야"…대한상의 콘퍼런스 개최 - 뉴시스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE1HREZHS3JxYURCOUFFYXlEaS12STdMWlJ3dl9nemtaZmt0b3dwTk52bFhKaGpuVWVyVkg2UW1uamJRRDNjT0JtV0JJb2t3ZkhtYTdYY1VWcTI1U3JRR3NVX9IBeEFVX3lxTE5oa09FeDhNRWJsUXRHUWU2V205RGRxanlERzJidnA1Nkpfa2s3aEpaUjNINndaRWdWY1d6TmluWmJWYkUzVm4wT3d4SFpNQ1VjTFRMRm1XV0FKQ0gtVV9pQ290dkpFTlA4TVoyNGR5Z3JiRjJoNU1lTA?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
-| esg | hankookilbo.com | 2028년 ESG 공시 의무화… 기업들 탄소 관리·법적 리스크 대비해야 - 한국일보 | https://news.google.com/rss/articles/CBMijgFBVV95cUxPS1U4VXdlaWlGcDhLdTNwcUJTM29PeEtmb1FMeEJxcFFscERINUNya3VjOGlIbjNBX1VaNUZwa2Z1QldDcFI4OXN4bmR2dkwyQWI4eHZCejJhbjNRZDVyeElVbkZrY0JEdkx6NFAtZnVfNHJDMXd1Q2U4eFl1MkZwWG5iaXpvUWZ0ZzhtMTR3?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
-| esg | dt.co.kr | ESG 공시 의무화 1년 앞…대한상의 “기업들, 법적 리스크 대비 서둘러야” - dt.co.kr | https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oZzJ0UHBHR3U5NnF6WWlCNkhaX3V6Q1NCZmg5SmYzaVh2NHRMQlhmTzM4Y0htTGdzWmdxNHRCNlZsWnVuTExhOWM1azMyUQ?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | viva100.com | 1년 남은 ‘ESG 공시’ 의무화⋯ “법적 리스크 점검 서둘러야” - 브릿지경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0dGxDZVRaSHdaRHA2TGkyeERzR0xHTzdCUllqdzdXZDFiRXVMcm5VMVN3WV9vc3Jma0dic2NwWkhKamU2QUlZNm0xbXBZVUNvUGVya2xyZmhLZw?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
+| esg | hankookilbo.com | 2028년 ESG 공시 의무화… 기업들 탄소 관리·법적 리스크 대비해야 - 한국일보 | https://news.google.com/rss/articles/CBMibkFVX3lxTE0wLXdUWE9raFJpckwtOEVyTGpQenBUNXZDWW16UzdCTmJXeEZJemZZZmgtSF9mdkd0YWx4VVliNXRWeXg0NXEwYzFJSE5ZbFFlc05XaXl0X040ckdIVGdOSVJpU3d3eVdiX3dfem9B0gFzQVVfeXFMT2gwblVWcWk3dXVRN1lDY2w1Qy0wZFcxd0F6UUxFclhsYkJzTW11eDlxNjZ3TF9xWnNQSlZFeHZFWmptRlQ0bnFvcFhzMnNETG4taEtWVkFaZGVWSEVkMmxhVF81U19pV29uWFZYWExpM3BtZw?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
+| esg | dt.co.kr | ESG 공시 의무화 1년 앞…대한상의 “기업들, 법적 리스크 대비 서둘러야” - dt.co.kr | https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oZzJ0UHBHR3U5NnF6WWlCNkhaX3V6Q1NCZmg5SmYzaVh2NHRMQlhmTzM4Y0htTGdzWmdxNHRCNlZsWnVuTExhOWM1azMyUQ?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | worktoday.co.kr | ESG 공시 의무화 1년 앞두고 기업 대응 본격화 … “탄소 데이터·법적 리스크 대비, 지금이 골든타임” - 워크투데이 | https://news.google.com/rss/articles/CBMibEFVX3lxTE1icnNKdThDejJkT0JHNXN5eU1kYjNoWTIyRHMxeWw1TmpCODBuLW1EU1hFeUFYbjc0aHZWSVRvcTNCdEQ2T1VyTnRCR2phVEgtWllhYTF3R1IyN284LWpEOEdiS19KMnNfcjFMMw?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | hansbiz.co.kr | ESG 공시 의무화 앞둔 재계…“법적 면책 장치 보완해야” - 한스경제 | https://news.google.com/rss/articles/CBMib0FVX3lxTFBQcEJaN2dYWURvbG1nY0dDajlvXzNIelptMXhPM2FBZ0xxcFlUSUhpOHhhZWJEeHFNNkdoT25EQlAydkxPMU0wZE9DRElBbTQydTE5WmhOdVcxTjN5cHpoNjFiUWxidGRWMjJOdW45SdIBb0FVX3lxTFBQcEJaN2dYWURvbG1nY0dDajlvXzNIelptMXhPM2FBZ0xxcFlUSUhpOHhhZWJEeHFNNkdoT25EQlAydkxPMU0wZE9DRElBbTQydTE5WmhOdVcxTjN5cHpoNjFiUWxidGRWMjJOdW45SQ?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
-| esg | m.dailian.co.kr | ESG 공시 의무화 1년 앞…기업들 "탄소 데이터·법적 리스크 지금 대비해야" - 데일리안 | https://news.google.com/rss/articles/CBMiU0FVX3lxTFBiMWhGQ3JaNlYzNkUzQW5iMTBOUWxWYTBZNUVlOWlmRjduSTdKWXdlak9mQ1dPTmJEZnBQWkFvRExPQ0N4cGVubHVGU3dyaEhkOU5r?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
+| esg | dailian.co.kr | ESG 공시 의무화 1년 앞…기업들 "탄소 데이터·법적 리스크 지금 대비해야" - 데일리안 | https://news.google.com/rss/articles/CBMi7gFBVV95cUxOVkJLbm9QaHhMeERpUi1iWDlUN1d6ZnZCT2NlNldDcjF2MF9sRXZNQ3lwbWgycVJWOW1wZmtPQTF5V185SFVUMy1HNDN6VXE3d3dxS1llTVVsMDNmeVF0WHVpX0wxNnM2d1N0MXg4ancyMVhKQnk4aWRadGtiOUg3UWpESTJkV2pfN09zRTlldGMydTFlQ2hoNjRUQ2VxZ05ZWUlMNWduYld6XzJuYm9OUThUWUpqVF9aUFVRSkdacmctcldVRGtIQTJqUWtsRkZsNlZzRlk0RzNXSFpJOS1KelFWREtuRTZXeGhheHhn?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | twaslnews1.twaslnews.com | 2028년 ESG 공시 의무화…상의 ‘법적 리스크 대비해야’ - شبكة تواصل الإخبارية | https://news.google.com/rss/articles/CBMiU0FVX3lxTE9aQXkxV2RCMUJoSURCRk1KamlUSVJsRmNJQy1pbk5tcEpDNndGY0Zxc21FSmtmMmMxVER5bHZ0TkRMeHVvNm03SG1TTTlOcUV5MFRr?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | dailian.co.kr | ESG 공시 의무화 1년 앞…기업들 "탄소 데이터·법적 리스크 지금 대비해... | https://www.dailian.co.kr/news/view/1721438/?sc=Naver | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | worktoday.co.kr | ESG 공시 의무화 1년 앞두고 기업 대응 본격화 … "탄소 데이터·법적 리... | http://www.worktoday.co.kr/news/articleView.html?idxno=92902 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | g-enews.com | 1년 남은 ESG 공시 의무화…"데이터 체계·법적 리스크 점검 서둘러야" | https://www.g-enews.com/view.php?ud=20261130083639310427fa31d75c_1 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
 | esg | efnews.co.kr | 2028년 ESG 법정공시 의무화 ... "탄소 데이터·법적 리스크 대비, 지금이 골든타임" - 파이낸셜신문 | https://news.google.com/rss/articles/CBMia0FVX3lxTFB1YkttX1ZxZzM3VUJmRGZXYjRBUXB1S1B2WkVDNTB4TElrX0NtSzdQR1BvTGRVNl9JbnJmdWZVMEk2RTV0cS1KN19yTDJoSWZ3M1FfN2tpSXhXMDAyc2hodmZMdXNFQldOVE9Z?oc=5 | → 대표: "ESG 공시 의무화 대비 서둘러야…탄소 데이터·법적 위험 관리가 핵심" - 파이낸셜뉴스 |
-| esg | edata.ekn.kr | ESG 공시 의무화 코앞으로…기업별 데이터 관리 ‘제각각’ - 기후에너지데이터뱅크 | https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tMXlWRVBfMUpGeEtzWDZ3RjNjV2VRd2lyRThnVzRtcFlFNW92blhGZFNMSXN1Mk1icDZLVzlQWmIyblBJNDVCa0dkalVlMFQzblo5UF9NelBIZ0VwcEE?oc=5 | → 대표: 정일택 금호타이어 사장 "ESG 공시 의무화 선제 대응…데이터 관리 고도화" - 파이낸셜뉴스 |
-| esg | tw.tradingview.com | [단독] 국회 예정처 "ESG 공시, 주요국 대비 지체…제조 기업 사각지대" - TradingView | https://news.google.com/rss/articles/CBMiaEFVX3lxTE9RajdIazJ3M2hCWWx6N2RPc2s5aUZLVk9sb0Z5MFRXZHBEMG41Q2VHUHc5MnBiUGx1STAyNGpENDBUS21wcEFPS2FtcVV3RGpyV012R1YyOTFIR01qX1dEZzR1NDZlMEQt?oc=5 | → 대표: 당정 'ESG 공시 의무화' 연내 입법 추진, 국회 심사 재개에 적용 범위·기업 부담 절충 주목 - 비즈니스포스트 |
-| esg | joseplus.com | 회계기준원, KSSB 공시기준 파일럿 테스트…전문가 TF 논의 착수 - 조세플러스 | https://news.google.com/rss/articles/CBMiWEFVX3lxTE1RaUpIeDFhcmlxZnNlRzdmaGpSQlVFSmNZVW5SZEE1a3JEQVEtQzc0MGJBWlg4dVRiSF80ZmREakM4NGVqbTJYcFhQNURTVV9DZ0J5T3JBd2TSAVNBVV95cUxQVXlNZWU5R19CVWs4MUZ3S3lnTEhGRGxmTlZCcXcwM1I2RkpwMWhDN2x0TkNkTlhyaGdKZ0FoZmU1T1BxRElhZ1N3M09ZaTJqTDAzYw?oc=5 | → 대표: 회계기준원, KSSB 공시기준 전문가 TF 가동···실무 쟁점 52건 논의 - 서울파이낸스 |
+| esg | m.ekn.kr | ESG 공시 의무화 코앞으로…기업별 데이터 관리 ‘제각각’ - 에너지경제신문 | https://news.google.com/rss/articles/CBMiW0FVX3lxTE9Gay1aWXhnS3ZmaXhNRlRvTkR6NkhYeDFnTVJhM1RLSjlzb2NWVHhzWkJEZ0VBbVpteGJONXdkMHYtcVRfd2hMYUZTc2lyLVIwVkJjV3cxX2dDc28?oc=5 | → 대표: 정일택 금호타이어 사장 "ESG 공시 의무화 선제 대응…데이터 관리 고도화" - 파이낸셜뉴스 |
 | esg | paxetv.com | 상장협, ESG 공시 실무교육 실시…2028년 의무화 대비 지원 - 팍스경제TV | https://news.google.com/rss/articles/CBMiaEFVX3lxTFBWVlJBV0tobXZxeWRCVEctRkpCeVptamdtX3czV2F1UldncUNvMzQwRmg1QnlhbVhXcTdRbjVJVEVhWWVoSzdKbmt5clJCSHIycHVUUHVYRmFuaFMtV3UzMzRDLVMtbUph?oc=5 | → 대표: ESG 공시 의무화 앞두고 기업 실무 점검···상장협, 대응 교육 강화 - 여성경제신문 |
 
 ## excluded:smb_only (11건)
@@ -427,7 +420,7 @@
 |---|---|---|---|---|
 | esg | 한국회계기준원 | 2026년 제9회 지속가능성기준위원회(IFRS 재단 정관 개정 공개초안에 대한 검토의견) | https://www.kasb.or.kr/front/board/calViewA.do?seq=1133 |  |
 
-## collect:event_announcement (32건)
+## collect:event_announcement (31건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
@@ -445,13 +438,12 @@
 |  | 금융감독원 | 금융위원회, 제5차 금융업권 생산적 금융협의체 개최 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228598&menuNo=200218 |  |
 |  | 금융감독원 | 금감원, 보험회사 성과평가 관행 개선 워크숍 개최 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=227573&menuNo=200218 |  |
 |  | 금융감독원 | 금융감독원, 제4차 소비자위험대응협의회 개최 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=226953&menuNo=200218 |  |
-|  | 정책브리핑(국세청) | 연말정산을 더 편리하게, 일괄제공 서비스 이용 안내 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791934&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
 | esg | viva100.com | KB증권, 지속가능성보고서상 2년 연속 수상…ESG 공시 역량 인정 - 브릿지경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBIS1U5YTZWMkJPMGRheUhwbURGd3N1bFI3dG9Bb2ZkX3gxLWlOTlhuRTEtaTZGay1QWG16WGl0V1VEdlZFM3pGM1ltTEdEcVJuem5ZRDBxOHFjQQ?oc=5 |  |
 | esg | thepublic.kr | KCC, 지속가능성보고서상 12년 연속 수상…ESG 공시 체계 강화 | https://www.thepublic.kr/news/articleView.html?idxno=328481 |  |
 | esg | news1.kr | "ESG 공시 정교화"…KCC, 지속가능성보고서 12년 연속 수상 | https://www.news1.kr/industry/sb-founded/6366089 |  |
 | esg | smartbizn.com | 한샘, ESG 공시 기준 선제 반영···지속가능성보고서상 2년 연속 수상 | https://www.smartbizn.com/news/articleView.html?idxno=160624 |  |
-| esg | thefirstmedia.net | 한샘, 지속가능성보고서상 2년 연속 수상…글로벌 ESG 공시 기준 반영 | http://www.thefirstmedia.net/news/articleView.html?idxno=214622 |  |
 | esg | thefirstmedia.net | KCC, 지속가능성보고서상 12년 연속 수상…ESG 공시 체계 고도화 | http://www.thefirstmedia.net/news/articleView.html?idxno=214593 |  |
+| esg | thefirstmedia.net | 한샘, 지속가능성보고서상 2년 연속 수상…글로벌 ESG 공시 기준 반영 | http://www.thefirstmedia.net/news/articleView.html?idxno=214622 |  |
 | esg | the-pr.co.kr | KCC, 지속가능경영 12년 내공…보고서상 연속 수상 | https://www.the-pr.co.kr/news/articleView.html?idxno=63488 |  |
 | esg | bizwnews.com | KCC, '12년 연속 우수보고서상' 수상…"지속가능경영 경쟁력 입증" | http://www.bizwnews.com/news/articleView.html?idxno=153071 |  |
 | esg | newslock.co.kr | 한샘, 지속가능성보고서상 2년 연속 수상…ESG 공시 기준 반영 | http://www.newslock.co.kr/news/articleView.html?idxno=140912 |  |
@@ -468,7 +460,7 @@
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
-| kifrs | digitaltoday.co.kr | 휴림로봇, 회계처리기준 위반 항소심 무죄 판결에 검찰 상고장 제출 - 디지털투데이 | https://news.google.com/rss/articles/CBMie0FVX3lxTFBUQnU5NXltRk1KMEFvVGxsdVd0blR3ZWRuRnlKZTB1STVoeFJ3aGhUSGhnMTI5R2JYZjVWVC1oUkxnZF9XdDEwTVE3Q0c0Y0lYNVR6R0ZaTkF4anc2OWFRWER0WG5lTUNocFZrYVRSdVZWb0F0ckhyRnk0dw?oc=5 |  |
+| kifrs | shinkim.com | 금융감독원이 회계심사에서 회계감리로 전환한 사건을 무혐의 종결로 이끌어낸 사례 - 법무법인 세종 | https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ZRFdYcmtFb3ZBcVo4Ykh1QTdwOEpVNTUwUmVURUVPMkNsenJzUWJMeGdFVWFWWDVNdURvbDNJWk91elBXWjFXTWkyYzFKTXF2VEhURHV3?oc=5 |  |
 
 ## collect:law_name_mismatch (7건)
 
@@ -482,10 +474,13 @@
 | tax | 국민참여입법센터 | 지방세특례제한법 시행령 일부개정령안 입법예고 | https://opinion.lawmaking.go.kr/gcom/ogLmPp/89360 |  |
 | tax | 국민참여입법센터 | 지방세특례제한법 시행규칙 일부개정령안 입법예고 | https://opinion.lawmaking.go.kr/gcom/ogLmPp/89358 |  |
 
-## collect:no_category (293건)
+## collect:no_category (280건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
+|  | 금융감독원 | FSS 어린이 금융스쿨 8기 참가자를 모집합니다 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250326&menuNo=200218 |  |
+|  | 금융감독원 | 2026년 3분기 증권, 선물회사 영업실적 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250325&menuNo=200218 |  |
+|  | 금융감독원 | 금융권 장애인 고용 JOB아라 아이디어 챌린지 시상식 개최 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250319&menuNo=200218 |  |
 |  | 금융감독원 | 실손보험 백서 정책 토론회 개최 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250317&menuNo=200218 |  |
 |  | 금융감독원 | 2026년 가계금융복지조사 결과 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250315&menuNo=200218 |  |
 |  | 금융감독원 | 퇴직연금 IRP, 개설방식에 따라 수수료가 달라질 수 있습니다 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250314&menuNo=200218 |  |
@@ -718,8 +713,6 @@
 |  | 금융감독원 | 사망자 명의의 불법 금융거래, 사망신고 ‘다음 날’부터 즉시 막는다 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=226954&menuNo=200218 |  |
 |  | 금융감독원 | 금융 인허가, 등록 사전협의 절차가 더욱 편리해집니다. | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=226952&menuNo=200218 |  |
 |  | 금융감독원 | 2026 범금융권 보이스피싱 예방 주간 개최 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=226951&menuNo=200218 |  |
-|  | 금융감독원 | 금융, 외환, 부동산 등 부문별 리스크 종합 점검 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=226661&menuNo=200218 |  |
-|  | 금융감독원 | 토큰증권 정책방향 발표 | https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=226659&menuNo=200218 |  |
 |  | 금융감독원 | 건설회사의 건설계약 관련 우발부채 주석공시 모범사례 | https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=132630&menuNo=200435 |  |
 |  | 금융감독원 | 가상자산 관련 주석공시 모범사례 | https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=132533&menuNo=200435 |  |
 |  | 금융감독원 | 전기오류수정 관련 주석공시 모범사례 | https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=132530&menuNo=200435 |  |
@@ -730,6 +723,7 @@
 |  | 금융감독원 | 공정가치 측정 관련 주석공시 모범사례 | https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36145&menuNo=200435 |  |
 |  | 금융감독원 | 타 기업에 대한 지분의 공시 관련 주석공시 모범사례 | https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36144&menuNo=200435 |  |
 |  | 금융감독원 | 특수관계자거래 주석공시 모범사례 | https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36143&menuNo=200435 |  |
+|  | 재정경제부 | 범부처 민생안정지원단, 소공인 지원 현장 방문 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080125&menuNo=4010100 |  |
 |  | 재정경제부 | [보도참고] 중소기업 및 소상공인 관련 달라지는 조세제도 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080140&menuNo=4010100 |  |
 |  | 재정경제부 | [보도참고] 2026년 가계금융복지조사 주요내용 및 시사점 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080133&menuNo=4010100 |  |
 |  | 재정경제부 | 「외국환거래법」 일부개정법률 등 시행 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080120&menuNo=4010100 |  |
@@ -739,17 +733,16 @@
 |  | 재정경제부 | [보도참고] 정부, 정년연장 특위 법안 발의 결정 존중 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080130&menuNo=4010100 |  |
 |  | 재정경제부 | 비상경제장관회의 개최 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080112&menuNo=4010100 |  |
 |  | 재정경제부 | 「전기차 산업 경쟁력 강화방안」 발표 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080111&menuNo=4010100 |  |
-|  | 재정경제부 | 한일 양자간 통화스왑 연장 계약 체결 | https://mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080102&menuNo=4010100 |  |
-|  | 금융위원회 | 2027회계연도 금융위원회 소관 예산 9.6조원 수준 확정. 금일 등록된 게시글 | https://www.fsc.go.kr/no010101/88308?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
-|  | 금융위원회 | 대전환위 보도참고 > > 자본시장 대전환위원회 출범, 글로벌 스탠더드에 부합하고 우리 경제 위상에 걸맞는 자본시장 도약 계기 마련. 금일 등록된 게시글 | https://www.fsc.go.kr/no010101/88306?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
-|  | 금융위원회 | 한국형 녹색채권 지침서(가이드라인) 개정,  발행 여건 개선하고 투자자 신뢰도 높인다. 금일 등록된 게시글 | https://www.fsc.go.kr/no010101/88304?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
-|  | 금융위원회 | ‘청년 모두를 위한 재무상담’의  금융권 상담 지점 수를 대폭 확대합니다.. 금일 등록된 게시글 | https://www.fsc.go.kr/no010101/88302?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
+|  | 금융위원회 | 청년미래적금 2차 가입기간 운영 결과 - 2차 가입기간 신청자 68.8만명 중 41.4만명 최종 계좌 개설 | https://www.fsc.go.kr/no010101/88309?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
+|  | 금융위원회 | 2027회계연도 금융위원회 소관 예산 9.6조원 수준 확정 | https://www.fsc.go.kr/no010101/88308?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
+|  | 금융위원회 | 대전환위 보도참고 > > 자본시장 대전환위원회 출범, 글로벌 스탠더드에 부합하고 우리 경제 위상에 걸맞는 자본시장 도약 계기 마련 | https://www.fsc.go.kr/no010101/88306?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
+|  | 금융위원회 | 한국형 녹색채권 지침서(가이드라인) 개정,  발행 여건 개선하고 투자자 신뢰도 높인다 | https://www.fsc.go.kr/no010101/88304?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
+|  | 금융위원회 | ‘청년 모두를 위한 재무상담’의  금융권 상담 지점 수를 대폭 확대합니다. | https://www.fsc.go.kr/no010101/88302?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
 |  | 금융위원회 | 가상자산시장 시세조종 혐의자 수사기관 통보 - 제21차 금융위원회 정례회의(‘26.12.2.) 의결 | https://www.fsc.go.kr/no010101/88297?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
 |  | 금융위원회 | 12.2일부터 여전업권 최초로  사잇돌대출이 출시됩니다. | https://www.fsc.go.kr/no010101/88295?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
 |  | 금융위원회 | 합동대응단, 미공개 M&A정보 이용 수백억대 부당이득 취득집단 적발 | https://www.fsc.go.kr/no010101/88294?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
 |  | 금융위원회 | ｢채권·자금시장 안정프로그램｣ 관련 관계기관 회의 개최 | https://www.fsc.go.kr/no010101/88293?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
 |  | 금융위원회 | 우리 전기차 산업의 글로벌 도약 지원 | https://www.fsc.go.kr/no010101/88291?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
-|  | 금융위원회 | 국민성장펀드 간접투자 부문 정책성(블라인드) 펀드의 결성이 일단락되어 투자를 본격 개시합니다. | https://www.fsc.go.kr/no010101/88289?srchCtgry=&curPage=1&srchKey=&srchText=&srchBeginDt=&srchEndDt= |  |
 |  | 금융위원회 | 「서민의 금융생활 지원에 관한 규정」 일부개정고시안 재규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4193 |  |
 |  | 금융위원회 | 「상호금융업 감독규정」 일부개정고시(안) 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4192 |  |
 |  | 금융위원회 | ｢금융기관검사및제재에관한규정 일부개정고시안｣ 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4191 |  |
@@ -760,39 +753,21 @@
 |  | 금융위원회 | 「한국주택금융공사법 시행령」 일부개정령안 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4186 |  |
 |  | 금융위원회 | 「여신전문금융업감독규정」 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4185 |  |
 |  | 금융위원회 | 「한국산업은행법 시행령」 일부개정령안 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4184 |  |
-|  | 금융위원회 | ｢전자등록업규정｣ 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4183 |  |
-|  | 금융위원회 | 「주식ㆍ사채 등의 전자등록에 관한 법률 시행령」 일부개정령안 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4182 |  |
-|  | 금융위원회 | ｢증권의 발행 및 공시 등에 관한 규정｣ 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4181 |  |
-|  | 금융위원회 | ｢금융투자업규정｣ 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4180 |  |
-|  | 금융위원회 | 「자본시장과 금융투자업에 관한 법률 시행령」 일부개정령안 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4179 |  |
-|  | 금융위원회 | 「신용정보업감독규정」 일부개정고시(안) 규정변경 예고 | https://www.fsc.go.kr/po040301/view?noticeId=4178 |  |
-|  | 금융위원회 | ｢은행업감독규정｣ 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4177 |  |
-|  | 금융위원회 | ｢금융소비자 보호에 관한 감독규정｣ 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4176 |  |
-|  | 금융위원회 | 「자본시장과 금융투자업에 관한 법률 시행규칙」일부개정령안 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4175 |  |
-|  | 금융위원회 | ｢증권의 발행 및 공시 등에 관한 규정｣ 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4173 |  |
-|  | 금융위원회 | ｢자본시장과 금융투자업에 관한 법률 시행령 일부개정령안｣ 입법예고 | https://www.fsc.go.kr/po040301/view?noticeId=4172 |  |
-|  | 금융위원회 | 「보험업감독규정」 일부개정고시안 규정변경예고 | https://www.fsc.go.kr/po040301/view?noticeId=4171 |  |
-|  | 금융위원회 | 「자본시장특별사법경찰 집무규칙」일부개정훈령안 행정예고 | https://www.fsc.go.kr/po040301/view?noticeId=4170 |  |
-|  | 금융위원회 | 「자본시장조사 업무규정」일부개정고시안 행정예고 | https://www.fsc.go.kr/po040301/view?noticeId=4169 |  |
-|  | 금융위원회 | 「단기매매차익 반환 및 불공정거래 조사·신고 등에 관한 규정」일부개정고시안 행정예고 | https://www.fsc.go.kr/po040301/view?noticeId=4168 |  |
-|  | 정책브리핑(금융위원회) | 2027회계연도 금융위원회 소관 예산 9.6조원 수준 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792200&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(금융위원회) | 한국형 녹색채권 지침서(가이드라인) 개정,  발행 여건 개선하고 투자자 신뢰도 높인다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792153&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(금융위원회) | 대전환위 보도참고 > > 자본시장 대전환위원회 출범, 글로벌 스탠더드에 부합하고 우리 경제 위상에 걸맞는 자본시장 도약 계기 마련 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792176&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(금융위원회) | '청년 모두를 위한 재무상담'의  금융권 상담 지점 수를 대폭 확대합니다. | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792120&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
+|  | 정책브리핑(금융위원회) | 2027회계연도 금융위원회 소관 예산 9.6조원 수준 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792200&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(금융위원회) | 청년미래적금 2차 가입기간 운영 결과 - 2차 가입기간 신청자 68.8만명 중 41.4만명 최종 계좌 개설 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792220&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(금융위원회) | 한국형 녹색채권 지침서(가이드라인) 개정,  발행 여건 개선하고 투자자 신뢰도 높인다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792153&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(금융위원회) | 대전환위 보도참고 > > 자본시장 대전환위원회 출범, 글로벌 스탠더드에 부합하고 우리 경제 위상에 걸맞는 자본시장 도약 계기 마련 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792176&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(금융위원회) | '청년 모두를 위한 재무상담'의  금융권 상담 지점 수를 대폭 확대합니다. | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792120&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
 
-## collect:noise_keyword (9건)
+## collect:noise_keyword (5건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
 | kifrs | 일간NTN | 금감원, 주가수익스왑(PRS) 회계처리 논의 진행경과 공개 - Daily NTN | https://news.google.com/rss/articles/CBMiakFVX3lxTE1rT0dOWG1PU3VRUWI4V3R3bWhvaEs3RXNOSkpQY2JneURpVkV5YmpQMWF5YmtMNDlrcTBKVklTckN1VHdVQ05QaVpuT1A4MnZCYnZFWnIwaVVBM05ISHlYejJNaFNFQ3k3NEE?oc=5 |  |
 | kifrs | tfmedia.co.kr | ‘기업 지속가능성 보고서, 동종 업체 주가에도 영향’…회계기준원 세미나 - 조세금융신문 | https://news.google.com/rss/articles/CBMiY0FVX3lxTE1xNjJnaUFjLTMwVEdlcnNMOG9jMjdDNURNbnVmcm5oV21rMTVNZnFVMGRWXzk0anVhLU9sbE5nRVBVUGg0NU5HWHh6d3NSUXduRi1OQ2VSXzNmb3pybWdsM0k5QQ?oc=5 |  |
-| kifrs | kyosu.net | 투자는 회사를 사는 일, 주가보다 장부 뒤 '진짜'를 먼저 보라 - 교수신문 | https://news.google.com/rss/articles/CBMiZ0FVX3lxTFAxdHBHWGFFWTY2djVndDFtdkNRVERBbzV2NjlWR21fOG1KRVMwR3M2ajhvZkhVS2NSdVVjVl9ib3dBbXBQSFBxa21DSUxpX3FOVm1FQmU5Y05kNzl1RUp0MzdmYllMTlE?oc=5 |  |
 | kifrs | m-economynews.com | 금감원 “주가수익스와프, 실질적 자금대여라면 대출채권으로 처리해야” - M이코노미뉴스 | https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1fM0NzMU9UVzZKX3NJemExZVdrLUtuT3FvWnMtSTQ3Y0twMjBNS1NUa05Tb0UtalBVWG1rempqLXpnRWpKSXZEMjdFRGs2ZGo1TlNVMGNmLV95VW5xT2pUcDRMSXdqZ1E?oc=5 |  |
-| tax | sejungilbo.com | [`26 본회의 통과-상증세법] '주가 누르기' 상장주식 세금 더 물린다 | https://www.sejungilbo.com/news/articleView.html?idxno=61413 |  |
 | tax | 일간NTN | 주가 누르기 상장주식 평가제도 2028년 시행…2026 세법개정안 재경위 통... | https://www.intn.co.kr/news/articleView.html?idxno=3000629 |  |
 | tax | 조세일보 | '주가 누르기' 과세 2028년으로…재경위, 세법개정안 의결 | http://www.joseilbo.com/news/news_read.php?uid=580760&class=7&grp= |  |
-| tax | biz.chosun.com | 생맥주 가격 안 오를 수도…국회, 주세법 재검토 요청 | https://biz.chosun.com/policy/politics/assembly/2026/11/25/GOKIPKGU6VG7NJH2GDIW3F5D3M/?utm_source=naver&utm_medium=original&utm_campaign=biz |  |
-| tax | viva100.com | 실거주 1주택 종부세 공제 14억…전기차 세액공제·주가누르기 방지법 ... | https://www.viva100.com/article/20261202501563 |  |
 
 ## collect:non_kifrs (33건)
 
@@ -832,19 +807,6 @@
 | kifrs | 금융감독원 | 공사수익 및 공사미수금 과대계상 (FSS/2405-03) — 관련 기준서: 일반기업회계기준 제16장, 제5장 | https://www.fss.or.kr/fss/bbs/B0000135/view.do?nttId=135710&menuNo=200448 |  |
 | kifrs | 금융감독원 | 매출 및 매출원가 허위계상 (FSS/2405-02) — 관련 기준서: 일반기업회계기준 제16장 | https://www.fss.or.kr/fss/bbs/B0000135/view.do?nttId=135709&menuNo=200448 |  |
 
-## collect:old_year (8건)
-
-| 카테고리 | 출처 | 제목 | 링크 | 비고 |
-|---|---|---|---|---|
-| tax | 국세청 | 2024년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=1333184 |  |
-| tax | 국세청 | 2023년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=1322892 |  |
-| tax | 국세청 | 2022년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=1303856 |  |
-| tax | 국세청 | 2021년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=1294867 |  |
-| tax | 국세청 | 2020년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=54244 |  |
-| tax | 국세청 | 2019년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=54245 |  |
-| tax | 국세청 | 2018년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=54246 |  |
-| tax | 국세청 | 2017년 개정세법 해설 | https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=7133&nttSn=54247 |  |
-
 ## collect:out_of_scope (206건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
@@ -860,238 +822,229 @@
 |  | 한국회계기준원 | [공지사항] [외부행사 안내] EFRAG, 비EU 기업 대상 ESRS-40a 공개초안 글로벌 아웃리치 세미나 개최 | https://www.kasb.or.kr/front/board/comm010List.do |  |
 |  | 한국회계기준원 | [세미나] IASB 위원(Nick Anderson) 초청 투자자 세미나: K-IFRS 제1118호 ‘재무제표 표시와 공시’ | https://www.kasb.or.kr/front/board/calViewA.do?seq=1129 |  |
 |  | 한국회계기준원 | [세미나] 회계기준원-환경산업기술원, 지속가능성 공시기준 이행지원 세미나 | https://www.kasb.or.kr/front/board/calViewA.do?seq=1127 |  |
-|  | 정책브리핑(고용노동부) | 공단, 경북 민·관과 장애인 선수 고용 협약 체결 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792197&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 동부지방산림청, 임업경영체 업무 4년 연속 우수사례 선정… 실무 노하우 전파! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792207&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국가보훈부) | 2027년도 국가보훈부 예산 7조 2,941억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792199&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농촌진흥청, 한식진흥원과 손잡고, 케이(K)-푸드 세계화 뒷받침 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792204&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농촌진흥청, 제1차 데이터기반농식품시스템 전문위원회 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792202&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(지식재산처) | 지식재산처, 「2026 영업비밀 보호 연구회」 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792196&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | "농작업 자동화" 농업로봇 분야 전문인력 양성 나서 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792191&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | [참고] 2027년 화물자동차 안전운임 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792188&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농촌진흥청, '2026년 농촌자원사업 우수사례' 12개 기관 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792189&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(지식재산처) | 인공지능·로봇이 여는 고령자 돌봄 시대, 한국이 앞장선다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792195&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(공정거래위원회) | 제31회 소비자의 날 기념식 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792185&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(지식재산처) | 인공지능 시대, 기술을 넘어 '지식안보'를 위한 범정부 협력 착수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792194&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 노사가 함께 만드는 변화,  일터혁신으로 이어지다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792186&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(질병관리청) | 질병청, 2027년도 예산 1조 4,808억원 확정(12.3.목) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792187&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 공장에 AI 심는 '현장 주치의(K-FDE)'  2만 명 키운다… '30년까지 1만 명 배치 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792183&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(방위사업청) | 방위사업청, 녹색제품 구매 우수기관 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792175&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(경찰청) | 경찰청, 농어촌 어르신 40만 명께 「우리집 피싱 예방 편지」 보낸다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792173&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(경찰청) | ?청소년 중독성 범죄 자진신고 기간11.16.~12.15.? 운영 2주간 중간 결과 발표 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792172&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(경찰청) | 경찰대학, '디지털 수사의 혁신과 미래' 학술컨퍼런스 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792171&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | (참고자료)한-에콰도르 SECA 국회 비준동의 완료 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792182&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 글로벌 제약사 수준의 AI 신약개발과 제조 혁신 역량 확보 위해 발전 방향 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792168&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(질병관리청) | [12.3.행사시작(14시)이후] (관계부처합동) 「2025년 급성심장정지조사 통계」 발표 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792179&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(우주항공청) | 기업 간 협력으로 자생적 우주 생태계 키운다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792170&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 국민이 기록한 가을, '전국 단풍지도'에 담았다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792161&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(원자력안전위원회) | 원안위원장 "원전 안전은 제작 단계부터" 두산에너빌리티㈜ 현장 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792165&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(법제처) | 입법의 품질, 국회와 정부가 함께 높입니다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792162&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | [참고] 새만금국제공항 기본계획 취소 판결에 상고 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792181&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(통일부) | 《접경의 목소리 평화를 말하다》 토론회 개최(12.4.) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792159&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 농림축산식품부 장관, 공공거점동물병원 현장 방문 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792180&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(질병관리청) | [12.3.행사시작(13시30분)이후] 2026년 제2회 신종감염병 대비 의료대응 관계기관 협의체 회의 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792178&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(관세청) | 관세청, 내수기업·소상공인 해외진출 돕는「모두의 수출」 종합대책 추진 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792155&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 청년과 함께 클 기업을 찾습니다! 2027년 K-뉴딜 아카데미 참여기업 모집 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792152&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 국민취업지원제도,  멈췄던 내일이 다시 출근합니다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792151&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 농산물유통 혁신 이끄는 주인공들 한자리에 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792150&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 의료질평가 13년 만에 전면 개편, 상급종합병원은 중증 진료, 종합병원은 지역 거점 역할 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792149&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(교육부) | 아시아태평양 교육협력으로미래인재 양성의 새로운 길 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792147&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 2025년 사회적 장애인식개선교육 이행률 92.5%, 2년 연속 90% 이상 달성 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792142&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국가데이터처) | 2026년 가계금융복지조사 결과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792146&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 새는 물 줄이고 수돗물 안전 높인 지방정부 찾았다… 전남광주 고흥군 최우수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792145&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 산업계 자발적 효율 개선, '한국형 에너지 효율혁신 파트너십(KEEP)'으로 본격 확산 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792144&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 한국형 녹색채권 지침서(가이드라인) 개정, 발행 여건 개선하고 투자자 신뢰도 높인다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792143&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(방송미디어통신위원회) | '국민과 함께하는 미디어 기본사회' 실현을 위한 방미통위 예산 3,189억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792140&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(방송미디어통신위원회) | 구글 "방미통위 시정명령 취지 공감... 성실하게 이행할 것" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792138&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(새만금개발청) | 새만금, '글로벌 푸드테크 허브'  도약을 위한 미래 전략 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792135&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(새만금개발청) | 새만금 산업단지 확대와 연계한 관광개발 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792133&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 영암국유림, 유관기관 합동 '드론 산불단속' | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792132&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(방송미디어통신위원회) | 방송사업 매출액 2.9% 감소, 3년 연속 역성장 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792126&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 겨울철 유·아동용 섬유제품, 전기매트 등 26개 제품 리콜명령 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792130&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 한-몽골 유통물류 정책협력 첫발, K-유통·소비재 몽골 진출 길 넓힌다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792129&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 美 수입상담회 통해 한미간 호혜적 교역관계 추진 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792128&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | '26년 스마트도시 '인증'  경남 김해, 서울 서초 등 8개 도시 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792125&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | 지방공항에서도 튀르키예 직항길 넓어진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792124&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(경제사회노동위원회) | [보도자료] 경사노위,「청년일자리 희망 위원회」창원서 4차 라운드 테이블 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792122&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | "노동시간은 줄고, 성과는 커졌다"노사정, 실노동시간 단축 로드맵 착실히 이행 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792119&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 한중일 3국이 모여 모든 세대 위한 인구문제 해법 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792118&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 전문가와 함께 설계한 지방정부 복지사업, 사전컨설팅 만족도 90점 달성 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792117&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 보건복지부, 2027년 예산 153조 3,397억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792116&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 북부지방산림청, 100년 역사 홍릉숲  보물 '보호수 22그루' 신규 지정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792112&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(새만금개발청) | 새만금 내년 예산 2,792억원 확정,  기업 투자 이행 속도 높인다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792114&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(법제처) | 법제처 2027년도 예산, 700억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792113&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(문화체육관광부) | 문체부 2027년도 예산 9조 6,307억 원으로 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792109&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | "참여자 의지와 역량 제대로 보고, 현장지원 인력·프로그램 확대" 맞춤형 자활 2차 시범사업 참여기관 모집 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792101&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 2027년 대학일자리플러스센터 신규·전환 대학 모집 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792108&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | AI 로봇 '데이터 병목' 뚫는다...상생형 데이터 팩토리 개소· 全주기 로봇데이터 전략 시동 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792110&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | [관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792094&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | 국민의 안정적 디지털 일상을 위한 통신재난 관리 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792093&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국가보훈부) | 제복근무자 엄마 아빠 이야기 '마이 히어로북' 캠페인 영상, 대한민국광고대상 수상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792092&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국가보훈부) | 권오을 장관, 3일 서울시교육감과 보훈역사 현장체험교육 확대 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792091&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(행정안전부) | 윤호중 행안부 장관, 겨울철 재난·사고 대비 국민안전대책 종합 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792107&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기상청) | [2026년 가을철 기후특성] 시기별로 달랐던 가을철, 전반 고온·건조 → 후반 잦은 기온 변동·강수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792103&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 국산 우유로 만든 "올해 최고의 치즈~", 삼민목장이 웃었다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792099&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 청년농업인 성장 이끈 맞춤 지원 성과·우수 사례 공유 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792097&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 국산 밀 국수, 수입 밀과 '맛' 대등… 제과용 신품종 '고아'도 호평 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792095&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농산물소득조사 50년, 데이터로 여는 농업경영의 미래 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792089&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 국가무형유산 '사찰음식', '치유의 밥상'으로 이어진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792087&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 국산 황해쑥 '평안애', 위 건강기능식품 원료로 산업화 결실 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792085&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | "가뭄에 강하고 물 사용 적은 벼" 개발에 활용 가능 유전자 발굴 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792083&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 북부지방산림청, 화목보일러 점검부터 마을 주민 계도까지 산불예방 총력 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792082&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 영덕국유림관리소, 「사랑의 땔감」 나누기로 이웃사랑 실천 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792080&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | (참고) 2027년도 고용노동부 예산 국회 의결 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792076&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(조달청) | 나라장터 이용 절차, 유튜브 영상으로 쉽고 빠르게 확인하세요! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792078&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | [참고]「철도유휴부지법」 제정안 국회 본회의 통과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792075&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(원자력안전위원회) | 원자력안전위원회 '27년 예산 3,079억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792067&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국가유산청) | K-방산의 뿌리, 국가유산에서 찾는다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792073&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(소방청) | 소방청, 2027년도 소방 재원 대폭 확충… 국민안전·현장대응 역량 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792072&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(행정안전부) | 2027년도 행정안전부 예산 86조 2,971억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792071&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(감사원) | [사전컨설팅 보도자료 14] 신축 공동주택 연결도로 일부 미개통에도 전체 사용검사를 허용하여 입주예정자의 주거 안정 등 지원 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792167&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(감사원) | [사전컨설팅 보도자료 14] 신축 공동주택 연결도로 일부 미개통에도 전체 사용검사를 허용하여 입주예정자의 주거 안정 등 지원 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792156&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국방부) | 2027년 국방예산, 전년 대비 7.3% 증가한 72조 6,559억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | [참고] '27년 국토교통부 예산 역대 최대 69.4조원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792065&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기획예산처) | 양극화 해소·민생안정 대폭 보강한 '2027 국민예산', 여야 합의로 법정기한 내 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792059&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | (참고자료)2027년 산업부 예산 역대 최대 규모 13조 4,281억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792061&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(법무부) | 동포가 모국에서 미래를 꿈꾸도록… 법무부·학계, 동포 정착지원 해법 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792062&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 무역구제 및 국내 산업피해 대응에 앞장선 유공자 포상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792058&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 지역이 발굴한 5극3특 성장엔진, 국제공동연구로 세계 최고에 도전한다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792057&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(문화체육관광부) | '디지털관광주민증' 혜택 개선,  인구감소지역 여행 더 특별하게 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792055&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(문화체육관광부) | 우창훈 디지탈이미지테크 대표이사,  광고산업 발전 유공 은탑산업훈장 수훈 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792050&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(식품의약품안전처) | [보도참고] 식약처, K-푸드 수출 효자 가공김 해썹(HACCP) 가이드라인 발간 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792054&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(식품의약품안전처) | [보도참고] 마약 제로 대한민국을 위한 식약처·지방정부 마약류 감시 공무원 역량 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792053&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(해양수산부) | 2027년 해양수산부 예산 8조 3,482억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792056&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(교육부) | 2027년도 교육부 예산 119조 2,288억 원 영유아부터 고등.평생교육까지 전 생애주기에 걸쳐 균형 잡힌 교육투자 실현 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792069&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 농어촌상생협력기금에 정부 출연 근거 마련 ｢자유무역협정 체결에 따른 농어업인 등의 지원에 관한 특별법｣ 개정안 본회의 통과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792064&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 농식품부 예산 역대 최대로 증가한22조 8,536억원으로 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792060&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(식품의약품안전처) | 식약처, 프로포폴 주 1회 이상 투약 의료쇼핑 투약자 43명 수사의뢰 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792052&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(식품의약품안전처) | 식약처, 「비관세장벽 해소 협의체」 10년...K-푸드 수출 장벽 함께 넘는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792051&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(식품의약품안전처) | [보도참고] 알레르기 유발물질 미표시 즉석조리식품 회수 조치 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792049&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | (참고) 2027년도 기후에너지환경부 예산 및 기금 25조 1,986억 원 확정, 올해 대비 15.8% 증가 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792068&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(소방청) | 수도권 중심 화재감정체계 전국으로 확대… 과학적 화재원인 규명 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792048&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | 현대·기아 등 자발적 시정조치(리콜) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792045&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 산업은 키우고 강물은 지켰다… 공공폐수 관리 '최고 성적표' 양산·창원·용인 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792047&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 한국형 녹색대전환, '기술'로 증명한다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792046&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(재외동포청) | 재외동포청, 도쿄서 올해 한글학교 교육공동체 역량강화 연수 마무리 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792123&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(성평등가족부) | 청소년이 직접 만들어가는 정책, 청소년 참여활동 성과 한 자리에 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792157&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(성평등가족부) | 일본군'위안부' 피해자 추모조형물(평화의 소녀상) 전국 155개 설치·관리 中 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792163&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(성평등가족부) | 성평등가족부 2027년도 예산, 2조 1,648억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792104&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(재정경제부) | [보도참고] 중소기업 및 소상공인 관련 달라지는 조세제도 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792198&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(재정경제부) | [보도참고] 2026년 가계금융복지조사 주요내용 및 시사점 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792148&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(재정경제부) | 「외국환거래법」 일부개정법률 등 시행 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792077&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(외교부) | 우리나라, 2026년 바세나르 체제 총회 주재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792044&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(중소벤처기업부) | 중기부·한국벤처투자 KOREA VC AWARDS 2026 및 4분기 모태펀드 정책포럼 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792043&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(중소벤처기업부) | '모두의 창업:사회혁신 소셜벤처 리그' 대장정 마무리…최종 우수 10개 팀 시상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792042&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(중소벤처기업부) | 중기부, 은행·정책수행기관과 손잡고 소상공인·중소기업의 성장사다리를 잇는다. - 2026년 금융지원위원회 개최 - | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792041&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(외교부) | 재외공관, 경제단체·기업인과의 협력 의지를 다지다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792005&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(외교부) | 우리 기업의 세계시장 개척, 재외공관이 함께 합니다. | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792004&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(외교부) | 엘살바도르, 멕시코 등 12개국 특별여행주의보 연장 또는 해제 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792002&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 장인의 기술에서 AI 혁신까지, K-패션의 미래를 열다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791998&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | 주민이 체감하는 지역의 문제, 과학기술로 해결하는 지역주민 밀착형 연구개발 도입 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792028&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(해양수산부) | (동정) 남재헌 해양수산부 차관, 방어 업계의 현장 목소리 듣는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792003&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(경찰청) | 김종철 경찰청장, 12·3 국민주권의 날 기념식 상황점검회의 주재, 헌법정신 내면화 각오 재다짐 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791995&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | (참고) 정부, 정년연장 특위 법안 발의 결정 존중 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791996&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(법무부) | 제69대 서정민 법무부차관 취임사 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791994&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 탄소 포집·활용·저장 및 제거(CCUS·CDR) 실적 배출권거래제 활용 가능해진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791992&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(방송미디어통신위원회) | 2026년 제54차 위원회 결과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791990&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 산림청, 중요 소나무림 '이중 안전망' 구축울진·삼척부터 산림재난대응 특별관리모델 적용 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791987&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국방부) | 국방부, '12·3 국민주권의 날' 앞두고 군 장성단 대상 민주주의와 헌법수호 교육 실시 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791981&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(중소벤처기업부) | 12월 3일부터 전기료·가스비·연료비도  납품대금 연동 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791988&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 산림청, K-임산물 수출 활성화 방안 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791985&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(개인정보보호위원회) | 개인정보 분쟁조정위원장에 최경진 교수 위촉 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791980&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | 고속열차 예매, 한국철도와 「모두의 인공지능」이 손잡는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791976&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(인사혁신처) | 성과·역량 중심 인사 등 공직문화 혁신 사례 공유 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791979&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 북부지방산림청, 천주교 미리내 성지 일원 소나무재선충병 선제적 방제를 위한 사전 현장 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791978&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 기술로 키운 꿈, 자격으로 빛나  미래로 이어지다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791975&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(재외동포청) | 재외동포 정책, 동포가 직접 취재하고 알린다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791974&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 안전의 눈으로, 감사의 기준을 세우다. 「Safe-9 감사혁신 얼라이언스」 공동협약 체결 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791972&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국무조정실) | [보도자료] 2026년 하반기 기획형 규제샌드박스 추진과제 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791970&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 국립수목원, '언어폭력 없는 기업' 인증…상호존중 노력 인정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791967&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국무조정실) | [보도자료] 금융·자살예방 서비스 간 연계강화를 위한 업무 협약 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791969&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | [관계부처 합동] 차단해도 다시 살아나는 불법사이트,  인공지능으로 끝까지 찾아낸다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791993&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(인사혁신처) | "내년 2월부터 기관별 '건강안전책임관' 지정하세요" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791968&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국가유산청) | (국영문 동시배포) 「한지 제작의 전통 지식과 기술 및 문화적 실천」 유네스코 인류무형유산 등재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791964&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(고용노동부) | 객관적인 평가로 퇴직연금사업자의 역량을 높이고, 퇴직연금의 신뢰를 더하겠습니다. | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791960&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산림청) | 수국 잎 추출물 천연 제초제, 대한민국 특허대전 은상 수상 - 국립산림과학원, 수국 잎 추출물에서 잡초 발아 억제 효능 입증...천연 잔디 관리 기술력 인정받아 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791962&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | '의료 AI와 인간, 공존의 조건을 묻다' 2026 ELSI 포럼 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791963&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | "의료현장에서 쌓은 연륜, 지역의료의 힘이 되다" 시니어의사 지원사업 심포지엄 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791956&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(문화체육관광부) | '한지', 유네스코 인류무형문화유산 등재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791955&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | 여성 과기인, 지역 과학기술 생태계 혁신의 주체로... <2026 대한민국 여성 과학기술인대회> 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791954&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | "공개 소프트웨어로 여는, 행동하는 인공지능" 「2026 공개 소프트웨어 축제」 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791953&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(경찰청) | 개정 형사소송법 시행 두 달... 새로운 형사사법체계 일선 수사현장에 안착 중 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791952&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(외교부) | 「한지 제작의 전통 지식과 기술 및 문화적 실천」 유네스코 인류무형유산 등재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791951&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | "대한민국 최고의 인공지능 보안인재를 가린다"  2026 인공지능 해킹방어대회(ACDC) 시상식 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791950&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(외교부) | 2026년도 재외공관 업무보고 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791949&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(교육부) | 인공지능 시대, 인재를 다시 그리다 2026글로벌인공지능인재양성및교육토론회개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791942&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(교육부) | 지역이 만든 앵커 우수모델 공유, 초광역 협력으로 확산한다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791941&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(교육부) | 교육부·농림축산식품부, 농어촌유학 활성화 토론회(포럼) 공동 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791940&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(과학기술정보통신부) | 대한민국 과학기술인상 12월 수상자 우상혁 교수 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791931&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(행정안전부) | 소하천 불법 점용, '배짱 영업' 끝낸다… 이행강제금 1천만 원 부과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791948&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(행정안전부) | 행안부, "국민이 체감하는 근본적 혁신 만든다" '2026년 산하기관 경영혁신 보고회' 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791946&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(행정안전부) | '내 손안의 신분증, 일상을 바꾸다'  '모바일신분증 아이디어 공모전' 수상삭 시상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791944&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 지방정부 화학사고 대비 체계 구축… 우수사례 경진대회 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791939&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 온실가스 배출권 시장 예측가능성 높인다… 한국형 시장안정화예비분 운영안 의견수렴 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791938&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 공공하수도 운영·관리 우수 지방정부 20곳 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791937&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 초미세먼지 환경기준 15→12㎍/㎥로 강화, 2030년부터 적용 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791936&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 농림축산식품부·교육부,  농어촌유학 활성화 토론회(포럼) 공동 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791933&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(우주항공청) | 민군겸용 첨단항공엔진 시험설비 부지 공모 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791935&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(공정거래위원회) | (주)농협유통의 대규모유통업법 위반행위 제재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791930&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(감사원) | 과세취약분야 관리실태(재산제세를 중심으로) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791971&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농촌진흥청, 토마토갈색주름과실바이러스 대응 점검 회의 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791928&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | '기후 위기 대응 식량안보 강화 방안',  국회토론회에서 머리 맞대 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791926&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농업기상재해 조기경보서비스, '제주DA'와 만나 제주 지역 확대 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791924&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 한우고기 보관 상태 확인 '스마트 푸드박스' 개발 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791922&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농기계 겨울나기 "잘 보관해야 안전하게 오래 쓴다" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791920&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농촌진흥청) | 농업·농촌 현장 목소리, 기술개발·제도 개선으로 답하다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791918&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 국민의 따뜻하고 안전한 겨울, 빈틈없는 전력수급 관리로 뒷받침 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791957&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(산업통상부) | 산업부 차관, 한수원의 체코사업 추진현황 및 체코와의 소통현황 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791917&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(보건복지부) | 장애인 통합돌봄, 성공적 지역 사례 공유해 지역별 안정적인 안착 이끈다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791916&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | 화물차 바퀴이탈 사고 막는다 … 가변축 정기점검 의무화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791912&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | 앞으로 10년, 대한민국 철도지도 어떻게 달라질까? | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791911&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | 아세안 11개국과 미래 교통협력 논의… 필리핀 인프라 협력도 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791910&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | 배달 안전관리 강화 "배달종사자와 국민 모두 더 안전하게" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791909&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(국토교통부) | '집값 띄우기' 등 허위거래 막는다 미등기 아파트 1,518건 전수 조사 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791908&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(해양수산부) | 해수부, 선박 사이버 위협 대응을 위한 민·관·군 합동훈련을 실시한다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791907&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(해양수산부) | 어촌의 성과를 나누고, 발전 기회도 함께 찾는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791906&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(기후에너지환경부) | 민관이 함께 탄천 보 허물고, 끊긴 물길 잇는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791913&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 농관원-생태원, 사료용 유전자변형생물체(LMO, 이하 'LMO') 안전관리 원스톱 협업망 구축 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791905&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
-|  | 정책브리핑(농림축산식품부) | 반려동물사료, 농관원이 꼼꼼히 살핍니다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791904&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-03&endDate=2026-12-03&srchWord=&period= |  |
+|  | 정책브리핑(교육부) | 국립특수교육원-네이버 커넥트재단, '모두를 위한 인공지능' 특수교육 발표회(세미나) 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792289&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | 항공권 총액운임 실태점검… 기준 위반 15개사 적발 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792287&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 유해성에 맞게 개정된 취급시설 기준… 해설서로 이해부터 현장 적용까지 더 쉽게 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792288&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 인공지능･첨단과학기술 본격 투자로 '대체불가 대한민국' 시동 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792285&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 과학기술로 뿌리내리는 대한민국 대도약의 씨앗, 2027년도 정부 연구개발 예산 39.4조 원으로 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792284&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국민권익위원회) | "증거자료 첨부 누락 없도록 수사기록 관리 철저히 해야"… 국민권익위, 시정권고 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792282&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국민권익위원회) | "대리운전기사가 떠났더라도 음주운전은 안 돼" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792281&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | [보도참고] 2027년 과학기술정보통신부 예산 29.7조 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792280&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 산불위험예보, 국경 넘어 함께 푼다...4개국 머리 맞대 - 국립산림과학원, 2026 산불위험예보 기술교류 국제 심포지엄 개최...각국 예보 모델·운영 노하우 공유 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792276&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 산림분야 국제감축실적, 신뢰도를 어떻게 높일까? - 국립산림과학원, 디지털 MRV·안전장치 등 환경건전성 확보 방안을 위한 학술회의 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792265&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 2027년도 외교부 예산 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792241&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국무조정실) | [보도자료] 한성숙 국무총리, 울산 자율운항선박 성능실증센터 현장방문 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792240&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 2026년도 재외공관장회의 계기 AI·첨단기술 산업 현장 방문 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792239&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(통일부) | 「평화통일고문회의」 제2차 전체회의 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792237&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | '27년 중기부 예산 18.3조원 규모로 국회 통과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792236&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(문화체육관광부) | '2026 월드 웹툰 어워즈' 대상, <전지적 독자 시점> 수상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792238&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농림축산식품부) | 송미령 농식품부 장관, 한식 셰프들과 한식산업 발전 및 글로벌 미래 인재 양성 방안 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792231&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | 규제자유특구 실증성과, 투자유치로 이어진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792235&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | 창업기획자 중심의 벤처스튜디오 창업 활성화 추진 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792234&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 정의혜 차관보, 조지아 외교차관 면담(12.3.) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792230&pageIndex=1&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | 김용석 대광위원장,"인천계양·부천대장 주요 교통시설 적기 구축에 총력" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792232&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 지역 청년이 제안하고, 재외공관장이 답하다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792229&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 글로벌 방산 강국, 재외공관장과 기업이 함께 만들어 나가다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792228&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 울진국유림관리소, 야간 드론감시단 운영으로 불법소각 집중단속 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792225&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | 식약처, 내년도 식의약 안전관리 예산 8,850억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792226&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(병무청) | 아이들의 꿈을 키우는 김석현 사회복무요원, 사회복무대상 수상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792227&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 재외공관장, 문화예술 현장의 목소리를 듣다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792223&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 제21회 대한민국 해외봉사상 시상식 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792222&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | [보도참고] 식약처, '임상시험용의약품 GMP 평가 운영지침' 개정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792216&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(행정안전부) | 소통과 상생·협력으로  건전한 공무원 노사문화 확산 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792218&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농림축산식품부) | 2027년 농어촌 기본소득 시범사업 신규 참여지역으로 19개 군 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792215&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(인사혁신처) | 공무원 시험 공정성 확보, 관계부처 협의체 출범 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792214&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(방송미디어통신위원회) | '보통의청춘3' 장애인 미디어 콘텐츠 대상 수상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792210&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 내년 노인일자리 130만 개로 올해보다 14.8만 개 늘어, 역대 최대규모 증가 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792212&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 동부지방산림청, 겨울철 산림사업장 안전보건 현장점검 실시 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792209&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 공단, 경북 민·관과 장애인 선수 고용 협약 체결 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792197&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 동부지방산림청, 임업경영체 업무 4년 연속 우수사례 선정… 실무 노하우 전파! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792207&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국가보훈부) | 2027년도 국가보훈부 예산 7조 2,941억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792199&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 농촌진흥청, 한식진흥원과 손잡고, 케이(K)-푸드 세계화 뒷받침 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792204&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 농촌진흥청, 제1차 데이터기반농식품시스템 전문위원회 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792202&pageIndex=2&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(지식재산처) | 지식재산처, 「2026 영업비밀 보호 연구회」 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792196&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | "농작업 자동화" 농업로봇 분야 전문인력 양성 나서 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792191&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | [참고] 2027년 화물자동차 안전운임 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792188&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 농촌진흥청, '2026년 농촌자원사업 우수사례' 12개 기관 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792189&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(지식재산처) | 인공지능·로봇이 여는 고령자 돌봄 시대, 한국이 앞장선다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792195&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(공정거래위원회) | 제31회 소비자의 날 기념식 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792185&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(지식재산처) | 인공지능 시대, 기술을 넘어 '지식안보'를 위한 범정부 협력 착수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792194&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 노사가 함께 만드는 변화,  일터혁신으로 이어지다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792186&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(질병관리청) | 질병청, 2027년도 예산 1조 4,808억원 확정(12.3.목) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792187&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 공장에 AI 심는 '현장 주치의(K-FDE)'  2만 명 키운다… '30년까지 1만 명 배치 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792183&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(방위사업청) | 방위사업청, 녹색제품 구매 우수기관 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792175&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(경찰청) | 경찰청, 농어촌 어르신 40만 명께 「우리집 피싱 예방 편지」 보낸다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792173&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(경찰청) | '청소년 중독성 범죄 자진신고 기간 11.16.~12.15.' 운영 2주간 중간 결과 발표 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792172&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(경찰청) | 경찰대학, '디지털 수사의 혁신과 미래' 학술컨퍼런스 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792171&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | (참고자료)한-에콰도르 SECA 국회 비준동의 완료 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792182&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 글로벌 제약사 수준의 AI 신약개발과 제조 혁신 역량 확보 위해 발전 방향 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792168&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 인공지능 시대, 과학기술정책도 과학적으로 수립한다! '메타사이언스 기획위원회' 착수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792278&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(질병관리청) | [12.3.행사시작(14시)이후] (관계부처합동) 「2025년 급성심장정지조사 통계」 발표 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792179&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(우주항공청) | 기업 간 협력으로 자생적 우주 생태계 키운다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792170&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 국민이 기록한 가을, '전국 단풍지도'에 담았다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792161&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(원자력안전위원회) | 원안위원장 "원전 안전은 제작 단계부터" 두산에너빌리티㈜ 현장 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792165&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(법제처) | 입법의 품질, 국회와 정부가 함께 높입니다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792162&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | [참고] 새만금국제공항 기본계획 취소 판결에 상고 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792181&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(통일부) | 《접경의 목소리 평화를 말하다》 토론회 개최(12.4.) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792159&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농림축산식품부) | 농림축산식품부 장관, 공공거점동물병원 현장 방문 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792180&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(질병관리청) | [12.3.행사시작(13시30분)이후] 2026년 제2회 신종감염병 대비 의료대응 관계기관 협의체 회의 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792178&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(관세청) | 관세청, 내수기업·소상공인 해외진출 돕는「모두의 수출」 종합대책 추진 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792155&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 청년과 함께 클 기업을 찾습니다! 2027년 K-뉴딜 아카데미 참여기업 모집 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792152&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 국민취업지원제도,  멈췄던 내일이 다시 출근합니다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792151&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 2026 전자문서×전자서명 학술회의 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792283&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농림축산식품부) | 농산물유통 혁신 이끄는 주인공들 한자리에 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792150&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 의료질평가 13년 만에 전면 개편, 상급종합병원은 중증 진료, 종합병원은 지역 거점 역할 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792149&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(교육부) | 아시아태평양 교육협력으로미래인재 양성의 새로운 길 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792147&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 2025년 사회적 장애인식개선교육 이행률 92.5%, 2년 연속 90% 이상 달성 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792142&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국가데이터처) | 2026년 가계금융복지조사 결과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792146&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 새는 물 줄이고 수돗물 안전 높인 지방정부 찾았다… 전남광주 고흥군 최우수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792145&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 산업계 자발적 효율 개선, '한국형 에너지 효율혁신 파트너십(KEEP)'으로 본격 확산 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792144&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 한국형 녹색채권 지침서(가이드라인) 개정, 발행 여건 개선하고 투자자 신뢰도 높인다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792143&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(방송미디어통신위원회) | '국민과 함께하는 미디어 기본사회' 실현을 위한 방미통위 예산 3,189억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792140&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(방송미디어통신위원회) | 구글 "방미통위 시정명령 취지 공감... 성실하게 이행할 것" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792138&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(새만금개발청) | 새만금, '글로벌 푸드테크 허브'  도약을 위한 미래 전략 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792135&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(새만금개발청) | 새만금 산업단지 확대와 연계한 관광개발 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792133&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 영암국유림, 유관기관 합동 '드론 산불단속' | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792132&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(방송미디어통신위원회) | 방송사업 매출액 2.9% 감소, 3년 연속 역성장 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792126&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 겨울철 유·아동용 섬유제품, 전기매트 등 26개 제품 리콜명령 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792130&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 한-몽골 유통물류 정책협력 첫발, K-유통·소비재 몽골 진출 길 넓힌다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792129&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 美 수입상담회 통해 한미간 호혜적 교역관계 추진 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792128&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | '26년 스마트도시 '인증'  경남 김해, 서울 서초 등 8개 도시 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792125&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | 지방공항에서도 튀르키예 직항길 넓어진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792124&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(경제사회노동위원회) | [보도자료] 경사노위,「청년일자리 희망 위원회」창원서 4차 라운드 테이블 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792122&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(우주항공청) | 우주항공청 '27년도 예산 1조 6,251억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792213&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | "노동시간은 줄고, 성과는 커졌다"노사정, 실노동시간 단축 로드맵 착실히 이행 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792119&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 한중일 3국이 모여 모든 세대 위한 인구문제 해법 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792118&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 전문가와 함께 설계한 지방정부 복지사업, 사전컨설팅 만족도 90점 달성 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792117&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | 보건복지부, 2027년 예산 153조 3,397억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792116&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 북부지방산림청, 100년 역사 홍릉숲  보물 '보호수 22그루' 신규 지정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792112&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(새만금개발청) | 새만금 내년 예산 2,792억원 확정,  기업 투자 이행 속도 높인다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792114&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(법제처) | 법제처 2027년도 예산, 700억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792113&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(문화체육관광부) | 문체부 2027년도 예산 9조 6,307억 원으로 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792109&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | "참여자 의지와 역량 제대로 보고, 현장지원 인력·프로그램 확대" 맞춤형 자활 2차 시범사업 참여기관 모집 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792101&pageIndex=5&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 2027년 대학일자리플러스센터 신규·전환 대학 모집 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792108&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | AI 로봇 '데이터 병목' 뚫는다...상생형 데이터 팩토리 개소· 全주기 로봇데이터 전략 시동 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792110&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | [관계부처 합동] 모두가 인공지능의 혜택을 누리고 있는가? 제2회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792094&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 국민의 안정적 디지털 일상을 위한 통신재난 관리 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792093&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국가보훈부) | 제복근무자 엄마 아빠 이야기 '마이 히어로북' 캠페인 영상, 대한민국광고대상 수상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792092&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국가보훈부) | 권오을 장관, 3일 서울시교육감과 보훈역사 현장체험교육 확대 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792091&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(행정안전부) | 윤호중 행안부 장관, 겨울철 재난·사고 대비 국민안전대책 종합 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792107&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기상청) | [2026년 가을철 기후특성] 시기별로 달랐던 가을철, 전반 고온·건조 → 후반 잦은 기온 변동·강수 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792103&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 국산 우유로 만든 "올해 최고의 치즈~", 삼민목장이 웃었다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792099&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 청년농업인 성장 이끈 맞춤 지원 성과·우수 사례 공유 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792097&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 국산 밀 국수, 수입 밀과 '맛' 대등… 제과용 신품종 '고아'도 호평 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792095&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 농산물소득조사 50년, 데이터로 여는 농업경영의 미래 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792089&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 국가무형유산 '사찰음식', '치유의 밥상'으로 이어진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792087&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | 국산 황해쑥 '평안애', 위 건강기능식품 원료로 산업화 결실 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792085&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농촌진흥청) | "가뭄에 강하고 물 사용 적은 벼" 개발에 활용 가능 유전자 발굴 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792083&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 북부지방산림청, 화목보일러 점검부터 마을 주민 계도까지 산불예방 총력 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792082&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 영덕국유림관리소, 「사랑의 땔감」 나누기로 이웃사랑 실천 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792080&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | (참고) 2027년도 고용노동부 예산 국회 의결 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792076&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(조달청) | 나라장터 이용 절차, 유튜브 영상으로 쉽고 빠르게 확인하세요! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792078&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | [참고]「철도유휴부지법」 제정안 국회 본회의 통과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792075&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(원자력안전위원회) | 원자력안전위원회 '27년 예산 3,079억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792067&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국가유산청) | K-방산의 뿌리, 국가유산에서 찾는다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792073&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(소방청) | 소방청, 2027년도 소방 재원 대폭 확충… 국민안전·현장대응 역량 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792072&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(행정안전부) | 2027년도 행정안전부 예산 86조 2,971억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792071&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(감사원) | [사전컨설팅 보도자료 14] 신축 공동주택 연결도로 일부 미개통에도 전체 사용검사를 허용하여 입주예정자의 주거 안정 등 지원 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792167&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(감사원) | [사전컨설팅 보도자료 14] 신축 공동주택 연결도로 일부 미개통에도 전체 사용검사를 허용하여 입주예정자의 주거 안정 등 지원 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792156&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(감사원) | [사전컨설팅 보도자료 14] 신축 공동주택 연결도로 일부 미개통에도 전체 사용검사를 허용하여 입주예정자의 주거 안정 등 지원 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792174&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국방부) | 2027년 국방예산, 전년 대비 7.3% 증가한 72조 6,559억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792063&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | [참고] '27년 국토교통부 예산 역대 최대 69.4조원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792065&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기획예산처) | 양극화 해소·민생안정 대폭 보강한 '2027 국민예산', 여야 합의로 법정기한 내 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792059&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | (참고자료)2027년 산업부 예산 역대 최대 규모 13조 4,281억원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792061&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(법무부) | 동포가 모국에서 미래를 꿈꾸도록… 법무부·학계, 동포 정착지원 해법 모색 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792062&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 무역구제 및 국내 산업피해 대응에 앞장선 유공자 포상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792058&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 지역이 발굴한 5극3특 성장엔진, 국제공동연구로 세계 최고에 도전한다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792057&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(문화체육관광부) | '디지털관광주민증' 혜택 개선,  인구감소지역 여행 더 특별하게 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792055&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(문화체육관광부) | 우창훈 디지탈이미지테크 대표이사,  광고산업 발전 유공 은탑산업훈장 수훈 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792050&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | [보도참고] 식약처, K-푸드 수출 효자 가공김 해썹(HACCP) 가이드라인 발간 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792054&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | [보도참고] 마약 제로 대한민국을 위한 식약처·지방정부 마약류 감시 공무원 역량 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792053&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(해양수산부) | 2027년 해양수산부 예산 8조 3,482억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792056&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(교육부) | 2027년도 교육부 예산 119조 2,288억 원 영유아부터 고등.평생교육까지 전 생애주기에 걸쳐 균형 잡힌 교육투자 실현 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792069&pageIndex=7&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농림축산식품부) | 농어촌상생협력기금에 정부 출연 근거 마련 ｢자유무역협정 체결에 따른 농어업인 등의 지원에 관한 특별법｣ 개정안 본회의 통과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792064&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(농림축산식품부) | 농식품부 예산 역대 최대로 증가한22조 8,536억원으로 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792060&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | 식약처, 프로포폴 주 1회 이상 투약 의료쇼핑 투약자 43명 수사의뢰 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792052&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | 식약처, 「비관세장벽 해소 협의체」 10년...K-푸드 수출 장벽 함께 넘는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792051&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(식품의약품안전처) | [보도참고] 알레르기 유발물질 미표시 즉석조리식품 회수 조치 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792049&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | (참고) 2027년도 기후에너지환경부 예산 및 기금 25조 1,986억 원 확정, 올해 대비 15.8% 증가 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792068&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(소방청) | 수도권 중심 화재감정체계 전국으로 확대… 과학적 화재원인 규명 강화 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792048&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국토교통부) | 현대·기아 등 자발적 시정조치(리콜) | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792045&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 산업은 키우고 강물은 지켰다… 공공폐수 관리 '최고 성적표' 양산·창원·용인 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792047&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 한국형 녹색대전환, '기술'로 증명한다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792046&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(재외동포청) | 재외동포청, 도쿄서 올해 한글학교 교육공동체 역량강화 연수 마무리 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792123&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(성평등가족부) | 청소년이 직접 만들어가는 정책, 청소년 참여활동 성과 한 자리에 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792157&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(성평등가족부) | 일본군'위안부' 피해자 추모조형물(평화의 소녀상) 전국 155개 설치·관리 中 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792163&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(성평등가족부) | 성평등가족부 2027년도 예산, 2조 1,648억 원 확정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792104&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(재정경제부) | [보도참고] 중소기업 및 소상공인 관련 달라지는 조세제도 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792198&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(재정경제부) | [보도참고] 2026년 가계금융복지조사 주요내용 및 시사점 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792148&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(재정경제부) | 「외국환거래법」 일부개정법률 등 시행 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792077&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(재정경제부) | 범부처 민생안정지원단, 소공인 지원 현장 방문 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792219&pageIndex=8&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 우리나라, 2026년 바세나르 체제 총회 주재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792044&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | 중기부·한국벤처투자 KOREA VC AWARDS 2026 및 4분기 모태펀드 정책포럼 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792043&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | '모두의 창업:사회혁신 소셜벤처 리그' 대장정 마무리…최종 우수 10개 팀 시상 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792042&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | 중기부, 은행·정책수행기관과 손잡고 소상공인·중소기업의 성장사다리를 잇는다. - 2026년 금융지원위원회 개최 - | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792041&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 재외공관, 경제단체·기업인과의 협력 의지를 다지다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792005&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 우리 기업의 세계시장 개척, 재외공관이 함께 합니다. | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792004&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(외교부) | 엘살바도르, 멕시코 등 12개국 특별여행주의보 연장 또는 해제 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792002&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산업통상부) | 장인의 기술에서 AI 혁신까지, K-패션의 미래를 열다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791998&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 주민이 체감하는 지역의 문제, 과학기술로 해결하는 지역주민 밀착형 연구개발 도입 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792028&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(해양수산부) | (동정) 남재헌 해양수산부 차관, 방어 업계의 현장 목소리 듣는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792003&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(경찰청) | 김종철 경찰청장, 12·3 국민주권의 날 기념식 상황점검회의 주재, 헌법정신 내면화 각오 재다짐 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791995&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | (참고) 정부, 정년연장 특위 법안 발의 결정 존중 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791996&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(법무부) | 제69대 서정민 법무부차관 취임사 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791994&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(기후에너지환경부) | 탄소 포집·활용·저장 및 제거(CCUS·CDR) 실적 배출권거래제 활용 가능해진다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791992&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(방송미디어통신위원회) | 2026년 제54차 위원회 결과 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791990&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 산림청, 중요 소나무림 '이중 안전망' 구축울진·삼척부터 산림재난대응 특별관리모델 적용 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791987&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국방부) | 국방부, '12·3 국민주권의 날' 앞두고 군 장성단 대상 민주주의와 헌법수호 교육 실시 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791981&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(중소벤처기업부) | 12월 3일부터 전기료·가스비·연료비도  납품대금 연동 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791988&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 산림청, K-임산물 수출 활성화 방안 논의 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791985&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(개인정보보호위원회) | 개인정보 분쟁조정위원장에 최경진 교수 위촉 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791980&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | 고속열차 예매, 한국철도와 「모두의 인공지능」이 손잡는다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791976&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(인사혁신처) | 성과·역량 중심 인사 등 공직문화 혁신 사례 공유 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791979&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 북부지방산림청, 천주교 미리내 성지 일원 소나무재선충병 선제적 방제를 위한 사전 현장 점검 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791978&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 기술로 키운 꿈, 자격으로 빛나  미래로 이어지다! | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791975&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(재외동포청) | 재외동포 정책, 동포가 직접 취재하고 알린다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791974&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 안전의 눈으로, 감사의 기준을 세우다. 「Safe-9 감사혁신 얼라이언스」 공동협약 체결 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791972&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국무조정실) | [보도자료] 2026년 하반기 기획형 규제샌드박스 추진과제 선정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791970&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 국립수목원, '언어폭력 없는 기업' 인증…상호존중 노력 인정 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791967&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국무조정실) | [보도자료] 금융·자살예방 서비스 간 연계강화를 위한 업무 협약 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791969&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(과학기술정보통신부) | [관계부처 합동] 차단해도 다시 살아나는 불법사이트,  인공지능으로 끝까지 찾아낸다 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791993&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(인사혁신처) | "내년 2월부터 기관별 '건강안전책임관' 지정하세요" | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791968&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(국가유산청) | (국영문 동시배포) 「한지 제작의 전통 지식과 기술 및 문화적 실천」 유네스코 인류무형유산 등재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791964&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(고용노동부) | 객관적인 평가로 퇴직연금사업자의 역량을 높이고, 퇴직연금의 신뢰를 더하겠습니다. | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791960&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(산림청) | 수국 잎 추출물 천연 제초제, 대한민국 특허대전 은상 수상 - 국립산림과학원, 수국 잎 추출물에서 잡초 발아 억제 효능 입증...천연 잔디 관리 기술력 인정받아 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791962&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | '의료 AI와 인간, 공존의 조건을 묻다' 2026 ELSI 포럼 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791963&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(보건복지부) | "의료현장에서 쌓은 연륜, 지역의료의 힘이 되다" 시니어의사 지원사업 심포지엄 개최 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791956&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
+|  | 정책브리핑(문화체육관광부) | '한지', 유네스코 인류무형문화유산 등재 | https://www.korea.kr/briefing/pressReleaseView.do?newsId=156791955&pageIndex=10&repCodeType=&repCode=&startDate=2025-12-04&endDate=2026-12-04&srchWord=&period= |  |
 
-## collect:out_of_window (193건)
+## collect:out_of_window (190건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
-|  | 금융위원회 | 「전기통신금융사기 신고포상금에 관한 규정」일부개정고시안 규정변경예고 (게시 2026-09-03) | https://www.fsc.go.kr/po040301/view?noticeId=4167 |  |
-|  | 금융위원회 | 「전기통신금융사기 피해 방지에 관한 규정」일부개정고시안 규정변경예고 (게시 2026-09-03) | https://www.fsc.go.kr/po040301/view?noticeId=4166 |  |
-|  | 금융위원회 | 「대부업등 감독규정」 일부개정고시안 규정변경예고 (게시 2026-08-27) | https://www.fsc.go.kr/po040301/view?noticeId=4165 |  |
-|  | 금융위원회 | 「금융위원회와 그 소속기관 직제 시행규칙」 일부개정령(안) 입법예고 (게시 2026-08-11) | https://www.fsc.go.kr/po040301/view?noticeId=4164 |  |
 | tax | 국민참여입법센터 | 법인세법 시행령 일부개정령안 입법예고 (예고 시작 2026-08-07) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88012 |  |
 | tax | 국민참여입법센터 | 법인세법 일부개정법률안 입법예고 (예고 시작 2026-08-04) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/87940 |  |
 | tax | 국민참여입법센터 | 부가가치세법 일부개정법률안 입법예고 (예고 시작 2026-08-04) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/87934 |  |
 | tax | 국민참여입법센터 | 소득세법 시행령 일부개정령안 입법예고 (예고 시작 2026-08-07) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88010 |  |
 | tax | 국민참여입법센터 | 소득세법 일부개정법률안 입법예고 (예고 시작 2026-08-04) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/87942 |  |
 | tax | 국민참여입법센터 | 국제조세조정에 관한 법률 일부개정법률안 입법예고 (예고 시작 2026-08-04) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/87944 |  |
-| tax | 국민참여입법센터 | 조세특례제한법 일부개정법률안 입법예고 (예고 시작 2026-08-04) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/87946 |  |
-| tax | 국민참여입법센터 | 지방세법 일부개정법률안 입법예고 (예고 시작 2026-08-27) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88260 |  |
-| tax | 국민참여입법센터 | 지방세법 시행령 일부개정령안 입법예고 (예고 시작 2026-08-27) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88292 |  |
-| tax | 국민참여입법센터 | 지방세특례제한법 일부개정법률안 입법예고 (예고 시작 2026-08-27) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88256 |  |
-| kifrs | PwC | GAAP 2026.06 - PwC | https://news.google.com/rss/articles/CBMiYkFVX3lxTE10WnRURVJhbE95UUxFdUVuVnlWakhCaEhMaXVxczhhdjlnbzJXQ251by1aUEd5NlpHTG9mbkZyMlBGREppZk9xYXNpVDRBc25ZdkhOVFgxQlBidTVIR3J4UzdR?oc=5 |  |
 | kifrs | 금융위원회 | 알림마당 - 금융위원회 | https://news.google.com/rss/articles/CBMiTEFVX3lxTFBRdXVWSmo1Q05xMzhXeW42YTdHNnJqNXZUT3FxeGNFU2pzcDFKUE1sMklESEVqd3ljN1VRVlVpZ243Qjdaa045MGF0QW0?oc=5 |  |
 | kifrs | 금융위원회 | 금융정책 - 금융위원회 | https://news.google.com/rss/articles/CBMiowFBVV95cUxObXVTTXhhMUR3WV92QTlRUVZlMWRXVDNwSGVXYjBFSmtOU3EwZC1fbC1DR1JIOTBqQzlOdG9tRHhIazdzQlB1RmhvQXFnNzcwWE83VkxEZ2JocUhtakpGalI1Y0ZtNzJzWjc2ZGJ5QzJSbGlOOWlaQVNTQTBSTjZvRUVyeHFkZVU3Z3l3eEJaZjZpeUk4alpJZlFTbWhkOEFOQk8w?oc=5 |  |
 | kifrs | crowe.com | 일반기업회계기준 및 한국채택국제회계기준 제•개정(금융위, 증선위) - Crowe | https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzN1JEWkExdldzcU9LdWhzZGE5NnN5eW0xRG5FUmM4LUlMOHhzQ2tacGttTllYNkJteDdGdG9mX3hfV0xGUmU3bW9OY05FOWVWOXZoLWF4eG4?oc=5 |  |
 | icfr | 한국경제 | 외감법은 경찰, 자본법은 중수청…분식회계 수사 차질 불가피 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wOF91b3FKNTlVV3FUM3J2amdHek9VS29CTHZ1N3d3NFJiOWtOakNkRVRPSzhFd3ZKMHM3RkRmcW9QeE9hRFV4NHNhbmQ5Q0RSNUpIbEYyOG9zUQ?oc=5 |  |
 | icfr | newsroad.co.kr | "내부통제 효과적" 자평한 빗썸 경영진…감사·회계법인은 "취약점 발견" - 뉴스로드 | https://news.google.com/rss/articles/CBMia0FVX3lxTE5Cdzl4cjBaTmg1YmMwNTFrUm16YmVUcW9lTlBfcU1YWFBXR3kzeGkzWEtibERzajFnMG92Wk9oYWh6Y3FHRTdDNEJJVkNVZWxXLVdLYWpTUm5CWThiTGV0cURIcldhZDRMYU04?oc=5 |  |
-| icfr | news.koreanbar.or.kr | ‘통과 목전’ 비밀유지권부터 외감법까지… 변협 추진 입법, 어디까지 왔나 - 법조신문 | https://news.google.com/rss/articles/CBMib0FVX3lxTE9rRC1majFwY1RhWm1sblJhbnFmcXppU2owcjhmRmZOcmxNb3drX3MwWTNPR0Q5VjFUTGNLWXRaOC1ZZmJNWVhTT2VlV3UySWh0UmVXQTRmMTg1bXRxVlo2S0g5VWZ4Y0xJdC1oY201VQ?oc=5 |  |
 | icfr | mediapen.com | 신외감법 후 외부감사 기업 증가…지난해 4만 2891사 - 미디어펜 | https://news.google.com/rss/articles/CBMiVEFVX3lxTE1scWRLWExwNnFZVlItbzk2QnhHMGo4VkdGc0Y5Y2dseDMtOGFxNDB0LWhTalFDV3J2ODNudEFnTllWZS1odGEweG52dU0zVGlLRFpNVdIBWEFVX3lxTE9KMnZUVy1CTWIybHRmSFFvZ1lqWkJibTIyNzN5eWg2V3lVeVRlLWhYaXJ2VnRKSmVOMXR4b1FxQVpnTnFya3kzV2tLbEh3OUJ4X2hSUVhiTEI?oc=5 |  |
 | icfr | safetimes.co.kr | '한국판 삭스법' 완화될까 … '신외감법' 5년만 누더기 - 세이프타임즈 | https://news.google.com/rss/articles/CBMib0FVX3lxTE1TSjE4VU1MTkcybmtWUFhvYTM4U0tJS19EZlhWMy12Y2FhLTZJRnRHcy1uQkVaNUZqMDJkLWRnVm4yWEYwWGpvSkhYN1FkOTdQTGRkU3JoYUhDd3JmVFhHREpqWFZWaDFlTm8xejNIZ9IBc0FVX3lxTE9YYUxEcFBCLW1xZ19RcTEwX1hzamVlY0QySi1yQ2RrOHNWVGNjbUdJYTg2eEtkd0N0Y2RDT1lUVEI1ckZ2Q0tvM2FBTVBMYV93NnVQSWNVcXNXejg3VWdtNWR5SFE0aFlDbGJSVnFBVmQ4LTQ?oc=5 |  |
 | icfr | 매일경제 | 내부회계관리제도 모범규준 규정화된다 - 매일경제 마켓 | https://news.google.com/rss/articles/CBMiUEFVX3lxTE5jbEMtcmhHcFdSd2lSYU9xbWtFY21HVnI2bTNwcXcxUnVSUmZJaktVSzZzelZEM2xYOUgxZVNkbkZkNU9yU0t6emU3NnJvdDhr?oc=5 |  |
 | icfr | joongang.co.kr | "5년 간 감사비용만 2배" '신외감법', 정부는 "일부만 보완" 왜 - 중앙일보 | https://news.google.com/rss/articles/CBMiVkFVX3lxTE1CWGlXei1TcmFmakl1RUhIbmh0R3pJS2xIWmY4cFh4V3ppT2tvOHUtcjdLaTl0VDBuUTBhWENyX3dFcVhtTE92VDU0RmVWT3NBWE9IakVR?oc=5 |  |
 | icfr | dealsite.co.kr | 여전업권, 금융사고 사라지나…'내부통제 모범규준' 시행 - 딜사이트 | https://news.google.com/rss/articles/CBMiT0FVX3lxTE01R0VBYjlSdExiWjN3MUE3NFFaUU5zSEJFck1fTUFfZG16WVk1WmZYYXNGRkxSOVlpdWNxV21YSDU0aE80R0RvNVRfbjhTclE?oc=5 |  |
-| icfr | lawtimes.co.kr | 유한회사에 대한 외감법 적용 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE1FLUo3c1YzSlVQbVNDSHZZUFdfUDVyZ1FqZm93dzl3MFpUbVhXZTY1YXdBYjB4WFF2cjlFU2pVbHNIdlcwdGtOYzJrYUVwcGxOSEM1OXVsUXBiTi02M0E0dFN5ZEVIUGx5cWx2YXVn0gFyQVVfeXFMTldaZG54anZ2MkVIQW81YloyNFZISUNPVUhvdUJCNXd6YnJ6aV9XdWRWOXA0Y1FMeGRPcFowb0dSWExpMG1wSTJMc1JKM1ZPMmFEUzh5MlZURV9EZVFrNExocTREQTcyMGh5TF9rVUVIc1ln?oc=5 |  |
+| icfr | lawtimes.co.kr | 유한회사에 대한 외감법 적용 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE1FLUo3c1YzSlVQbVNDSHZZUFdfUDVyZ1FqZm93dzl3MFpUbVhXZTY1YXdBYjB4WFF2cjlFU2pVbHNIdlcwdGtOYzJrYUVwcGxOSEM1OXVsUXBiTi02M0E0dFN5ZEVIUGx5cWx2YXVn?oc=5 |  |
 | icfr | news.bizwatch.co.kr | '신외감법 아버지' 최운열, 한공회 회장 당선 - 비즈워치 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1ETWIzSm5ORHhWOFBHZ3BCYmt2N1laVVVIQXRPaDJVWmEyYXNYc1B5RmJYSUhZaWdwdDFnV2dmekY1bG9aQjZzazQ0Q1NEY1BNM0h1dlVoMnVEVkdhVzhXTUtyaDJsNDNtNkE?oc=5 |  |
 | icfr | EY한영 | EY한영 설문조사, 국내 기업들 신외감법 도입 효과 확연… 83% 회계투명성 개선 체감 \| EY - Korea - EY | https://news.google.com/rss/articles/CBMif0FVX3lxTE1SVm4xNGFDcVUzcDBKZWVPb09fd05NcFB5RmpuOW9jeVVrVXMtTjhOQU80MHZEWHJCUVh5VE9pMGJBeU1QYk1UWU1DZVBnUjQ4ZGNvTDhvb1V5ZkRiTDZ5ZnBVT2FtWFdGOEc3dE5VN09mLWZVbmQ4aXZLdVE1ZDQ?oc=5 |  |
 | icfr | hitnews.co.kr | 신외감법과 회계감리 리스크 관리 공유자리 마련 - 히트뉴스 | https://news.google.com/rss/articles/CBMia0FVX3lxTE52T25BXzJ6Tm5TaFNYcVdNZk9KeVZ6d09RSVp2WmNLa2owckdQMUhjSTFsZ1JXalFoUjFFT1QwQURycDZrUzlXTDFycHZ2Vko2M1lLX2J2TDlISUlac3NSc3hHRU1rVF8tamNF?oc=5 |  |
 | icfr | dealsite.co.kr | 더코디, 회계조작 정황에 외감법 위반 의혹까지 - 딜사이트 | https://news.google.com/rss/articles/CBMiT0FVX3lxTE1lVFFZeTZTYjczY0ZEWURUMHlDT1U3UjE5Mk1UVUExaDg1bDFJektIZDdwY25iRGxVWEliRWo1NEphSzRNYmdNdWdCQUpjQlU?oc=5 |  |
 | icfr | lawtimes.co.kr | 주식회사 등의 외부감사에 관한 법률 시행 및 시행령/시행규칙 개정 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE5YczBOSVZJRVJMTGtyQkRxaXF0Vm01ZlR0Y01HZ25hakVXOWhoUWJRLXhfV3Ftc3ZNNWZsSldQaURSUUliZW56dmd6eDZ6aGdmelFqWkt1U0xMbHkwYUJzQzRvUGF1UlJpaTh4Z0Rn0gFyQVVfeXFMT3BKcmdfUEJVc3dmRjVzZFhPQzAyNEdUMEtMNW1MZmdTeUZaRkYtYVVneDJwbzViS3l5NEdvaW9mUVBoRFNCck9XZDM2aDhuWTB5RG1tOE9vQ010MXlqV2c4RGQ5UG9BODN1YkFzT3BYell3?oc=5 |  |
+| icfr | news.koreanbar.or.kr | 서울변회 “외감법 개정안 발의 환영… 국회 조속한 통과 필요” - 법조신문 | https://news.google.com/rss/articles/CBMib0FVX3lxTE5MdnZCcEdDV09IaWw1VTFJcGVzMlUwMjl5X0V1cm5FMUF6V1VTSnhVZkRZS0NOS2NnUmRlOWtmNTN2Ql9pX3g5RUJRMjhFVlRlcURfbGRNbTF1NlRZdGRaSDV6M2d2MVJlMjl6TXY0MA?oc=5 |  |
 | icfr | skkuw.com | 양날의 검 신외감법, 좋게 쓰려면 - 성대신문 | https://news.google.com/rss/articles/CBMiZEFVX3lxTE9pb05fYnpsS1lVRWNJcEdocHRMdDF2LVc3ODVrOFp5YWttRHVEdDYyV1FwSERlZzcxUEFLQnF0emhvNnFpYW11U1hROWlEM0VwMGR1Um1pa0xRajlxSVktM0VEQ2rSAWhBVV95cUxNOTN1dzB0OG02SEJDY2J2WHVaVGF1eHdyVnBEYS1jN3JORE1kbUhSbW8zbTUzT09xWm5zVDRXdU1UZ0V0T0YxcVRXZXV3Nm04elpZRE9obzVLM3BmZkxtUFNzd3NYSDN0Vw?oc=5 |  |
 | icfr | skkuw.com | 신외감법, 얼룩진 회계부정 지울 수 있을까 - 성대신문 | https://news.google.com/rss/articles/CBMiZEFVX3lxTFBQUkRSQWdfMzd6aHpxOG84TDhqYXFyeVNJUzJnYjQ5eF8wc2pPdU9Pa0hFVC1sbTIzWnZhd3NiWGl5T1hzbGhlUmtaLTEwX29rLUZRaXV6eDhfbjhRS3Y1SUo2ckTSAWhBVV95cUxQc2tHUFNoSWM1U2c4ZzF0WkZuTU5JVlZPbEJHaGxqQ1BvNDhZMk9qU1o1SjFnT0M3YTRPbEJiZS0wcHlRNTNZU1p4a0tKZ3FoOWNWd0I1czNiRHZqVm80aklhZjdYbEg3aw?oc=5 |  |
 | icfr | 한국경제 | "감사부담 커져" "회계 투명성 제고"…기업·회계업계, 신외감법 두고 갈등 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE12UzNmVWRqM3RlaWtGT3hJbjRDakh4eS1obXR2a3d3dEt2d3l1ZktzT3dKbHk2Tm1BSzlEb1hSWGRJV3NOTjNGM0JwZzRpT2ZNTEJRc3ZqWXdVdw?oc=5 |  |
@@ -1104,28 +1057,28 @@
 | icfr | biz.chosun.com | 신외감법 효과 끝났나… 회계법인, 성장세 주춤 - Chosunbiz | https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUm1NS2l2eUNoQmVvMGxQTmIzdDRMRmhWcnBDRkhSMDl3MFdkVGZTNUI2cXRUVENWVkdtRGw0anhYWU1rZk5BRE9vYXhkMG8ycklqbmY1WlBRVk4wcVpPRUw2cVJWeXotSGVvZTltUHk0RFdMcHhVRzNhY3hXNF9zQ1VqZkprMVpF0gGcAUFVX3lxTFBvOXhIVjJnMVdEd2F2bVNnZnRZdkY5ZFJRZU5ESVN0cnlvMk9aYmd5cjlKbTZWTDV2TEF6dG1nTGk5a1daQi0xOE91bno4RUltazMtZUFocEk2d0NkM1h2XzBxYTZ6eHgyMTFQOFNBYW42VUpVZUF4Vlo3cUcyVTZHbWEwLUVLb0J6MDk5OW5uc0tjTVhhZzc0RmlRZg?oc=5 |  |
 | icfr | 매일경제 | 윤훈수 삼일회계 “외감법 3년 기업 회계 투명성 제고 기여” - 매일경제 마켓 | https://news.google.com/rss/articles/CBMiT0FVX3lxTFA4VjhHOTRoUnJKU1JHaE1pY2ZsY2IxRFJ3b2hqVmJwUU1pV3JTTXNLeFJ5dmwzVnRTQWw4ZWxvZVBqc0pScUpicnp2TW9xRGc?oc=5 |  |
 | icfr | ESG경제 | 공인회계사회 새 회장에 최운열 전 의원 당선..."신외감법 유지해야" - ESG경제 | https://news.google.com/rss/articles/CBMia0FVX3lxTE5wczU3VWVubFMtUTdpOUI4Sm5XQUozYW9mVjRwQVY5TlEtRE5heC1nSnZrWV8waWZjNktsX2MxZk14TC1sRTdCdUxhbDdtZldlQkhsRElIVFBya25mLW5PLUFMd2xpR3c0X3VV?oc=5 |  |
-| icfr | lawtimes.co.kr | 「주식회사등의 외부감사에 관한 법률 시행령」 개정안 입법예고 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE1GUXd1R3FkbUJ2eU9BWTVIT1ZDZ2x6dHdOa3JVWmZ1VkxQby03V0dXeVJ3NzNCR1JaV2tjaTEyUTN2ZG5LdmozYUNQYXBjRlhSeHRJTWJmRUVpU09MV1dyWTZBX0RWOU5iLVdlNUJn0gFyQVVfeXFMUEdsbDB4aXg5dWhKMERoOS1NcVh4S3FBT3NRTXc0X0VieXpWZ1VKcWpSMTM4QlBTa24zQTRYSFZmVm1scFhwU1FOYkNSb0gwaWdZLW5sVVB5NlRiYk5NOXlWRk1tWXpBTl9uaFhVd2RPUS13?oc=5 |  |
 | icfr | m.ekn.kr | 금융당국, 여전사 내부통제 모범규준 시행...동일부서 5년 초과근무 금지 - 에너지경제신문 | https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzUkZ2RFlzUjE5OUZ4b3ZxOURwN3ZORVo1UWFXTDBrckdQREVSMmVpbUFkU0VqQzlHNkVVVjBvLWRPUURzenpUNkVjZXBrTlpMblpmMDdmWXFjcnc?oc=5 |  |
 | icfr | crowe.com | 신외감법 시행 이후 과징금 부과현황 및 시사점입니다. - Crowe | https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ONmp6d3VTVEVzdFBQUUprMEFZaXh3SzJ1Wml1dHdHWV9DR2NBQVpsZHJhMU5PSUtWOEwwN1RDbEthcnBYTGcxTHo1Q3hnOXFKeHZIclhiTEE?oc=5 |  |
+| icfr | lawtimes.co.kr | 「주식회사등의 외부감사에 관한 법률 시행령」 개정안 입법예고 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE1GUXd1R3FkbUJ2eU9BWTVIT1ZDZ2x6dHdOa3JVWmZ1VkxQby03V0dXeVJ3NzNCR1JaV2tjaTEyUTN2ZG5LdmozYUNQYXBjRlhSeHRJTWJmRUVpU09MV1dyWTZBX0RWOU5iLVdlNUJn0gFyQVVfeXFMUEdsbDB4aXg5dWhKMERoOS1NcVh4S3FBT3NRTXc0X0VieXpWZ1VKcWpSMTM4QlBTa24zQTRYSFZmVm1scFhwU1FOYkNSb0gwaWdZLW5sVVB5NlRiYk5NOXlWRk1tWXpBTl9uaFhVd2RPUS13?oc=5 |  |
 | icfr | crowe.com | 내부회계관리제도 위반에 대한 점검결과 및 유의사항 - Crowe | https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ER3ZUdU1Wb1FkYjhrSWhCSUtWOWZ5dHllWU5tMHpPQ3NXSlRRNi1PM3BnNDliZjY0TXEtNkZNdHlyRFM4SVB6M3RMRFpvendjN241alBNc2M?oc=5 |  |
 | icfr | news.kbs.co.kr | [자막뉴스] MBN 회계부정, 증선위 “외감법 위반·검찰 고발” 결정 - KBS 뉴스 | https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MLXBSSGdScURicHhvZXNONHh4Z2NlSmI2S1hmR2o2NTk4RVpEcm1DWVVLTnMxRkdzcnFmZnJVVXc4VENWWVVYNXQxNEFDZk1vNDdCSzBtaTg1WHM?oc=5 |  |
-| icfr | 머니투데이 | 신외감법 주도했던 회계전문가…'회계기본법' 제정까지 힘 싣는다 - 머니투데이 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE9zZ2tGSkR1eU54TFk4RnYyTUlzcFhjbWNDdlpuTHkxNUppQnVQdHhQcjRtY1RsT2JkT0xudVpxdlVHSG9MSW9nWDhNa3FvRS1pUl9qTFlRcUtQMkRUY3hqSHphMTNRN0Yz0gFuQVVfeXFMTTlSZmpjcWZ5eDdQZTVwRjZPQzBmSXFScEN0bFlyanVlLUlTdGN2Mi10alpTZTd5ckVxei0zTGxWLUNPQTVISTNhb05PeUpXaFFwcXRHTzdUYm1xRG5zSDRLcUxsUXlVcy14LUhqQUE?oc=5 |  |
 | icfr | ibtomato.com | 신외감법 시대…발등에 불 떨어진 코스닥 - IB토마토 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE1wTnhJTjNyNlBDcXBLejBQRm16NmxYYjlGa2htY1poZkVTTVVMcGFkNW15M2xwMUFYRDZlLUN1SEE2M3JpT1oxZ3MtYlFIai1nWHdKTTlkVDB5VFlUTVR6MnAxVFJWendn?oc=5 |  |
 | icfr | investchosun.com | 두산에너빌리티, 회계 논란…신 외감법 이후 강화한 제재에 치열한 공방전 예고 - 인베스트조선 | https://news.google.com/rss/articles/CBMigwFBVV95cUxPd3hmMGM1TkJ4dFQwVkt5a3hmYmdZbmctQy1GYnpoR2JyUGN1MURsVWFyUWhtVENCaF9wUk1wZW5sYWhXSmp2OTBLeHFQN0pPRk5ESnZHTndNXzJzbmFjc1E4aTlzcXJOLUNKV3I0UVhhNXdFVS1wbUMtYmR3TElGVTRCMA?oc=5 |  |
 | icfr | newsis.com | 초유의 오스템임플란트 횡령, '신 외감법 무용론' 번지나 - 뉴시스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE1SR1lOd2VmanJnVW9FQXRwSVJYUlIzSkNnRndGNEcyRmlxUGxiUUE4VHkyZUwxbFZOMk1wMWZ0dXh3QUlkOXlUWHNvYlh2Qm80QlhOMGlydTJvTXNyQVF3N9IBeEFVX3lxTE1CUVJtSHR0MHpJa2JOZ1dtODNsZUp4ZlEtZ0g0ZEFpNDVzNHM5RlZndGdpS2xoc3hDcUVuOUsybGxVQUotSzJmdlRadEdPX1lhMlVMTzN2RzJaakNuWmJrZko3ajBfbmVNVXZ6eWpOemh4ZVNrOWEzcQ?oc=5 |  |
 | icfr | core.asiae.co.kr | [Why&Next]‘회계사의 꽃’ 파트너 승진, 신외감법 도입 후 최저수준 전락 - 아시아경제 | https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GQ0paYVh4cms0bTZZVFotNGI5OUI2cnpILU9TVi1qZmZ1MHFlbnRrZnhRNUJ6Y280OGl4TFV0QkpTOGtOV0UtM2Y2Q1JvdmVJTmxLLUxobk9jLV9CM3locm1B?oc=5 |  |
 | icfr | businesspost.co.kr | 카드사 준법감시조직 확대, '여전업권 내부통제 모범규준' 시행 앞두고 긴장 - 비즈니스포스트 | https://news.google.com/rss/articles/CBMic0FVX3lxTE9XcUxKY1p0b2VRblVXa2txOXp6OHpwcmRtVXQwMXpqNzI3a25KMFVaeVRqNFhiRWFBd3ZsX19rV0tJQmJDN3l6cHUtN3h4OGhhZVc2N3VKZDQwRjI1MU5fN1NMTjdXaUp0d1ZNdTVOY25IQTA?oc=5 |  |
+| icfr | 머니투데이 | 신외감법 주도했던 회계전문가…'회계기본법' 제정까지 힘 싣는다 - 머니투데이 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE9zZ2tGSkR1eU54TFk4RnYyTUlzcFhjbWNDdlpuTHkxNUppQnVQdHhQcjRtY1RsT2JkT0xudVpxdlVHSG9MSW9nWDhNa3FvRS1pUl9qTFlRcUtQMkRUY3hqSHphMTNRN0Yz0gFuQVVfeXFMTTlSZmpjcWZ5eDdQZTVwRjZPQzBmSXFScEN0bFlyanVlLUlTdGN2Mi10alpTZTd5ckVxei0zTGxWLUNPQTVISTNhb05PeUpXaFFwcXRHTzdUYm1xRG5zSDRLcUxsUXlVcy14LUhqQUE?oc=5 |  |
 | icfr | khan.co.kr | 은행권, 내부통제 모범규준 마련...고위험 비예금상품 판매시 손실위험 정확히 설명해야 - 경향신문 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUQ0l5TDdIX0ZNeVBKcWROYW9vZ0liZWJ1bzNGaVZhdHlDdUdYWm1xSWMtWkhQSUJ2LVMyOWQ3NU4xRWhCQ3R3VVBsMWJhMklxYUpJTEhaZ2d0d9IBX0FVX3lxTFA5X21XQUxJSnI1Um9ZaGNScHFsOFYtQ2xRQjMwa0hUQjJoeU5NeWtpVURONTVnSkd0cTYtN2ZZSFpmd0RLTWRRa2NpSzdSdmFzbU9IMG1TT0dzYU9CT3Fz?oc=5 |  |
 | icfr | 한국세정신문 | 금감원, 상장사 내부회계관리제도 평가·보고기준 마련 - 한국세정신문 | https://news.google.com/rss/articles/CBMiZEFVX3lxTFBvVVdNMHBLV3hMUzBpZTRsejB5VEp5d0w0UkhLbkxObXJGVk5mN3lDYW8tNUYzdlQ1UDd0cmZQZWsyczRXSWkyMXRINXc1VUQ1djJhODBHaGtoeC01eVE5eVFQS2g?oc=5 |  |
-| icfr | lec.co.kr | 서울변호사회 “주식회사의 투명한 통제 위한 외감법 개정안 환영” - 법률저널 | https://news.google.com/rss/articles/CBMiZkFVX3lxTE93X2E3MGZnZXpIZHBVRVVaT2d0MGxkU0pBbVJGd3k1c3RPazliZ1NnMGJYLWNZTXQ1Z3JJR3FTN2pRSFYzNDFFMlYxZG5KNjB5VG5BLWhxYmd5aWIwT0xOVkM3bktxdw?oc=5 |  |
-| icfr | investchosun.com | 올해 외감법 전면 시행, 표준감사시간제 도입 등 실무적용 진통 - 인베스트조선 | https://news.google.com/rss/articles/CBMigwFBVV95cUxPU094cWNReEdYMkZncmkzdVR4eXkyX1BITTU2RXlEZzhBdDc3eVRSM3B0LUJ3VW85dzFZVF93NHBIVEdXc1ZqdFRXUGN2R0VlQUFadkw4V0ktTVE5N2t0clhDZ0NneUxWa3diWWExT0FhV21GVmpiZkxtN3JmSmo3MnZiRQ?oc=5 |  |
 | icfr | 한국경제 | 新외감법 5년간 감사보수 급증…"중소기업 회계비용 부담 심각" - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ieTJMTTF5dmsteU5Vbk9DTWR0LXI2REVHb1lTZTF0aDVPMVIydTN5bGV4RU9hRDFOeE5jejVaNkF6NlRaVXpuY0s4eWZmN25lY2pyeUpxZmIwZw?oc=5 |  |
 | icfr | asiae.co.kr | [단독]기업 부담만 키운 신외감법.."4년간 감사보수 84.1% 올랐지만 품질은 '미미" - 아시아경제 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RMHZERGlUd2hxZmhqQjV6X3VTcjBBb1c5RG9UU3E3MldUd3VKTUxtTFBMdUt0YXFoYVFmSkJUZU1PdGpUemtDQktTWlpLUnktaEgtM1VPa3lvdUVkejJNbQ?oc=5 |  |
+| icfr | investchosun.com | 올해 외감법 전면 시행, 표준감사시간제 도입 등 실무적용 진통 - 인베스트조선 | https://news.google.com/rss/articles/CBMigwFBVV95cUxPU094cWNReEdYMkZncmkzdVR4eXkyX1BITTU2RXlEZzhBdDc3eVRSM3B0LUJ3VW85dzFZVF93NHBIVEdXc1ZqdFRXUGN2R0VlQUFadkw4V0ktTVE5N2t0clhDZ0NneUxWa3diWWExT0FhV21GVmpiZkxtN3JmSmo3MnZiRQ?oc=5 |  |
 | icfr | 한국경제 | 회계기준 위반 내부감사에 과징금…외감법 개정 후 첫사례 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE5lQlUwNGVxRFhSVUUzSlRnemExbzQ2M0Zka3ZMS0pna0RFOFZVODRiLWJwN1Z1dF8ydS1JaEdFdXhHeVlUM3c3UHpXZ05oamt6a0NBY000a1NEdw?oc=5 |  |
 | icfr | fortunekorea.co.kr | 글로벌 기업 깜깜이 실적 드러날까… 금융위 외감법 개선 검토 - 포춘코리아 | https://news.google.com/rss/articles/CBMickFVX3lxTE9GQnJfSm5OMk5pOWVUUC14aFBrQUJUZEJuMnVzLS01MU0tM3M5UzA5RzNPTnVfS21iUzI1QzZxNmU0a09iUG1RU0ZEY1hPdUtzNEFDME9pS1JqdmlFZkhULXUyWXh6ejZ5WU8xWTRmMFhYUdIBdkFVX3lxTE1Md0FkSEpRTmxlZENOUXBSRmtDMzBoZjl6dE1xTi1QcmtsN0d0OTR0NXhyVjdGUGpGSlc3dXpoRnNBQldzcWlzU2NzRlhsdlJieGhUS3o0ZUtFcnFTLWdCdmtDbmdaOVVIR0RRMU10LURKRXBIUlE?oc=5 |  |
 | icfr | ceoscoredaily.com | 금감원, ‘여전업권 내부통제 모범규준’ 마련 - CEO스코어데일리 | https://news.google.com/rss/articles/CBMiZkFVX3lxTE5uT1g3UWpVTlBNRkRaZ0lXdFpDT1RuekF3QmIwVlE2NFJaTTJYRmZSaU5fRERFUWdoaldUc3BYZ05pU3h6RldDSFA3cUxpME1nMzRtMG1QWmdrNU1jcUgzRDM2WmdnZw?oc=5 |  |
 | icfr | infostockdaily.co.kr | 구글·애플도 외부감사 받는다…新외감법 국무회의 통과 - 인포스탁데일리 | https://news.google.com/rss/articles/CBMidEFVX3lxTE9Kam5CNFJQNDh2bVZEZ1E4Wk82MURsd2ozUGlwWWNjUXhHWTQ1bTV4ZVJPdGlPN1pKWTlSX2ZkS3hoUVdtbUV1LUtxWHIxcEZPZGVxZEs0TERQZkt4NnJHM3d0NTI2NTRJaVdGRm0zc19IMi05?oc=5 |  |
 | icfr | 한국경제 | [한경 CFO Insight] 신외감법 2년...감사비용 70% 폭등 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBCc1VNZVE2U181NVZDQzlZYnpVM2E1MEtxdXRDS00tUGVlN0ZSTFVzNTRhWFQxc1NKUFFtYjVKWEFDUmZkZVItN21jdkJvSFphVUVVY19QNVVlUQ?oc=5 |  |
+| icfr | lec.co.kr | 서울변호사회 “주식회사의 투명한 통제 위한 외감법 개정안 환영” - 법률저널 | https://news.google.com/rss/articles/CBMiZkFVX3lxTE93X2E3MGZnZXpIZHBVRVVaT2d0MGxkU0pBbVJGd3k1c3RPazliZ1NnMGJYLWNZTXQ1Z3JJR3FTN2pRSFYzNDFFMlYxZG5KNjB5VG5BLWhxYmd5aWIwT0xOVkM3bktxdw?oc=5 |  |
 | icfr | byline.network | ‘신외감법’ 적용받는 유한회사 – 글로벌 빅테크 기업들 - 바이라인네트워크 | https://news.google.com/rss/articles/CBMiTEFVX3lxTFA5WXBCTzF6LXIyb3R6MDNzazViYWVBNzVjOHVCMlJncXdyUTdxQmdmMTFPNVpNckVFYXBlTVp5TkFZY0MxcWROUy1NdDk?oc=5 |  |
 | icfr | dealsite.co.kr | 新 외감법 11월 시행…감사인 선임기한 45일로 단축 - 딜사이트 | https://news.google.com/rss/articles/CBMiTkFVX3lxTE1NaWU4UmFfaG45YU96emctbzJraVJoTzJ1Z1pWdUJiRE1uTHFkOExPejVSMDdWZzJpRHJUbkpkMTAxT21NY0Q0Nm13ZXZZZw?oc=5 |  |
 | icfr | newswell.co.kr | ‘신외감법’은 분식회계 때려잡았을까 [사자경제] - 뉴스웰 | https://news.google.com/rss/articles/CBMia0FVX3lxTE1uanRDX2xxdzlFYkx5MHQzcGh6YlUyWFlBdEl1ZmZNbU9KVVptbzNaNEpFWUFYN3BVd2tXdGpUb29hODR5RGtuaVlsaDVhdS1xY3IzZi1wOUZxeWdrVzk3UFdab3I1MDliLVNB?oc=5 |  |
@@ -1134,12 +1087,14 @@
 | icfr | joseplus.com | 더존비즈온, 내부회계관리제도 시스템 ‘DICS’ 출시 - 조세플러스 | https://news.google.com/rss/articles/CBMiWEFVX3lxTE5YdU02NTVNcUpacFpVMVJmT1YxZnR5amRUOFk4Q1hXM2VuZ25MZUc4U2ItbEc4ZGpUVmlFZTQxZ2tDclQxaFlTakp5eVptTHdkQThsanc0TFjSAVNBVV95cUxNSTNmUGJpUVlGTXlxODlYR0h4RXJ5eVdwV3cyMVdTN1A5WllFcVQyMEVmZ2FJZFpqVWRpNUlQcjJpb0tnVWk1RktqdEdxMDd1aU81dw?oc=5 |  |
 | icfr | 매일경제 | “외부감사 대상인지도 모르는데”…감사인 선임부터 하라는 외감법 - 매일경제 | https://news.google.com/rss/articles/CBMiVEFVX3lxTFBfb3RIa3ZJZXVfMGlqNXVPSzh1bXhyMDdxRXY5Zm9tM2xselczNFhncmwwWGk3VE1McW5RZ1cwY0tydHBEdW5oRWpfUm9JMEVINFdhUg?oc=5 |  |
 | icfr | joseplus.com | 세무사회, “외감 대상법인 확대 골자 ‘외감법 시행령 개정 재고돼야” - 조세플러스 | https://news.google.com/rss/articles/CBMiU0FVX3lxTE5OQkNBc2ZGSmhIWWNBQURUNTFsbE9rSEhmSmxKUjNJMW1kX1BLc2RHM3FHejZTdklQV285dFZaUmV5aTRuaU4zUWRfa0NCTXJ6RHI00gFTQVVfeXFMTk5CQ0FzZkZKaEhZY0FBRFQ1MWxsT2tISGZKbEpSM0kxbWRfUEtzZEczcUd6NlN2SVBXbzl0VlpSZXlpNG5pTjNRZF9rQ0JNcnpEcjQ?oc=5 |  |
-| icfr | 한국경제 | 新외감법 2년…감사비용 70% 폭등 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFB4QXhYMUZqYl9YcTdnR0xGbW1YaDE4b0FHWjhTQ1c1M2FrU0dhNm8tZHRmWmlfY3Q5Q1otUEJQUFB0dmh6MTQ2MENOT2lVS2tMak1XQ2hYUUthUQ?oc=5 |  |
+| icfr | newspim.com | '비외감법인' 데이터도 공개..."비상장기업 투자에 적극 활용" - 뉴스핌 | https://news.google.com/rss/articles/CBMiXEFVX3lxTE9RN0FQbk5JNG55OWZCTXN1bi1XLXNPUHR4WWJiUnZNSHl5eFk0M04yRGlYaTQ2Njd3bE5MbnRRenBIUm1RUGxGaVljRXNUWVZQVThxQVNhdk9FOUdP?oc=5 |  |
 | icfr | newscj.com | 금감원, 여전업 내부통제 모범규준 4종 제·개정 - 천지일보 | https://news.google.com/rss/articles/CBMiakFVX3lxTFB0QTlNOVN0VHVIT0FTSjljVGVFaGkxV1BCYzRZZnFWNFpCZWMweHFnN000WExSTXhlN1FYTlhZRlZHa0xDcElIa3l2cWF5LXdITktTYjNZQVNYOWNFT3ZPbEEyaXM2MWp5R2c?oc=5 |  |
+| icfr | 한국경제 | 新외감법 2년…감사비용 70% 폭등 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFB4QXhYMUZqYl9YcTdnR0xGbW1YaDE4b0FHWjhTQ1c1M2FrU0dhNm8tZHRmWmlfY3Q5Q1otUEJQUFB0dmh6MTQ2MENOT2lVS2tMak1XQ2hYUUthUQ?oc=5 |  |
 | icfr | zdnet.co.kr | "중견·중소기업도 '신외부감사법' 곧 적용...미리 준비해야" - 지디넷코리아 | https://news.google.com/rss/articles/CBMiVkFVX3lxTE94ODR2UVJKYTdMMjEwVWZRRW9vUlFQdkc0enB5RFBiVTgxRjBKUENtLTFUeXpneU5nZ1k5THlfa05PZWdZZTAyZFFVZFBmaEt6MFlJY2h3?oc=5 |  |
 | icfr | ddaily.co.kr | 외감법 개정 `특수`, 상장기업 IT거버넌스 고도화 사업 본격화 - 디지털데일리 | https://news.google.com/rss/articles/CBMiZEFVX3lxTFBVNmlvMV85bmo4a2otSjFkTTFFcFIxZVR6WDF2Vm91c1JiRjJ3OFF0RDBmMG92ZDVWcXFxRlBHcTRrem40NTF3QmZzMWEwRy1xYnUyUi1nMllVMDRLZndyY3BlSUk?oc=5 |  |
 | icfr | 매일경제 | 삼일PwC 윤훈수 대표 연임 신외감법 회계품질 강화 성과 - 매일경제 마켓 | https://news.google.com/rss/articles/CBMiUEFVX3lxTE83a3Z3OEV1NUlXYkduTHJ6SkRldDk1V0JyaVBXdTNqdlFJUnNhVkZybkdRekhNTHFUOVFNWGVvNTVyZzRwOVh6b1dxZU9jM0xQ?oc=5 |  |
 | icfr | crowe.com | 외감법 시행령 개정안(금융위, 2014.3.24.) - Crowe | https://news.google.com/rss/articles/CBMiWEFVX3lxTE5VTm1YRW9LcGZYRnJXLWNYcGhVeTZDemhhU2J4c1dBQ3NEeGZsaVNwYkxxNEZNS1lzNDlRNTFPamhNY3Y0T3RvdWlhdmRIWjVsOHZMTlB1RUE?oc=5 |  |
+| icfr | sentv.co.kr | 한국거래소 코스닥 상장법인 회계지원으로 新외감법 대응 돕는다 - 서울경제TV | https://news.google.com/rss/articles/CBMia0FVX3lxTE8yYVhXZ1F0cTN4OWY4ckhBUWFuZHBoT2E1c29Zdmo4WWtYUDE5OWhONUc0TVlNT3lvbzgzcjNLWGNMd1k3ZVl3VVJDOXkxRU1qRFJXQ0tpYU1VRUR6LVVZZG9YMFJ6LVl1Tzlj?oc=5 |  |
 | icfr | ajunews.com | [경계불문 DX] 신외감법 시행에 ERP 회사 더존비즈온 바빠졌다 - 아주경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE5DUVhuQ0cyWmN2YmtERDB3aWRYTmVGMGlfek8yQ3lQTVpkTFdMLTZKVkpqZDN6RnhpQUhLcTVUa19CdlROS25TdUdkcU9rc0IyNkRYMUhKM2tIQdIBWEFVX3lxTE5NT1pQdWFtT0RrNS1SbG1Fdmx1SmhJYlVMcjQzSmpMenpNbFhtUWVNZldfc3FyekduZTkyakl0YTlHZ0R4MkZxN002Zy02cWV4cTlGMGlfR1Y?oc=5 |  |
 | icfr | crowe.com | 감사전 재무제표의 제출 시행 안내(외감법, 2013.12.30 개정) - Crowe | https://news.google.com/rss/articles/CBMiWEFVX3lxTFB3dVdRS2NNTTdZdXQwam9iZ2JmU1ZBcENOMGhER2c1ajh3WWZtZUUtdjg5ckdaZVdJRlNGc1RycGQ4NHBjdHMyOFd6QThCMDRqNkxjd2d4RS0?oc=5 |  |
 | icfr | newsis.com | 외부감사인 선임 45일내로 단축…'新외감법'시행 본격화 - 뉴시스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE9oc0dCbXI4OXR0SU9FSVdXM0ZQOXgxSHZNRGplVFhZX1pUZms0ZFpWWWZnX2RFbEVnWGlIWnBNc0JNUU9KOUxBS1EtczhhTGlOZnFQcEIyUTJkMWM5eTRtNNIBeEFVX3lxTFA3ZXU1SVRsUU4tMDd6ZzcxZnRYU0tIaEJWeUFZclVKVlpUT19HM0Q2QTBxbnRicjJQRHo3ajlxYWx3V3FLMnlrTWRUZS15T0dfTmtqc3NRazdnSGVrMUNPUm9LSWVBQ004TGNpRTZpY05abGpuWExWeA?oc=5 |  |
@@ -1150,35 +1105,32 @@
 | icfr | 서울경제 | 카드·캐피탈사 순환근무 강화…금감원 내부통제 모범규준 정비 - 서울경제 | https://news.google.com/rss/articles/CBMiUkFVX3lxTE5yMmlfZHJmeGF0N3BFaW0tS1NmZUZXM2dEQXBCUmM5NHV5aEJwcXNCN0Z4bG5ZWlhsaGpuU3FGUDgwQlZ3NTRWM3R4QVRVUUcyVHfSAVNBVV95cUxPZ2JSaTVKelZ2S2NNQTQtNzRyaHQzODQ2THVqOWFOVHhVaEltN3NpdmRfR3VIaG9WZzRXanRaOWdndkJHYUFMWDRXUWh4NS1HWVFoTQ?oc=5 |  |
 | icfr | news2day.co.kr | 한국캐피탈, 내부회계관리제도 고도화 나서…투명성·신뢰성 제고 - 뉴스투데이 | https://news.google.com/rss/articles/CBMiXkFVX3lxTE1fVjl2UnRnek5jelpoRk9reU55VW5IR2ZuSGpGbkVzNkVuYllnbExVWUZlMTU0N2JLalhEdmhwSmtPcDdYQ01ua3RJTkU0dFBxUVBQdEtmdHBaOWl5Z1E?oc=5 |  |
 | icfr | newsis.com | 금감원, '알기 쉬운 신외감법 가이드북' 개정판 발간 - 뉴시스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTFBUTld5Y21uSHZJQ2lhMTlHMDRvNVBQVW1NaVRZbEtIdW5JcHppMHlEV2s4YTQxX2RYb3JrQmtWYS1DN3RZUlV4ZERXQmVuaGpqTURVQlpXbWJtS3pQTzZSddIBeEFVX3lxTE41OFRNcWhBbGlfVU02TVh6cXJnZmhCb04xTXdEaGlzNmUwYWMzNkI1MG11YkQ5TS1kTy1GaGxtdjdCTEZPV0FXeWtkVXRlai0tbmZUSDBUbFJvak03VWhqRkRENDQxOHFnSlhqbWprM21fT1J4M0MySg?oc=5 |  |
-| icfr | fntimes.com | 증선위, 외감법 위반 현대회계법인 회계사에 감사 1년 제한 조치 - 한국금융신문 | https://news.google.com/rss/articles/CBMifEFVX3lxTE1ySlhLTlhpYk12dzAyVFdWcExWd1N1R2R2ZDdDZXpvZi1iTUEzTW1YMlZPR3FfRGxfV2p5SnJiaElfSDduUmM2VkFPNnhmQS1TbEk2WlY1TlFzRlpiTGdWNDMxeW1ERnBxNjBBREk0ZlZHQUtyanFGWFRYQVE?oc=5 |  |
 | icfr | fntimes.com | [프로필] 최운열 한국공인회계사회 회장…신외감법 주도한 전문가 - 한국금융신문 | https://news.google.com/rss/articles/CBMifEFVX3lxTE4wWUZmaWJVbHVCRHNmQng0VFYxZG9kTGVuQmhqSmtlekt4MEZtODRIWTU0ZjhYczd1dzZIaWlCTzJBNURnWVJqRmp3ejA3end6ZUZMTzZtbkxYMmV6b2dCQWJKVGRjc2QxV2dUVUdSSWNydy1YdndvbzBZTWg?oc=5 |  |
 | icfr | infostockdaily.co.kr | [人터뷰] 채이배 의원 "新외감법·채무자 회생법, 임기內 가장 큰 성과" - 인포스탁데일리 | https://news.google.com/rss/articles/CBMidEFVX3lxTFBDZjFuNmV4REJIeXBfT0ROYzZNdkxNeVBHdHlBMWE4TnVyb3B0UHFKWjRBYlZNTjlXZ0FQVzJCLU13WXppV2FGaTdLakdPVTRxd2JvWnJzM1pIQ0tzUW9mMmFEMlNLcDQwYXFodWM1eFpTblRU?oc=5 |  |
 | icfr | fntimes.com | 신외감법 시행 4년차…감사인 선임제도 위반 기업 전년비 177%↑ - 한국금융신문 | https://news.google.com/rss/articles/CBMifEFVX3lxTE1scHBINWVyT3R0NmVEdzNYeVAyLW9qaEJic2JFSjlJc1ZHTHdydzlYOHJQRXh3X3Rqa1RqcVlVM0tYREQ5UjBhMUNVbFAzQ3JyTU1obGlkeVRSM0tzV0NSMkcySy1vZlM4TWwyQUplTWNOcWo2aWg0NC1DcVE?oc=5 |  |
 | icfr | sejungilbo.com | [재계리포트] 新외감법 ‘그룹 연결회계관리’ 비상…더존비즈온 ‘EFIS 10’ 주목 - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTFAwMkJtZHdlX3lNSUxIMWRMMkNZb0tRbjJkNHF2Sm0zbm5GeFdjeGE0R2RRRFhyX3FSbXJRTXpPVmpBSHlKR0R2NzVPTGtES1pTZjhhd1hkbjNzQ0dXZGFxWVZ4dnZaelltNnZ1Zg?oc=5 |  |
-| icfr | fntimes.com | 금감원, 신외감법·K-IFRS 제·개정 내용 설명회 개최 - 한국금융신문 | https://news.google.com/rss/articles/CBMifEFVX3lxTE51eTFBa0dYOXQ5UEt2bmF4SFUtZ0cwS0l0NjZRSUZTYlQ5d01iOGNPNHBQTTBvQTA5N2lycVJYc0s3NW16T091M2xmRjVydmRJekFheUU1TXhvZU94MXNaZVBvQUVMLWtMUXdvWkcwalR4NTZIbUpnV1JSZnA?oc=5 |  |
 | icfr | fntimes.com | 금융당국 '회계개혁 평가·개선 추진단' 구성…"외감법 개선안 연내 도출" - 한국금융신문 | https://news.google.com/rss/articles/CBMifEFVX3lxTFBGUXkzSDVpRXVnTXJFYk9nNmtHc0g5d2N1THZHNlJfYUpzTk1iLWlOR2ZQUWRjOW9GMFNnMXpZdVZuLTREd3htelFCd0JhZ0FOZjdwNE5fS1RBaktzcEJWZS0waUIzS0U0MUp0ZTk0VGg5OGRQaGQxbktwcTE?oc=5 |  |
 | icfr | 서울경제 | [시그널]삼덕 '新외감법 수혜' 업계 5위로 컸지만…허술한 내부통제로 신뢰 흠집 - 서울경제 | https://news.google.com/rss/articles/CBMiYkFVX3lxTE1wcVNrS0Rqd20wX1JaekpRX09kT1NaZmRjY2xBY1RqcWQxM2NzMlJ5UVpUVGgwRHBNOVR1WWlIaHItYmdCSXp1MFk3WGRyY29xTWVZTUNpWUI5dW5jWE9LZFZR?oc=5 |  |
+| icfr | 서울경제 | 신외감법의 힘…韓 회계투명성 또 9계단 '점프' - 서울경제 | https://news.google.com/rss/articles/CBMiUkFVX3lxTE91YWN4Y0JacHlWUWZsQ3BYS0U0THhjWGlCZTR0UlVpM2lLTXZoMVp4N040emliUVRBS1dCNFpRaloxNDBHU1dLU1ctbnNNTlNDZXfSAVNBVV95cUxPeWx1UmYzZnVmOEVFYllZc2NuZTQ5MFZ2MTNmSjROeml0cFk1OEVQMzdlT3ozell3c0JLanlBTkpQS3ZuYlJ5Wmc2anFfWjVRb25pcw?oc=5 |  |
 | icfr | itdaily.kr | 더존비즈온, 내부회계관리제도 시스템 ‘DICS’ 출시 - 아이티데일리 | https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CODVGNXBKQjRGMjhVY1pUU3JiQXIwU25Ga2NkeU9IR0xaVzlwYXVxdkZSeFVWWG00WXprcHlIRlM4R0ljbFhvWmFMeGRPTlRnbm1uT19JWHdrS1FzdFhTbTJjZEU2QQ?oc=5 |  |
 | icfr | biz.sbs.co.kr | 씨에이에스, 외감법 개정따라 내부회계관리운영 소프트웨어 재출시 - SBS Biz | https://news.google.com/rss/articles/CBMiU0FVX3lxTE9CdDhZWEJKNm1ZdWRTcDM0RndZMkY5dGo0cjZCU3RucHBFM1BVeUk3cVFzMEF6WGdMWC0yNEsycTNJRWtTYlltcXNIa0pjaTZDaHhn0gFYQVVfeXFMT3lNY1Y5VUxSOHVnU0ZiWEZyb1M1V1ZMVElxZnIyU0U4TlEtTHE5aHVwekdxU2p5amVVcDYtaWpzcHBqUl9JT3RyM0RELVpKTmJ1RzJYSGszUg?oc=5 |  |
 | icfr | 파이낸셜뉴스 | [인터뷰] 채이배 의원 "외감법 개정의 주역이 회계개혁 완수해야" - 파이낸셜뉴스 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE9wdUF6OXdLMktRWk9RTlBNaEIybnUzb1NaYmgzTkZ6Q3VLcndXNmRCQlhzeFhyTWFBZnU5WXVIVl9aQWplZFdnT3ZReGkzaDJDMTNVUkJhTXhndw?oc=5 |  |
 | icfr | 일간NTN | 여전업권 금융사고 예방을 위한 '여전업권 내부통제 모범규준' 시행 - Daily NTN | https://news.google.com/rss/articles/CBMiakFVX3lxTE5YVW5sNE1GN19VOTFHTVd6OGxFWE04LTA1d09Id25RTVd4VVhiU2pQdlAwRGlaUklEZjRzOU5oRDZJWmdDTGJ3ckU4U3Y5Z2t5OXVEUF8tdnY1WVFHQjFaeFYzYzVxa2RjbFE?oc=5 |  |
-| icfr | 매일경제 | ‘新외감법’으로 상장사 회계법인 교체 쓰나미-삼성전자 감사인 누가?…빅4 판도(삼일·삼정·한영·안진) ‘흔들’ - 매일경제 | https://news.google.com/rss/articles/CBMiVEFVX3lxTFA5cno2VzNKMGd0UlJ4UjI1Q3hSamxObEItQWNqYThZcElJYm4tR25UZGVOYkhVNUhYcXBMNlpGV1hLQ0hOQUZnck1jdFBHWXlLcXk4Vw?oc=5 |  |
 | icfr | donga.com | 카드사 고위험업무 5년 초과 근무 못한다…여전업권 ‘내부통제 모범규준’ 시행 - 동아일보 | https://news.google.com/rss/articles/CBMidkFVX3lxTFB0NUVYMHh1RFBxTUpQTG9IbGVXRkRKRGQzcFdBanRCWUZsbkFlU0c2ZTVhYTdCWDZwRURKYkIyN1hIY1JtYjJyVnVBaW5VMWdteFNvZldWQkhlTHdrdVgyQlgzb1IzcW9uZlRtSGZXaXBkcnd4MFHSAWZBVV95cUxNMVltbFQybjRZSU5tN2w1X2ZOeWFnZ3gyVVFrTkJZTUNiU2NIZjQzc0JOYm40VlNibDVjYXZhTVNZRlgtMU1kWG05WUMzWVR2VXdoRk51QS1nc1JNR19MX3BEV0V5cGc?oc=5 |  |
 | icfr | 일간NTN | 외감법인 주주 500명 이상이면 정기공시 의무발생…"IPO 예정기업 유의해야" - Daily NTN | https://news.google.com/rss/articles/CBMiakFVX3lxTE90S3ctZnFaZkQ2T0t1VmVXRWNnS3Y4ZjUzVVJPalhHbUxuU0dtWkZiM1l0R1RHZlNsdU9SZXlMaE9hczI4al9rM2ZKazljbmhSN3lXVThzUkV1ZF9iZWpRemVPbENUa2RFd3c?oc=5 |  |
+| icfr | 매일경제 | ‘新외감법’으로 상장사 회계법인 교체 쓰나미-삼성전자 감사인 누가?…빅4 판도(삼일·삼정·한영·안진) ‘흔들’ - 매일경제 | https://news.google.com/rss/articles/CBMiVEFVX3lxTFA5cno2VzNKMGd0UlJ4UjI1Q3hSamxObEItQWNqYThZcElJYm4tR25UZGVOYkhVNUhYcXBMNlpGV1hLQ0hOQUZnck1jdFBHWXlLcXk4Vw?oc=5 |  |
 | icfr | fntimes.com | 삼성 등 금융그룹, 내부통제 구축·통합 공시 도입…감독 모범규준 5월 시행 - 한국금융신문 | https://news.google.com/rss/articles/CBMifEFVX3lxTE5GRTk0ekFOakRta0tINzdwNTFSQU1yb3hzNkRKbHN4dkxVSkwwWXRHa3l6UVBSdFdBV2JxT2JGV2tlbzQ2RU1nUGRIdDVYVTNPWmh6eFJZT2ZaUEJVWGduZXdOOXhiOFFCaWJhQmktelFFcjJ0U3FJS2lpQ2Q?oc=5 |  |
 | icfr | ajunews.com | [기업쇄신]최종만 부회장 “신외감법으로 회계부정 어려울 것 - 아주경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE04aDRvZjFQWkc5Tl94eFpxYmRaWFczbG5VdHBGREhIN0JaSy1MRnBqZ3hTdlpodmItZHhrR2lsRmpWRTdWdTZkQ0FYUFZkcndwNDF3QnRPbUY3d9IBWEFVX3lxTE8zdlk3LWJBOFZWZzVRbmtsWjhUNU1Sci0wazNJRVZtNDA4VXEySXBzWXhPcWVibmhGb1FDc2hBQjFpSm5PTU5BR2o2VlAzU1F4c1Y5YWtZYUQ?oc=5 |  |
 | icfr | etnews.com | 더존비즈온, 내부회계관리제도 시스템 'DICS' 출시 - 전자신문 | https://news.google.com/rss/articles/CBMiTkFVX3lxTE1iaUMtMm55MWd3dEp4WUpqdWpyUW5qSHVTNVBPQ0dhYUF6S2xDdXlMX2ZkeU5FRE1ReTdycWMyeE9rSHc4amZrSTdnV2Jtdw?oc=5 |  |
 | icfr | koreatimes.com | 뉴욕커뮤니티은행 시간외 주가급락… “내부통제 중대 취약점” - 미주한국일보 | https://news.google.com/rss/articles/CBMiVEFVX3lxTE00RU5BZlV4WWcxME1wMkxFT1dJdG9HUFNwNW9ybFdVX01pbDYzbXcycGpKUjRkendXc0FtcmpaOEwyUnJjT0NBRDlabmEtZ2VqellSOA?oc=5 |  |
 | icfr | businessreport.kr | [Strong Small Business] 더존비즈온, 내부회계관리제도 시스템 ‘DICS’ 출시 / Durzone Bizon launches internal accounting management system 'DICS' - 비즈니스리포트 | https://news.google.com/rss/articles/CBMib0FVX3lxTFBnOTNER2FIUXA3N3Rob2VrNWpBUTJrZUtrejZ0cUN1QWNRU2xTZ3pnRnZoX0pLSTFhbWhQMVVobE9fRXRocmZFUnNHdWZnRUViVlBySFNJRkQ1Y184MzczbmFHaHVmbzAxN1pIaDBFRQ?oc=5 |  |
-| icfr | sejungilbo.com | 전규안, “신외감법, 기업부담으로 작용한 측면, 기저효과 영향 보수정상화 과정이다” - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTFBsRWt5LS1Yb21JWFRMNUJGdHdJSUdrbnE4UFktTTV5cjNQZWpFN2x0aXo5VW5RdjE5NUtvSXd1UEJ4Y2lUdmtDZU5Gc25NcHZoOUt3bmg4VVZDNUIzU2w3eTE0NDNQQkhkMXdQZg?oc=5 |  |
-| icfr | m.bikorea.net | 더존비즈온, ‘딕스’ 출시 - BI KOREA | https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oSE9NUDlTaGlDenVfdHhWYVZMcVFJSUxGUU95ZHAtNVh6Q1hQSlZSNmVFM3RZWUdDb2ZfZmFnNmpyWm96RUVGOFBWM0RBdXlISlBuSkt2QU9weEYybFZMUkF0TUE?oc=5 |  |
 | esg | PwC | 지속가능성(ESG) 공시 제도화 확정 - PwC | https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZFhyeXl2dTMtUEhMSDJRNHlmWGhZVFNuVGt2SzBTYnRzNTJhQ21NVlAzRHk3Ym9ESl9MbWZibnh4aG15V1lnLUdId0ZBY2RqR2VZd25QbjNhSlB5M19wQk5JcXdGVEdpRkFSYjZvRDFRSzRlNVNjSWtQQkV5UUlfSWJoVGFlVTh0MUsxYVZoQmp4MWhDTWxuX0c0V1EyV3B5SHBjX0dZRGNWZw?oc=5 |  |
 | esg | ESG경제 | 정부·여당 ESG 공시 입법안 나왔다…제3자 인증 의무화 - ESG경제 | https://news.google.com/rss/articles/CBMibEFVX3lxTE44WUtnTkREZjU4RzdtSFZIcG1PcUo2czNDX0RKdWFITEVsZXppZDk1QU5aS0JMdHRfTVFXOGR3WjVNc3R4eVNKZU9GeXVuNVplZkFIdjhwRmhTcGVxazZxeTNDSzRZbjQ4MUZmOQ?oc=5 |  |
 | esg | KPMG | 지속가능성 의무공시 시대, 기업의 공시는 어떻게 달라지는가? - kpmg.com | https://news.google.com/rss/articles/CBMibkFVX3lxTE1qWkg4MnRXWGhoQ0RHdFdwMlJOUTg4bm1FSWtobWw4X1JNdE0tTUlndWJ6QmktSHFidGgxVUFxQVBQeUhNbE9VTFdvcTV1OXVWYTdObFhLdElZYTg0NkQ0MUwwN0ZabGlVU3hMeWFR?oc=5 |  |
 | esg | lawtimes.co.kr | 금융위, 지속가능성(ESG) 공시 로드맵을 통한 제도화 방안 확정 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE9HODdkYURIX08xRXZZWV80VG1LOExsYUlhYnhpbUlFWlJ6enFCM3ExRUdkekhEY180Sk9OS3lqenJhQmZ0WHRuVENaVWEyWTZQQ1lUTTkyUFgyT2pxdC01ek1JRXpOWm1hZXhPNTBn0gFyQVVfeXFMUFdFT2FsVlNLc1UyZHRRQUdzOGgzN2FXSWs4dnpXdncxVlMwbUlvRThTNi1OZldobktzSkVvS01PUk1IRHNHWVFXdXh2WXVHZHBMaUlRb1RkeGFBbjJnOVFhZk5pNmloSXp4OFBIdlZpTFV3?oc=5 |  |
 | esg | lawtimes.co.kr | 지속가능성(ESG) 공시 제도화 방안 확정에 따른 기업의 대응 전략 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTFB2aGRwZ0x1V05meG5NY3I0ZFUtSmQ5bkZQSFN2c19wbzAxNjVZVzRNRElMSDdhWjJPeXdPRUd5Q2RBcWhwVWtQbkxka3FjQW1NOE9IR1dFeGtta3N3YVdOSDZzcTB3NFZjbVd3NHdn0gFyQVVfeXFMT1hzSVFtUURPX2hWY1VYeXYxS1I5OHUxQzE4enl0eFhLOGlFek5tdGxIUWRMNkpyYUdISm5mbmRXQ0V4WXJmT2xmR1J5eno3YW9pamo4MnpoVlkwZmVtLXh6WFRGRjJkd29iRVdJNzAyckRR?oc=5 |  |
-| esg | 임팩트온 | ESG 공시 로드맵 또 연기…국회 일정에 당정 협의 보류 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE10b2lHcFJxSk1ZN0ZNMUZFLUxzajM4XzktSUZzU1NaQ1B2WDNGX194UF9EUnVOZTJPcjBjTC1FbDI2R0xGSWFQTUc5d01xZ2NVRWZQVEwzcXlQQXM0aFFUYTJmS09iSGZjX2c?oc=5 |  |
 | esg | 한국경제 | ESG 공시 의무화 시대, '데이터'가 수익률 가른다 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTE1ETFBnRTJ0eEttX3pfeU9UeE9CSHl0UnQzX3lhenlxVWllRGVQUnV4RDZLZ3BZTzg2WlNTLXNUSHJoWTl1eUl1NjBYd2pPVnc3SzhuTXlNaGZUdw?oc=5 |  |
+| esg | 임팩트온 | ESG 공시 로드맵 또 연기…국회 일정에 당정 협의 보류 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE10b2lHcFJxSk1ZN0ZNMUZFLUxzajM4XzktSUZzU1NaQ1B2WDNGX194UF9EUnVOZTJPcjBjTC1FbDI2R0xGSWFQTUc5d01xZ2NVRWZQVEwzcXlQQXM0aFFUYTJmS09iSGZjX2c?oc=5 |  |
 | esg | 임팩트온 | 한정애 의원, ESG 공시 의무화 법안 발의…사업보고서 공시·제3자 인증 의무화 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTFBvTG5aUFpieFNTQTRBMzNjcWk3X0tjQWlmYWdtT3A3SkhwcUhNZzdqLU5LLXBTeVllZk1IMkNEMGNyanRQNFh6cDlRZmNBZG9GX3RTUk0xZWprZG9icUk2MjBzOWZTMDhQcnc?oc=5 |  |
 | esg | joongang.co.kr | 2028년부터 자산 10조 상장사 ESG공시 의무화…재계선 “기업 부담 가중" - 중앙일보 | https://news.google.com/rss/articles/CBMiVkFVX3lxTE00a0pwNnpEYU9UbzdhYUVGWThwVlY3OUlmRzVLaFM0azBDVkpHMGtDMVpPODZuZGJIbTJ4ZEI0XzRiMnV3aXpLbmk0T0QtcU95UXUyVWln?oc=5 |  |
 | esg | hydrogennews.co.kr | ESG 공시 의무화 앞두고 '양극화'…중소 제조기업 지원 관건 - 수소신문 | https://news.google.com/rss/articles/CBMicEFVX3lxTE5kdXpRWlJQTVRseXpxamJseDlTZ0NHOFNmRm0tYjFnMVhVcVc5RXR4SFRMUHVZZ3dLajYyX0pQMHBCWFlkS1FITkFHWmlxZlZ1eEljVWQza2Z0QjU0V2s2NXIxSF85RWtOSEdOMW9SU3XSAXRBVV95cUxPQi1BNnFqNThPQXhiQnp1SVlNTWJuYkhDMnBjTlJGYXJVX195V2hkbkpQSFpsQ1hLQlBsUTlRZHVJeE5jNElZY3NUTzhNT0pLeXl5d0F5R09rcG1INE56dE8xbnk0aXZqZFRnYkRBLXlSdjhmSQ?oc=5 |  |
@@ -1186,8 +1138,8 @@
 | esg | electimes.com | ESG 공시 로드맵 확정…10조 이상 코스피 상장사부터 의무화 - 전기신문 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5XUnhUekpXVlVFZEFuR0ZtdldTYlhvX1A4Yk84UVZqc0xCLTVYQVlTT2wwLWZRUkNGb0FpWTZaeEJzUFNXWVpwYlFJQUhvTmR3aEtOS0FKeFVvQzBiVGJObkF4X3phc1VScmJMQdIBcEFVX3lxTE5HcHpjSzJTMnQyakNLT190LUVLX3ZGNXM0LWJKVzA1cXlHcjhVc1dWY1V4OGFrcG42REdfMWJRVmlXVUcwZ2JYTXE5ZE1BamduRllrbGZReTBqbjRUeWVQZUl2cEdfZ09CRVFRemlvS3Q?oc=5 |  |
 | esg | hellot.net | ESG 공시 3년 유예에 안심? “지금이 공급망 데이터 준비 골든타임” - 헬로티 | https://news.google.com/rss/articles/CBMiX0FVX3lxTE5iaGx6SGNQX1VPUDZ1cEJqcmg2T3FjM2JoRnV0d2hHWVRuYm8xaEhDd0FnVTItSHphSzVsWmpxd3djTVN5dWtGS0RtajZhTU9IT0ZySFFSbDh2R3pPLVFv?oc=5 |  |
 | esg | edata.ekn.kr | 2028년 ESG 공시 의무화…10조 이상 기업부터 적용 - 기후에너지데이터뱅크 | https://news.google.com/rss/articles/CBMiXkFVX3lxTE9JT2doTTBTd2habVdUZVAwSWx6bWZnS0txQnF3SzF2U0ViU3d6TFMzOHBWa2FzMVBoUDY2cF9BRk1RQnZPekpZN2ZDMjdMYnNxcFg0ZjhFVElIY1FtbGc?oc=5 |  |
-| esg | joongang.co.kr | [사설] ESG 공시 의무화…기업에 부담 떠안겨선 안 된다 - 중앙일보 | https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hOUU4ajk1NHRSRnpIR2FqQ3FvWjNqOEJFc2kzZW40bjljbzVTdGg5d29zNkpQcTQtSWRMVkhsXzc0V1RWc1VsRWllN000NmtwS0NHT1Vn?oc=5 |  |
 | esg | news.mtn.co.kr | ESG 공시 의무화 본궤도…기후·거버넌스 대응 주목 - MTN 머니투데이방송 | https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ZYjdkVUM3UXFLc1I4MndSOGxjVlBTLVdzQUUtcEdaaU9JSUU3ZVNIY1RuSHRlX0JCMGZYa2NLQUNISG02UmlCWEYxRnBZblB2ZnJVZHhpcHJZejlDcl9TM2Z1QW0?oc=5 |  |
+| esg | joongang.co.kr | [사설] ESG 공시 의무화…기업에 부담 떠안겨선 안 된다 - 중앙일보 | https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hOUU4ajk1NHRSRnpIR2FqQ3FvWjNqOEJFc2kzZW40bjljbzVTdGg5d29zNkpQcTQtSWRMVkhsXzc0V1RWc1VsRWllN000NmtwS0NHT1Vn?oc=5 |  |
 | esg | zdnet.co.kr | 코오롱베니트, ESG 공시 의무화 앞두고 통합관리 사업 확대…공급망 실사까지 지원 - 지디넷코리아 | https://news.google.com/rss/articles/CBMiVkFVX3lxTFBWM0xPLW1iR3p4UmM4NkgzZTk5U1cxY0VoamZ0LWZsQ0JwM3ozdTBnbmQwamt2SDNpZy03VHVCOTkzeEhwWHdzblNXcU52dGxtY0Q5Z3VB?oc=5 |  |
 | esg | ESG경제 | [해외브리핑] 싱가포르, ESG 공시기준 초안 공개...스코프1·2 먼저 - ESG경제 | https://news.google.com/rss/articles/CBMibEFVX3lxTFB2d2RieWdDdXRHVU1aY2VlSkVIX1hQS2gtencwUkFZWVJwY094Yk0tcFlTZjliWVZ5YUhodU1McW5veTBNN0JRNTgtcDVqMG0tdjI2d0FzdGtUa1ZHTFNJeGt4eVhkaWdRQUV3cA?oc=5 |  |
 | esg | news.einfomax.co.kr | "ESG 공시, 홍보가 아니라 책임"…2028년 의무화에 재계 '긴장' - 연합인포맥스 | https://news.google.com/rss/articles/CBMicEFVX3lxTE5SSmtLcFNmdDRLOGhCZTJUX1JpektFVjRFcGN4dWlHVk1BMGVBQmQ4N1RfN2lrOHJrd2RRdXBjLTh3SXduMmRoRnptMkJFNFlPdF85aVFYSFRnNnc3MEFXWXZaQU1CX0dmQXFJUV81Ymk?oc=5 |  |
@@ -1196,7 +1148,6 @@
 | esg | 이데일리 | ESG 공시 의무화, 10조 이상 상장사로 확대…제도 안착 시험대 - 마켓인 | https://news.google.com/rss/articles/CBMic0FVX3lxTE9fZ280ZEZXcEFOWWxXV3Z5X2JXcGczQTRPcUNvTXVDdW5hQmlhZEVLTVhJZ0VRYnpJTHQ3cHdlMjg5QmlYZnBWN1BDU2hWZDlRMW5ub1lpMmk4QVFoODZpcndnVE1PcHU5Qmhsbmw1eU5iWHM?oc=5 |  |
 | esg | 한국경제 | "ESG 공시 의무화 대응, DX·AX 기반 공급망 관리가 생존 열쇠 - 한경매거진 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5MS2VReV9GWXFmVy1nc0RaSE12R3BUR05heUZUVzlxMmlkX0dIZW9qVER6ZGJNNDRPdVFWSGxxaG81N19CQjV3TnBxU21yd3NpVFVzd2ZRQkdnbnhTSnZCRU44ZXJidTJrUDllNQ?oc=5 |  |
 | esg | energydaily.co.kr | ESG 공시 '법정 의무화' 추진… 지속가능보고서 제출·검증 의무 강화 - 에너지데일리 | https://news.google.com/rss/articles/CBMickFVX3lxTE41X1hTNERSeFU0a3VfQ3duWjBQVTROSGxxcVFYem9MbVVnaTRfb3JtNGpNSmR2dk1RTmdOd0FPZGJkX2lPaWRnS203R2lYVUw4ZmFPc3JRVEtJUXk1RHVSNGI2YTRnZ3dNc0F3QUoyaW5NQQ?oc=5 |  |
-| esg | cctoday.co.kr | ESG 공시 의무화 성큼…기업 새 숙제는 ‘공급망 데이터’ - cctoday.co.kr | https://news.google.com/rss/articles/CBMibkFVX3lxTFB1bDVVSmtRaFdZaU0tSWVqeWZFLTdxeHZTVXFyc3RmWUxmWGRYSGx2M1VWRGJwQjZUWE1sRDlCQVJENTZRWUV6bXA5U05hOXFpTnFkWlYxZUhqR3JueThLa2ExVGdtdmVzYXFuZXFB?oc=5 |  |
 | esg | hellot.net | [ESG 칼럼] ESG 경영의 주객전도, 보고서가 아닌 운영체계가 필요하다 - 헬로티 | https://news.google.com/rss/articles/CBMiX0FVX3lxTE9tWktmcTYyVFQ0LXlXN01SNUFBUFB1S1MtY0NVaXVNMUpxd0d6aGFvd0EycU95Z0JzQW93Ul9OQllDRFBTcDFsUjdYZzhfLUVreE92LWFwSmtwd2tpaHJB?oc=5 |  |
 | esg | netzeronews.kr | 한정애 의원, 'ESG 공시 의무화' 법안 발의 - 넷제로뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTE53MnVvandUR3lCRjExelB4MUhjVTBtRHU1eXlvVWcxTTFwQndfNzAwbHZXcUJscWN6QTY2VXEzbWpjQXlST3Q5ZkFNVlY1TjNHZEloQ0s0N1daOUtfVVRic1RYTG10ZjEwMFHSAW5BVV95cUxPTnl3czhTNWJlaWxSd0lYV1hJUW5CblZyV0ZfNDhNeGwxYkxGYTBPdnQxV2RUeFFMQ0V1dmgwN1hMOS0yVjh2MVZJMWEzRW0zVC1CZFNmUFlia19reFpQSm5lck5tS3RaM1ppaHU4Zw?oc=5 |  |
 | esg | 한국경제 | 자산 10조 넘으면 ESG 공시 의무화…상장사 부담 더 커졌다 - 한국경제 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBwMjd4R2ZGNDZMejN3dFVaVy0td3k4LVRyMVBjZGw4RV9Bd1pGNWprbk1XVERmUnlYc2toaEZtUVNVRXg2T1BuQVFqZFpGdXRNWWgzQmJ4QnFEQQ?oc=5 |  |
@@ -1212,12 +1163,12 @@
 | esg | ESG경제 | 하나금융, 공시 넘어 기후금융 관리 강화…KSSB·전환금융 동시 대응 - ESG경제 | https://news.google.com/rss/articles/CBMibEFVX3lxTE1IUFFLR0dBamZfTThZako0aEZUZGdSVjQ2eWxLVmRsOGV3WEp0VU11dGVsS1hwR2FNcVRYZkx1a1FoaGFBckVRd1ctdXdrMkRCR1lMSVQwdmwyV0xBQ2dkMFJRVDVzNF9XX0MwWA?oc=5 |  |
 | esg | 한국경제 | ESG 공시 로드맵 확정…10조 이상 기업부터 첫 적용 - 한경매거진 | https://news.google.com/rss/articles/CBMibEFVX3lxTFBNSi1jOHJWMGZBWlJGbFEtODYxLUptaVliMWI1THFGNjhEU2NEYWpta0FtRlFieFN4MkpjcWp2RHFYcmcxQks0VUN2TWxpdFp0eHJ1cXdkS2FRaFBFZTU4UFBfWG5aR1BLSGRlZg?oc=5 |  |
 | esg | news.mtn.co.kr | 염정섭 기후부 녹색전환정책과장 "ESG 공시 기업 부담 낮출 것" [2026 ESG 경제포럼] - MTN 머니투데이방송 | https://news.google.com/rss/articles/CBMiZEFVX3lxTE1VS29JSWN0VmEzdXRNbWg0VExwRlYtQ243U3RXTlRoN254dTRtVXctcDkwclcyQndHRGlVZWZZRURKdjRxdkJVaEFPNEd4OHEyR1J4dFktNG9JRkFfTmVkX1ZBME0?oc=5 |  |
-| esg | ESG경제 | 이억원 금융위원장, "ESG공시 일본보다 적극적인 안으로 확정" - ESG경제 | https://news.google.com/rss/articles/CBMibEFVX3lxTE83TWVDTHh5Y091YkphbVBfemk1R01QbXE2RXh3dWowb3JvTDBZdnhJVTZWZnZFWC1Ld2tXcUFnc2o1b0pXQmlFN2lNZlJGRS1LTUpfdW9kN1dvVVd2OHI0bnFNaU1GUTZINHdYVw?oc=5 |  |
 | esg | seconomy.kr | ESG 공시 2028년 의무화···자산 10조 기업부터 ‘탄소 성적표’ 공개 - 공유경제신문 | https://news.google.com/rss/articles/CBMiakFVX3lxTE9qMnQ5d3NHZXBuaEV3TV9nbUVLaW4zQ0VvN2owejZfcW1ZVHM5WmRVSVlJaV9XcEJFQzBXSE1TTmRjQzA0S1o3bDRkaUQzWnIwcTBXbFhMUTdCRG9lLVhfbG5tb3FqY3RmMUE?oc=5 |  |
+| esg | ESG경제 | 이억원 금융위원장, "ESG공시 일본보다 적극적인 안으로 확정" - ESG경제 | https://news.google.com/rss/articles/CBMibEFVX3lxTE83TWVDTHh5Y091YkphbVBfemk1R01QbXE2RXh3dWowb3JvTDBZdnhJVTZWZnZFWC1Ld2tXcUFnc2o1b0pXQmlFN2lNZlJGRS1LTUpfdW9kN1dvVVd2OHI0bnFNaU1GUTZINHdYVw?oc=5 |  |
 | esg | newsfc.co.kr | '자산 10조' 코스피 상장사부터 ESG공시 의무화 - 금융소비자뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTE5renNiRTJnemsyc0NGTFdta0M4N1NiY0ZfZDcwbHY1dzJYSXRjaHRxMkpOZXVtT24wdXRYQ0NpVWxLTmdoSllyVFE0REc4cnNqQ0Z5RG5xUnZGMktCUk5McFVkd2hiRnBJekE?oc=5 |  |
 | esg | segye.com | 기업 ESG 공시 의무화 법안 발의…자율공시서 법정공시로 - 세계일보 | https://news.google.com/rss/articles/CBMiWEFVX3lxTFBWNDFDMFN1QVpIVXQ0blpLbEN1dVVsTUJuaS1adFpxa1RvYVVTanFybVJNRkI5eEp1aHgwMlFZc3Y5bnRkMS1WOE9MVW9LVGE0LUJwS2dNMDTSAVRBVV95cUxOdmozUWtybjhXR2VUQi1BR1k4dlNUbktiU1NvcDJpZGdYYTJZTHllZVZMb3diN3BydWpIQktidGxUM2tvc3U0NEpVNGdDWXVFNnZ4NTI?oc=5 |  |
-| esg | netzeronews.kr | 닻 올린 'KSSB 법정공시 전환' 실전 나침반 "눈길" - 넷제로뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1XdmdXS2VwaGRQaGI0Zi16Zm40bkZYOHZYX1A0VDJmQkYxUEFhUVpkRHFocDdfaDAwTUNmd3AzWEFhMVEzdExpZzUxbVFjdlhNcmVwOXhjYUplUno0V2UwOWRqVUJBUWNNYlE?oc=5 |  |
 | esg | energydaily.co.kr | 정부, ESG 공시 의무화 대비 전문인력 1000명 양성…온실가스·LCA 교육 대폭 확대 - 에너지데일리 | https://news.google.com/rss/articles/CBMickFVX3lxTE1TMGZfeld5VU1iOFMtZUZScXVtOW5LdFNaRzdfTWZ6blgydmlOcmtUN016NmdhdkpqcExYUnNIaEVDaE9HalVvenVRZ0FBY2xmWU5Mb1gtNFBCSU1lb24zakVpa0ZxUzkwWlZJcVlpZzc5Zw?oc=5 |  |
+| esg | netzeronews.kr | 닻 올린 'KSSB 법정공시 전환' 실전 나침반 "눈길" - 넷제로뉴스 | https://news.google.com/rss/articles/CBMiakFVX3lxTE1XdmdXS2VwaGRQaGI0Zi16Zm40bkZYOHZYX1A0VDJmQkYxUEFhUVpkRHFocDdfaDAwTUNmd3AzWEFhMVEzdExpZzUxbVFjdlhNcmVwOXhjYUplUno0V2UwOWRqVUJBUWNNYlE?oc=5 |  |
 | esg | newstree.kr | 'ESG 공시' 2028년 전격 도입...'자산 10조 이상 상장사' 의무화 - 뉴스;트리 | https://news.google.com/rss/articles/CBMiXEFVX3lxTE54SllKYmtLZ0JmSEMydXBsTmNZVExUSm9wU0JpeUl6bnNCZXg5S1JQdWduMTJ0WjhRbHBxOV9HYVhQbDZRX1dfZTF5YjVESkhaOGR3LVdwaE11ZjlL?oc=5 |  |
 | esg | ESG경제 | [신간] ESG공시 대응 한 권에…'지속가능경영 보고와 검증' - ESG경제 | https://news.google.com/rss/articles/CBMibEFVX3lxTE85d3c3VHFuQXNkNG5UQkFNb1M4TERPYVRjNDExOElUcEc4aHZGXy1keExOMmU3VHlLOHZ1cGtKc2JDczVMRmo2Y2hlZlVFeHF0OFY3c1JyNnhKOXdnZ0dWOW9kV29hTjlyZ19nVg?oc=5 |  |
 | esg | 임팩트온 | 【클릭ESG】 “3월엔 추정치, 6월엔 정정?”…ESG 공시에 IR 부서가 난색 - 임팩트온 | https://news.google.com/rss/articles/CBMiakFVX3lxTE9oay01YjlVajVfZ3NoS0V6OHJTbVZaZHJIaTlqQlZzZkhNeWRaeEpQU0tET1l4VVNDdlE1Zm1QM2k4NjdvcGtjbFFtRndwUUtyaFdVdzU4MXlOY2tqMmtkeE1WelRiNVBYTlE?oc=5 |  |
@@ -1226,6 +1177,11 @@
 | esg | biz.newdaily.co.kr | 'ESG 공시' 2028년부터 의무화 … 10조 이상 코스피 상장사부터 즉시 법정공시 - 뉴데일리 경제 | https://news.google.com/rss/articles/CBMie0FVX3lxTFBELUcwTnlJR2FLSEEzMURnNm1KQVVUNER1QjlWMG5oWURwaEVvTGw3UEJaU0dXMzN2UzNJSWxuM0h4ZmZVQnZibXZvOTRVTEpwencwSFhPQ201S21WYmJidTlLQmZDUWlxby04bkZrTzhnQ3h4dnh0WFVFUdIBgAFBVV95cUxQZndDcUlqNzdqaHo5N2otUUxDTV9yNTFfNVZVUG5wTzFnY0lweUZoUWIwYmtySVE4SkVUd0p6RjhtQU1xZzVqMUE3VzdJeWNmejJaSnlUUkxWRUxJQVFmNHBxVHdDV2Vkckx1MlRld25NMVl0eXNhTFVhdy00Wnpabg?oc=5 |  |
 | esg | 한국경제 | IGCN, "ESG 공시 로드맵 최종안, 한국 자본시장의 국제적 위상 강화" - 한경매거진 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5vdVBWVWJ3TEFSTFZoTW9PV3U1VUtOVHZ3dGREWDIyXzlZR2NRb1BITjIzd0ZYVzNTelo4ajl0MWRiOXU1WWVDdjVEN1E4Q04yLXBfNU1WVU0yLWRDdUZ5TFBJaXM4UXFMUDNVVw?oc=5 |  |
 | esg | steeldaily.co.kr | ESG 공시 의무화 앞두고 전문인력 양성 확대 - 스틸데일리 | https://news.google.com/rss/articles/CBMicEFVX3lxTE9BWnJtOER4Q3gxV0JrNS10U244Tm9tQlUzcVVmZVVPdGtsVGptb0ZHb3VZNmlJTkhFUmRqOUJua0UzZmNMZUR2cUFfZDhDYzdSNWo2VVJKWVJKVVVJWXFHSE11WFVjbzZidHRBQmJ5VUnSAXRBVV95cUxOVmtJemJMYmNmSnpiOUNLdGw0NU9iS1g3NHhUVWZ6bnhDQkNWVGFpbUVLWGpPRUF5d2JJdHFEYmlDSHFzeXNTaWFPdWZaUVNtd21pZWJ3aTFuOXgwM3RFN3dIMDVxaTFpeXFvY09KOUY0TlpGZw?oc=5 |  |
+| esg | m-economynews.com | 한정애, ESG 공시 의무화 ‘자본시장법’ 발의...2027년부터 단계적 시행 - M이코노미뉴스 | https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9selVlTjUwNDdMaWdYcnJoem5uTFY2UWxMbVRlZW1aWnR2WGRQaFdjOXk2TTRINUxJZ0o4b29HSHFmaWpIN0FuRkFmcHhpVmoyaklfQVVzNGdjTFVWS2pBSThiVHE2UG8?oc=5 |  |
+| esg | thedailyeconomy.kr | ESG 공시, 2028년부터 대폭 확대…자산 10조 이상 코스피 기업 의무화 - https://www.thedailyeconomy.kr/ | https://news.google.com/rss/articles/CBMicEFVX3lxTE1jZm5pSjVVaVN2aEl4YmZuOFI3MkpCYlNrNEtCT1NEYVJJOGdMWnNCOXBCSXpFbG1id2pWZERGTUE3U1hYbl94d0JZQmJHY0NzNnBBdTJqMDcwTExYWGJBZ3pNNkZxMUpYbi1jekdZUjg?oc=5 |  |
+| esg | ddaily.co.kr | ESG 공시 2028년부터 의무화…자산 10조 이상 코스피 상장사부터 적용 - 디지털데일리 | https://news.google.com/rss/articles/CBMiZEFVX3lxTE1YUXNzRnlKOTl2ZEl1M2ZZaUE3UzFEUDdzM1hpTS0wOVZmZU04OGc1LTFLRkFyTHI3VVlVa2VHVm1CMnByMHF1d3htY3lmZXhsN0k5M01aRWVmQ1hDWEsxVzJlU3U?oc=5 |  |
+| esg | iwjnews.com | 최혁진 의원, ‘ESG 공시 의무화’ 자본시장법 개정안 발의 - 원주신문 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE5NYXctNHRhZFdFc2xvTlJoQk9pelpSQUF5bFF6X0I2RDNWbjNMX1lIdGNvQ0d1alZTRHhwTnlvVGFXbGsxTlVzZjRyTDhoZnJ1cG9TSWxNOEVVUzBuQjZQV1FoNXFGeHFz?oc=5 |  |
+| tax | 국민참여입법센터 | 조세특례제한법 일부개정법률안 입법예고 (예고 시작 2026-08-04) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/87946 |  |
 | kifrs | 한국경제 | 회계기준원, 지속가능성기준 자문위원 10명 위촉…공시 이행지원 강화 | https://magazine.hankyung.com/business/article/202608126865b |  |
 | kifrs | tfmedia.co.kr | 회계기준원, 지속가능성기준 자문위 신임 위원 10명 위촉 | https://www.tfmedia.co.kr/news/article.html?no=206420 |  |
 | kifrs | 임팩트온 | 기후위험, 재무제표 주석까지 들어온다…회계기준원, 공시 사례 공개 | http://www.impacton.net/news/articleView.html?idxno=19406 |  |
@@ -1235,6 +1191,9 @@
 | kifrs | tfmedia.co.kr | 회계기준원 KSSB, 지속가능성 공시기준 첫 번째 세트 의결 | https://www.tfmedia.co.kr/news/article.html?no=201983 |  |
 | kifrs | 매일경제 | 국제회계기준 해석委, 일탈회계 관련 기준개정 필요없다 의견 | https://www.mk.co.kr/article/11489251 |  |
 | kifrs | 이데일리 | 한국회계기준원 "국제회계기준 해석위, 일탈회계 극히 예외적…기준개... | http://www.edaily.co.kr/news/newspath.asp?newsid=04060646642397208 |  |
+| tax | 국민참여입법센터 | 지방세법 일부개정법률안 입법예고 (예고 시작 2026-08-27) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88260 |  |
+| tax | 국민참여입법센터 | 지방세법 시행령 일부개정령안 입법예고 (예고 시작 2026-08-27) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88292 |  |
+| tax | 국민참여입법센터 | 지방세특례제한법 일부개정법률안 입법예고 (예고 시작 2026-08-27) | https://opinion.lawmaking.go.kr/gcom/ogLmPp/88256 |  |
 | tax | tfmedia.co.kr | [신간] 정종채 변호사, 26년 조세현장 경험 담은 《조세법 대계》 펴내 | https://www.tfmedia.co.kr/news/article.html?no=206845 |  |
 | icfr | 한국세정신문 | '회계부정 포상금 상한 폐지' 외감법 시행령 공포 | https://www.taxtimes.co.kr/news/article.html?no=275268 |  |
 | icfr | news2day.co.kr | 김현정 의원, 고의 분식 회사관계자의 과징금 상향하는 외감법 개정안 ... | https://www.news2day.co.kr/article/20260114500002 |  |
@@ -1254,28 +1213,52 @@
 | icfr | 한국세정신문 | 이상휘 의원, 외감법 개정안 발의…배수벌금형·벌금상한액 함께 규정 | https://www.taxtimes.co.kr/news/article.html?no=268780 |  |
 | icfr | 이데일리 | 금감원 "2024회계연도서 내부회계관리제도 위반 14건…과태료 부과" | http://www.edaily.co.kr/news/newspath.asp?newsid=01725286642401800 |  |
 
-## collect:tax_subject (35건)
+## collect:tax_subject (55건)
 
 | 카테고리 | 출처 | 제목 | 링크 | 비고 |
 |---|---|---|---|---|
 | tax | yna.co.kr | 수도권주거혁신포럼, 정부 세법개정안 수정 요구안 전달 - 연합뉴스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE9UX0dScFNHbmFCbUZ1cUIweTdjdHJ1WDJlb09GMDBqRF8tZFhOVXktSFYwOU5TYzB6S0dXRThLUHFhSzcxR3JmbVZrN0k0VU1HbGxMU2xhR1QzNWRaWnJsRNIBYEFVX3lxTE9UX0dScFNHbmFCbUZ1cUIweTdjdHJ1WDJlb09GMDBqRF8tZFhOVXktSFYwOU5TYzB6S0dXRThLUHFhSzcxR3JmbVZrN0k0VU1HbGxMU2xhR1QzNWRaWnJsRA?oc=5 |  |
+| tax | news.koreanbar.or.kr | [국회단상] 세법개정안과 ‘거주’의 정의 - 법조신문 | https://news.google.com/rss/articles/CBMib0FVX3lxTFBYUmhtbTZ0UFVnckgyalZVakZIbTR6b0RoY0ZkckN0N2RvYzZYVDU4cUVpOGtKT1loUXB1aXhaSUFXMnZmeGw0YjQzbTJpR1NZUXRKVmlsQUl3N1dyemVwckk0eDdMQmV5ZmR6dDdTaw?oc=5 |  |
 | tax | daenews.co.kr | 정부 세법개정안, 세수 얼마나 바뀌나…국회서 여야·전문가 토론:동아경제신문 & daenews.co.kr - 동아경제 | https://news.google.com/rss/articles/CBMiRkFVX3lxTE9FcWU2RXNFenNRUnYyVUVzdFVjZHdvWGJhbEw2c2VWc0NmaWh2RHV5T29iRUlyVGtseHMyRHkxRlN3RG84QlHSAWJBVV95cUxNc2phRE9Fem1ZUUdTTndwOTlpNlBXNGpwVW1MTEhDeFhiR1hpNWVFU3pkVzFaUEh2UTNSLVJxSjhXdHBHTXNGRGF4TkZTVnVSc2pGSVBSeG9ZeERnNnd5QlBSUQ?oc=5 |  |
 | tax | lawtimes.co.kr | 2026년 정부 세제개편안 – 가업승계 관련 개정사항 - 법률신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTFBBNGJIZVlYa0tTNmc1NF9hYUZBVzVIcFRDc21aV0NUOTdtbmF1Ukw0VDQxNUY2T3k3b0ZQbTMwNGROTGpSTFdrTHZpT0JmTGR6NS1IQmQtYzF1cEpLLUdEY2h2WWFmdzk3UmJKX2930gFyQVVfeXFMTzNRUzY1VTZGZ091OHFLRzluTTJVQ2RLQmZENTVQNl9uZlJpdk5abXI0a2VmRlc1d05sUUduZ2d2akdfbTUwUUNCWW5hdGYwUnd6YmtGZGpVLXcwZGsydGhjMzlQdDlkS3pLT3kzeHhNZnhR?oc=5 |  |
 | tax | 머니투데이 | "이미 수정안 냈는데"…'부동산 세제' 국회에서 어디까지 바뀌나 - 머니투데이 | https://news.google.com/rss/articles/CBMia0FVX3lxTE16ZmppRHE0RjRpSmgwYjRDNmhRbW1RcWFpMVp0ZmxWZFFwd3JNTENEZXBoOXRjYmdvSC04czl2X1JvWGtCam9EOU1KcDJNcG9WV04yanBBRzJVV21ScERrNk5lYV9BVzgxc3M40gFwQVVfeXFMT29XbThHTUUydjVZaTJpdjJOVHA5TUhfaUNyLXhKMEpTQXRmcGxsZ3pBMmNNQklja2VpcDFIVDBvQS1rN25GbDE2TFVmRUtIYnZ6MWhCajNWLUk3a0xHNm8tLWJvUzhvdC14Z211b1hTcg?oc=5 |  |
+| tax | 한국세정신문 | 한국조세법학회·국회입법조사처, 30일 '세법개정안 쟁점' 추계학술대회 - 한국세정신문 | https://news.google.com/rss/articles/CBMiZEFVX3lxTE1yMHdHRnYwQWhEN0s5V2ZxNG02aFloamNqalgtc19vdFNwQjI5UldRTXhtTzhyeDB1ZVNiU0FObndnM1p4WFJtWV9scnIyRHJwa05iWHF0eUtuUzdROTllOVNuMWE?oc=5 |  |
+| tax | opengo.center | 2027 새해 이렇게 달라집니다 — 제도·세법개정 총정리 - 열린정책뉴스 | https://news.google.com/rss/articles/CBMia0FVX3lxTFBzSVB4MWpKVjQyLVRfbElFOVVPaVNiRjBvSVZXTnZ3XzdKRWxxZkZQUUowRnZWNENMN1d3dm5lN1J0TVhnbW5nWFBZdHNYVUpLQ2xKNVRLblBkdFZ5bmUteXptUk5ta1VtbWlN?oc=5 |  |
 | tax | busan.com | 국세청, 재경부에 건의한 세법개정안, 반영률 18.7% 그쳐 - 부산일보 | https://news.google.com/rss/articles/CBMidEFVX3lxTFBKVUtHdkhVdjJxdHpONlM0VVhvQ0dDRktsMWh3UVdOMk0xbG9ZZjVpUUhYdk9LM0M3V3ZsZmtkV000Zm1XTEtybzJGem12bXUyTkVaQ3h4UGU1SXhGMWxiODl1N18zWmx1TWotSUpFWXppYXNK?oc=5 |  |
-| tax | wikileaks-kr.org | 국회 예산정책처, 9일 ‘2026년 세법개정안 토론회’ 개최 - 위키리크스한국 | https://news.google.com/rss/articles/CBMicEFVX3lxTFBHVm1IeTZrc0NYZTluU2tjakR2d2Z4WEFrRzRtVzg1bnVkNlNKRTZobnhlV1BCY1VDc1ZSMDkwU0JXRWJUUGpYRFNUN01zYWM2dC1VVGdFbTB5Mk4zQjlHMklBRDYyNFU3MGNZZlE3Qzc?oc=5 |  |
 | tax | yna.co.kr | 野의원모임 "부동산 세법개정안 수정해야…총선 연계 안돼" - 연합뉴스 | https://news.google.com/rss/articles/CBMiW0FVX3lxTFBzdXhCa01adXlFOGFCRVBMUkJIZW9EU2I3M0JjXzRsZ19Ka0tyQzlhdXhSS0NVSWR2akJlbEFkdUR3V1d6bXhqSlUtN28yTmZ0ZEJpZFRXTzdueDDSAWBBVV95cUxOT3hOTTBjTDFveG83VGYtWFdUZHRXU2Yzbk5FT0tlbUxranYxQXZnOG9nWXQ4cFMxY2Q5Vmk3Sm93aV9HVnFUY0VHWUg2cEU0V0FYd2tsajhxNEFIc3VsaEY?oc=5 |  |
-| tax | sejungilbo.com | 국회예산정책처, 오는 9일 `26 세법개정안 토론회 개최 - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5RRXJZOHc1RzlVakJaMnltS2VRVExTb3l2UHFpeGctSGR2SFJXdFBrWHY1dzAtVW1ob0doeDFBRmo1QWFTRDFwajU4YU1PcVctb1V6YzZNVV9wY2pBYi1VOXROWFRna1UxMllfTQ?oc=5 |  |
 | tax | yna.co.kr | 정부 세법개정안에 대한 4대 원칙·8대 수정요구 발표하는 수도권주거혁신포럼 - 연합뉴스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Tc2p0NHFBS1NkWXFLQnZqSERnZnpRdjlhd3gyMVNyUHVUZ0R2YnlwNkp2azh5T2RkMDUyZWcydGhLT0hmMi1vOVhCMHFVUnl1QWhwMW5zR19yR051dG43Y9IBYEFVX3lxTE5Tc2p0NHFBS1NkWXFLQnZqSERnZnpRdjlhd3gyMVNyUHVUZ0R2YnlwNkp2azh5T2RkMDUyZWcydGhLT0hmMi1vOVhCMHFVUnl1QWhwMW5zR19yR051dG43Yw?oc=5 |  |
+| tax | sejungilbo.com | [칼럼] 판례 80건을 해부하며 본 ‘세법 책’의 변화 - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5tMFlsREN2MC01T09YUEYyOGVwTmNfRUdCc1gzSjJzSHZtUFdJNjlETjYwRGZHRnVFeUNiNm9IbkNlSXluMXZoRFkyU3FsX1NqVFNCOGo1eW1oRTkwb0VocGM5cTFJeUZPX2lzZw?oc=5 |  |
+| tax | yonhapnewstv.co.kr | [속보] 조정지역 일시적 2주택 처분기한 3년→2년 - 연합뉴스TV | https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9rcmtUNUlhbDJrbW9LMUQ5N1M3cDAwWDNDS0RIZHYzUmh2YlcxNVh0OGlhQlZhM0JqaThvUVhKb2Q2dEdtUnA0b2pacDVXNjcydEZfOEJ3WGVjVDRnd0hpb2hhQjVvX1k?oc=5 |  |
+| tax | webzine.kacta.or.kr | “세법을 넘어 ‘판단’을 담았다”… 한국세무사회, 3년 연속 재산제세 실무서 발간 - 세무사신문 | https://news.google.com/rss/articles/CBMibkFVX3lxTE0xM3RjUFVubTBZbkZDbGwza3V1TUlpaHVrZkxfRlo1eUpPR24zNC1JdU84aWhGRUlkRl9SX1ExQ0pHZWxhZ2pZYkg5cmxoM3RQQUlFRWFzdU1mWkJlWm1LU2tzNlNicGY0ME1TUnpB?oc=5 |  |
+| tax | wikileaks-kr.org | 국회 예산정책처, 9일 ‘2026년 세법개정안 토론회’ 개최 - 위키리크스한국 | https://news.google.com/rss/articles/CBMicEFVX3lxTFBHVm1IeTZrc0NYZTluU2tjakR2d2Z4WEFrRzRtVzg1bnVkNlNKRTZobnhlV1BCY1VDc1ZSMDkwU0JXRWJUUGpYRFNUN01zYWM2dC1VVGdFbTB5Mk4zQjlHMklBRDYyNFU3MGNZZlE3Qzc?oc=5 |  |
+| tax | m.ignnews.kr | 고동진 의원, 부동산 세제개편안에 강남구민 의견 반영 촉구 - 강남포스트 | https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xU0FuX2xzZWJrSHU3a3dQampWd0ZkeVpCSG83eGVodnJSbmdlb0dJSFdQcVU3T1VydGEzTllRMWg4Rk1FcDNEYjEyY21BclR0MGoxNWZrbW5WUHZLVzFhcjhjTQ?oc=5 |  |
 | tax | news.jtbc.co.kr | 실거주 1주택자 종부세 공제 14억원으로…세법 개정안 재경위 통과 - JTBC | https://news.google.com/rss/articles/CBMiVEFVX3lxTE1GekRQcVJEU2ZoUW1rcmFnOE54S1FJb2pZZ2lzU1U5QTB4T20zWW1xc01XU09ycnYwRE42MlFDM2ZpSTZqdjdiSzhxT3g0aGdhVkZzdQ?oc=5 |  |
 | tax | news33.net | 국회예산정책처, 9일 2026년 세법개정안 토론회 개최…세수효과·세부담 쟁점 논의 - 창업일보 | https://news.google.com/rss/articles/CBMiaEFVX3lxTE9idnJUV05GRGV0LXQtZU1sM3lDTUdGeWJnek1HRFE1M2RVV2ktdUZaVWRZSFpoa1hBR0NINmg4ZFVkbTZmYXpic01PSEtIZlNxTVdBVU5oN244SWVTZ2JMVzhqb0Nqb0Zn?oc=5 |  |
+| tax | sejungilbo.com | 국회예산정책처, 오는 9일 `26 세법개정안 토론회 개최 - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTE5RRXJZOHc1RzlVakJaMnltS2VRVExTb3l2UHFpeGctSGR2SFJXdFBrWHY1dzAtVW1ob0doeDFBRmo1QWFTRDFwajU4YU1PcVctb1V6YzZNVV9wY2pBYi1VOXROWFRna1UxMllfTQ?oc=5 |  |
 | tax | mobile.newsis.com | 수도권주거혁신포럼, 이재명 정부 세법개정안에 대한 입장 발표 기자회견 - 뉴시스 | https://news.google.com/rss/articles/CBMieEFVX3lxTFB0NE1qc1VIZmx2Tjc1RV9wOWcybDZsdEdyQnRCMjZ1RjFuaGNQekJaZ3FCZ0p0bUdKXy1mR1lZTlFMMjZqalhYTGJJMWE0LXhObFU0S3NmTWppOWhYWnZadHVud1h5b1RDdDZ0XzlPa1pnOW40anVHNdIBeEFVX3lxTFB0NE1qc1VIZmx2Tjc1RV9wOWcybDZsdEdyQnRCMjZ1RjFuaGNQekJaZ3FCZ0p0bUdKXy1mR1lZTlFMMjZqalhYTGJJMWE0LXhObFU0S3NmTWppOWhYWnZadHVud1h5b1RDdDZ0XzlPa1pnOW40anVHNQ?oc=5 |  |
-| tax | newsis.com | 수도권 주거혁신포럼, 이재명정부의 세법개정안 입장문 전달 - 뉴시스 | https://news.google.com/rss/articles/CBMiYEFVX3lxTE94VVlqWWtnbjlKNXNWdkRSSURyU3otaGRPcE5taXdrUzZMMm1LdEIyQVdGSDl5RWpDWHFLU0pZMGpYUzl6RERab2dhRUVKNWxHN3BFZ1dWdUVGQ0lkcThwdA?oc=5 |  |
+| tax | m.ignnews.co.kr | 고동진 국회의원, 세제개편안 보완 촉구 - 강남내일신문 | https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9xd0d6S0Q1XzJTM3JCMlhtTTQ2UkhaUkhrM1BQZkZRVW9WWWNvSTNya3F1TkdhdUxRMFRkd1RtX1lscUdPbUU5MzZUVUE2LVIxV3N2cGZwUVh3a2kwdGI2TlFINjJhb2M?oc=5 |  |
+| tax | nodongilbo.com | 국회예산정책처, 2026년 세법개정안 토론회 개최 - 노동일보 | https://news.google.com/rss/articles/CBMibkFVX3lxTE5Sc2Zjd0pLdFN1WVVVVUtkSUMwRXgyOGNUd3hsU0tsT1ZzY181TmlFb2hGSFRNekNBYmVNYWQ3NVROZUtUbG11X09WMW40cFJCRXpzTmszR0dVMEFNQnB2UXVQRzFISUZqalNRY3p3?oc=5 |  |
 | tax | sejungilbo.com | 국민의힘·개혁신당 수도권 의원 모임 “정부 세법 개정안, 국민 이사 발목 잡아…4대 원칙·8대 수정 요구” - 세정일보 | https://news.google.com/rss/articles/CBMibEFVX3lxTE1GWWZObzhTMTA5b2lQbjdNQkFZNTQ1cmlDeVVWbEZHWVk3Y3JjNmk2Nl9MbTFyOG5UcTdNYm9pd3V2TWQ5TklVRVhRTzBhaVZ0b2J4RTl5TGczWVJJcUwxQWEtSFRvcVNCaXBVUg?oc=5 |  |
+| tax | remagazine.co.kr | 전자서명동의서를 사용한 조합 설립 동의 - 도시정비 | https://news.google.com/rss/articles/CBMibkFVX3lxTFBlVUk3QjdjZUZSbVBoMkV1aGdPb1BEYXNXTHBXN05qajVobUtMZlVPUDFJbW1XMVlPRGtFM05SZVZYMm54RXhkdEdzM0NVTk02ZTRhUUh1Vkwxel9xQTM0c2FhQ2tKWmRGQ3lHLTZn0gFyQVVfeXFMT0VDRUxCSk9MSWNmbFJlODBzWXZnanZhQWZVbElXN1lYVjRLSnI0SDR0ZHVrazFhczA2U0hyTXZLSl9CRGZHSzlVUVJ4NGxwbTAtSGdSMmo2OFA2RmpuM3dtby1NMzVGUzlWOXB4X1h4Znd3?oc=5 |  |
+| tax | hankookilbo.com | 13조 증세라더니 중앙정부 쓸 세수는 '마이너스'… 재정안정성 위협 [2027 나라 살림 대해부] - 한국일보 | https://news.google.com/rss/articles/CBMibkFVX3lxTE9TdWplb0NzVmZMT2lGZU9nZVg2aVVPaEtsVTJHcmdIMU10M3hWR3pYWE0wa01NdllJM2xGYXlKM2dtNlVRd2xwc3BoYmphVkZCSlRCMGFlYURwODJQb3VET1RKYkstMmJKbEFsVkxn0gFzQVVfeXFMUHIzT3RoT1cyd3ZBcTZyX3JSdkFCRkhJRGk2TDVEQ3lPSHBUNy1VU1dsbEFYNVk2VlFlRlBaTGtqQUNVbkJ5WlU2UGY1NFFHazN4Q2MwQUJOdU8wbnRVeHRVZ2otSFRaVTNhQVlHc3llNnBFbw?oc=5 |  |
+| tax | newsnjoy.or.kr | "법 지키고 싶은데 방법 모르겠다"…개정 세법 앞 해외 선교 현장 고민들 - 뉴스앤조이 | https://news.google.com/rss/articles/CBMibkFVX3lxTE9hU3p2LTdMRW9YcTVfbkxPV1BnUlJORUt6V0ZySFFtT1dJUXBZbGFwbkNCVGJIbGNMc2NvX2h1b3VTYzlCcWFMamo5Rk9iNFRGQ2VvSThsS05MSFktV05ma0U1LU5LOVFRSWVMUlp3?oc=5 |  |
+| tax | donga.com | 국힘-개혁신당 “세법개정안 철회해야…다음 총선은 부동산 심판선거” - 동아일보 | https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbVlHbmFtTnFRaEJpd3I0Rjg3b0hSbG9zWUZqWllMeVdCZUZEZHltNlRrazBDcGdRdzM2UjJkMm9pc2Rqc3lrY3g5U3BWdnJPdzdON0R1NkxEMGtDc2RfNnB5X3lCOVNNTVVMUTVQc1VHVHprM3BsLU5ibjRPTGlfYU1lZllLT3ViTllYclByVGVaRFp1SnRDbkZsbXVSVEEzVUZxV2NBZXhYZ9IBZkFVX3lxTFB0M3ZES0NGMjlrNlczaTVrU0lMSkQwaVZzaXZVWUdDRkJqcmdiNGprczUwaWZma1UyOE9hSmZyUU5FX3liTFJYMExiczhyb2JvamY3dDBJU2h0UXRhVWhhQlZwd1ZHQQ?oc=5 |  |
 | tax | nongaek.com | [논평] 내년도 예산안·세법개정안, 공평과세 외면하고 복지지출 미흡 - 논객닷컴 | https://news.google.com/rss/articles/CBMia0FVX3lxTFBEeDZNLWdSTWwxX1BhQV9JQ1NsZldQcjBzWVp2WVRJbjlMeFRGY3RELWpkWllWMGZkY2tzbTZtVlRNd0dBMDhTQUdaZVBhZ2RVN1RITHBzTG83dmZvS2pqYllIZmFqTE5Ia0hV0gFrQVVfeXFMUER4Nk0tZ1JNbDFfUGFBX0lDU2xmV1ByMHNZWnZZVEluOUx4VEZjdEQtamRaWVYwZmRja3NtNm1WVE13R0EwOFNBR1plUGFnZFU3VEhMcHNMbzd2Zm9LampiWUhmYWpMTkhrSFU?oc=5 |  |
+| tax | 조세일보 | [단독] 일시적 2주택 비과세 예규, 대법 판례와 달라 혼선…세제실 "바빠서..." 핑계 - 조세일보 | https://news.google.com/rss/articles/CBMiX0FVX3lxTFBNNXN4aTRxeDZZR0ZpRjRDYVFQTXhuLXdUXzljb1huNEJ6SWg3RUJoMXdQSEkzd3d0OFV3WnRReVFiRVl0MlROWHM1RV9xU1pEZDhkakc0clVUR3pEVm9F?oc=5 |  |
+| tax | 조세일보 | 조 의장 "2026 세제개편안, 국민 삶 개선에 도움이 돼야" - 조세일보 | https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ZZ0M2MVhMckFyTk9PeVdaZXp1WXlhODl0dnZDYnl4THAzX0U0aTIxYjdGQkViZklJNzhfcEtJaHd6a2x6LW9ERHA4ZkhUZTV2TDVHV3lqTzRIR1FkVEtv?oc=5 |  |
+| tax | 파이낸셜뉴스 | [속보]지방교부세법 개정안 통과..미래대응기금 재원 배분 제외·10.8조 보전 - 파이낸셜뉴스 | https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWR0FUX3N0NmM5VTZQckZGRzdrdTRTVUxwT0lQTHpjbGxIUC1KbmNjUWJhdzYwcm1pTGhzS2MyQ1JDa0Y3QzBfd3ZDT0lPYmdyNVZFOWowczVUZw?oc=5 |  |
+| tax | jejusori.net | 미래기금 이어 세제개편...제주 세입 낙수효과 혼돈 - 제주의소리 | https://news.google.com/rss/articles/CBMia0FVX3lxTE9sMjYzMlVwSzJRMFhCSjFaZGxIZlp5cDFYVjNrbE9UVmdCQ1BiQlV3eDhzcEdyWTh3S3FqenhiaWNGRWctYTJwb0lmWkcxQU0xd3VQUFFpT2pOZUkycDRPMnlVWXZ2aW5BMmdZ?oc=5 |  |
+| tax | christiandaily.co.kr | 샬롬나비, 세법 시행령 개정에 “해외 선교비 과세 우려” - 기독일보 | https://news.google.com/rss/articles/CBMiV0FVX3lxTE5rYk12WWY2QzY2SktqY0s4UDYwTnc4azhpcXBpRDhienBKS1E3Zkprc2VwUklIal9pRGRKcW1CdmRSLU5BTUE2UmdFUjYwYjlHbVo0VWhBWdIBXEFVX3lxTE1QNE5tWFA0cWJLaEdOa19PbzVFNDQ0ejhuTzdXLUdWVTlaSm9YejZtV0hJb0E5ZkdBeEY5TC1QN2ozOE1YRFhWdjJUMUxGMll2WVpLV0cwcWNFSWZi?oc=5 |  |
+| tax | goodnews1.com | 세법 시행령 재개정 논의 착수…"정당한 선교활동 위축돼선 안 돼" - 데일리굿뉴스 | https://news.google.com/rss/articles/CBMibEFVX3lxTFAzeHQ2TEdpOUlyU1E1Wmd1Ql9FN3ZMSURic2xUdk1OTF9raS1CLXZ6NlpYZ3YycFBrZkR3Ym9jYVFjTjRsczVFTTl6eC1LWXJvSFZmcjVOa0JtX0F0X2lyQlN2RXNkRU9WTEEzcA?oc=5 |  |
 | tax | news.skbroadband.com | JTX 사업비 절감 '기대'…세법 개정안 국회 상임위 통과 - SK브로드밴드 회사소개 | https://news.google.com/rss/articles/CBMicEFVX3lxTE5YN19KTEVreE9Za0xsSHRfSU5lUUJZTnY2MDdpeUZmX3hFcVZ2UkpLblljQTR5cnJ5Z2NmR2o1R1dfdGNGWVhZY1JxNzZjY29Ld0xGYjVGXzRMb0ZZSmNaTUh5UXVjcFpPZDlsbGMtSEs?oc=5 |  |
+| tax | christiandaily.co.kr | 해외선교비 증여세 과세 위기에 대응 방안 모색 - 기독일보 | https://news.google.com/rss/articles/CBMiV0FVX3lxTE5xZkJCTzg2a28zcmN0TGtKWEFWOFcwcF9SbG81UC05dkp0X1pJeDhnRGtTQWdjNFo3MFB5T0FlTkpQTmxReEpjWl9rWHE2ZDNod3BJTE5QY9IBXEFVX3lxTFB4am9MaGNkdGNXWC1kVjBMWXZ0bS11YlR6SDkybi1rd09iWmZCZVBNeW5rSDRvUDhZNlB3ZF9fS0N0R01HZXR3SDYyVXM5QTVJX2hPSE4tR0I2cThp?oc=5 |  |
+| tax | ggtimes.co.kr | JTX 사업비 9000억 원 폭탄 피했다… 용인특례시 건의 담긴 세법개정안 국회 상임위 통과 - 경기타임스 e | https://news.google.com/rss/articles/CBMia0FVX3lxTFBKRTdRdVNTVzJ2b0JUczhseFowWXZiZGduMVlMWmZVTHZWZ0hVV3BYZXBJTnVXUFFnOTdlRm5KX1hPRlZjMmVrbnZRSlA1UnQ3QTg5akpBWHhvS3huem93VUNSRmtSM3phczQ4?oc=5 |  |
+| tax | it.chosun.com | 교보생명 지주전환 늦추나… 세법 개정에 시간 벌수도 - IT조선 | https://news.google.com/rss/articles/CBMicEFVX3lxTE1qcy16Tk5wQlBhNF9NbHc5TF9Gbk0tdGFTbVdWajZIQ3lBaTdlQ2M3LUpjQ1JQa2hVdFhoZ0x1MzdPeEgxRlB5dG9mdk1jVlFQVEx5OWRiRDlGVW1aSWQ1LXJSMzdhV1NjNENPMFpEQmrSAXRBVV95cUxQdEliQTlXb1JZb3FHYXZCMFlIVWxmQjJLXzZyM3BtS2ZXWkRlN0hJRU5jY1F4ZzF6ekNsalFfVEJBakpsc0gxYnBBakFWT2VORVlSZkltQ21jbXNwV3ZJbUFFMFZ1c2tLN05VOUlPZlZJX05meA?oc=5 |  |
+| tax | sportsseoul.com | 국회예산정책처, ‘2026년 세법개정안 토론회’ 성료 - 스포츠서울 | https://news.google.com/rss/articles/CBMiWEFVX3lxTFAxY2luMmRVY3NUUEZNdkVZQzVPUURuSXZYRW1uU3EtLTFRcXRDUGp6WTgxX0o2NzNaamducGdHbENLYlY4bU1iOUZHNThXUnNaMGMtNHU1S2U?oc=5 |  |
 | tax | sidae.com | 용인시 건의 세법개정안 통과…JTX 9000억 절감 전망 - www.sidae.com | https://news.google.com/rss/articles/CBMiXkFVX3lxTE9BZkhadlREWHNNV29RYmI3ZGgwSlF2ZEVjeWVKbzVXS0VDVXgwRUNHYmNoZEIzZG1raW1RcV9xUWFHR1d3TTJyV1RiaWpub3BGUkptRld2RGhtTXlaM2c?oc=5 |  |
+| tax | 일간NTN | 2026 세제개편안 본회의 의결, 한국세무사회 논평 | https://www.intn.co.kr/news/articleView.html?idxno=3000735 |  |
 | tax | breaknews.com | 국회 본회의 825조 예산안·세법 개정안 의결…2년 연속 법정시한 준수 | http://www.breaknews.com/1256283 |  |
+| tax | dkilbo.com | 임이자 대표발의 세법 개정안 5건 국회 통과…서민·농어민 부담 완화 | https://www.dkilbo.com/news/articleView.html?idxno=563253 |  |
 | tax | 일간NTN | 임이자 국민의힘 정책위의장, 대표발의 세법 개정안 5건 국회 본회의 통... | https://www.intn.co.kr/news/articleView.html?idxno=3000711 |  |
 | tax | 일간NTN | 세법개정안 국회 본회의 통과…실거주 1주택 종부세 공제 14억원 | https://www.intn.co.kr/news/articleView.html?idxno=3000709 |  |
 | tax | 한국세정신문 | 올해 세제개편안·내년 예산안 국회 통과 | https://www.taxtimes.co.kr/news/article.html?no=278078 |  |
@@ -1284,13 +1267,9 @@
 | tax | sejungilbo.com | 2026 세제개편안 국회 재경위 전체회의 통과 주요내용 | https://www.sejungilbo.com/news/articleView.html?idxno=61372 |  |
 | tax | 한국세정신문 | 세제개편안 재경위 통과…가상자산 과세 2년 유예, 국세청 세무플랫폼 ... | https://www.taxtimes.co.kr/news/article.html?no=278017 |  |
 | tax | inews24.com | 국힘, 與 세제개편안 '단독처리'에 "재경위 법안심사 보이콧" | http://www.inews24.com/view/2031862 |  |
-| tax | 서울경제 | 환율·세법 바뀌자 세수도 조정…내년 2200억 줄어 | https://www.sedaily.com/article/20122376?ref=naver |  |
-| tax | news.tvchosun.com | 세제 개편안 수정없이 국회 통과 …강남 이틀 새 550건 '매물 폭탄' | https://news.tvchosun.com/site/data/html_dir/2026/12/03/2026120390014.html |  |
-| tax | daejonilbo.com | [알기 쉬운 부동산] 올해 달라진 주거비 절세법 | https://www.daejonilbo.com/news/articleView.html?idxno=2318013 |  |
-| tax | bosa.co.kr | 필수의료 병·의원 가업상속공제 유지…상증세법 국회 통과 | https://www.bosa.co.kr/news/articleView.html?idxno=3017959 |  |
-| tax | nongmin.com | ‘농어가목돈마련저축 비과세’ 유지…농업부문 세제개편 주요 내용 | https://www.nongmin.com/article/20261202500634 |  |
-| tax | straightnews.co.kr | 종부세법 개정안 국회 통과...실거주 1주택 공제 14억으로 | https://www.straightnews.co.kr/news/articleView.html?idxno=316826 |  |
-| tax | ytn.co.kr | '실거주 1주택 공제 14억'...종부세법 개정안 통과 | https://www.ytn.co.kr/_ln/0101_202612022202564136 |  |
+| tax | wowtv.co.kr | [단독] 대형 게임사, R&D 지원 확대 추진…세제개편 보완 [세상에 이런 ... | https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612020093&t=NNv |  |
+| tax | joongang.co.kr | 세제 개편안 확정에 강남발 하락세 더 번지나…전월세 불안이 ‘복병’ | https://www.joongang.co.kr/article/25484379 |  |
+| tax | 서울경제 | 환율 하락·세법 개정에...내년 국세수입 2200억↓ | https://www.sedaily.com/article/20122376?ref=naver |  |
 | tax | 조세일보 | 채권최고액, 순자산가액 부채로 볼 수 있을까 [국세 유권해석] | http://www.joseilbo.com/news/news_read.php?uid=575604&class=7&grp= |  |
 | tax | 조세일보 | 父 먼저 살던 임대주택에 자녀 전입…특례 기간은? [국세 유권해석] | http://www.joseilbo.com/news/news_read.php?uid=575258&class=7&grp= |  |
 
