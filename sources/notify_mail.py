@@ -47,6 +47,19 @@
 포함시킨다 — `finalize_item()`이 이미 published_at 결측 시 collected_at
 (오늘 날짜)으로 채워두므로 실제로는 이 경우가 사실상 없다(정책적 선택이라기
 보다 안전장치).
+
+2026-12-03 사용자 지시 — 신규 항목 메일은 하루(KST) 한 통: cron 3회화(12-01) 뒤 하루 두 통씩
+오던 것을 막는다. 수집 횟수는 그대로. 규칙(`mail_hold_reason()`):
+  - 08:00(MAIL_EARLIEST_HOUR_KST) 전 실행, 또는 그날 이미 신규 항목 메일을 보낸 뒤의 실행은
+    보내지 않고 이번 신규를 data/ops_state.json의 `mail_pending`에 쌓아 둔다.
+  - 08:00 이후이고 오늘 아직 안 보냈으면 `mail_pending` + 이번 신규를 한 통으로 보낸다.
+    (08:00 이후 첫 실행에 신규가 0건이면 그날 다음 실행이 보낼 수 있다 — 하루 한 통은 그대로.)
+  - 보낸 날짜는 ops_state의 `last_mail_date`. 없으면 sent_log의 마지막 날짜로 대신한다.
+**왜 `mail_pending`이 필요한가**: 신규 판정은 "직전 실행의 data.json(PREV_DATA_JSON)에 없던 id"라서,
+보류한 실행 다음 실행에선 그 항목이 이미 직전 data.json에 있어 신규로 다시 안 잡힌다. sent_log만
+안 쓰면 그 항목은 영영 메일로 안 나간다 — 그래서 보류분을 따로 들고 있는다.
+sent_log는 여전히 "실제로 메일에 실린 id"만, 발송 성공 뒤에만 기록한다(보류 실행은 안 쓴다).
+first_seen.json(화면 '신규' 표시)은 sources.main이 수집 때 따로 쓰므로 이 규칙과 무관하다.
 """
 from __future__ import annotations
 
@@ -67,13 +80,18 @@ _KST = timezone(timedelta(hours=9))
 DEFAULT_DASHBOARD_URL = "https://attaboy77.github.io/policy-watch/"
 
 
+def _now_kst() -> datetime:
+    """현재 KST 시각(테스트가 시각을 고정할 수 있게 한 곳으로 모음)."""
+    return datetime.now(_KST)
+
+
 def _now_kst_date_str() -> str:
-    return datetime.now(_KST).strftime("%Y.%m.%d")
+    return _now_kst().strftime("%Y.%m.%d")
 
 
 def _now_kst_date_iso() -> str:
     """`_sent_log`가 쓰는 "YYYY-MM-DD" 형식(`_sent_log.DATE_FMT`)."""
-    return datetime.now(_KST).strftime(_sent_log.DATE_FMT)
+    return _now_kst().strftime(_sent_log.DATE_FMT)
 
 
 def load_items(path: str | None) -> list[dict]:
@@ -198,7 +216,7 @@ def is_recent_enough_for_mail(published_at: str | None, today: object | None = N
     docstring 참고. `today`는 테스트에서 기준일을 고정하기 위한 것으로,
     `datetime.date` 인스턴스를 받는다(생략하면 오늘 KST 날짜).
     """
-    base = today or datetime.now(_KST).date()
+    base = today or _now_kst().date()
     d = _parse_date_str(published_at)
     if d is None:
         return True
@@ -423,6 +441,74 @@ def quiet_alert_lines(last_mail, today, runs: list[str], health: dict) -> list[s
     return lines
 
 
+# ── 신규 항목 메일 하루 한 통 (2026-12-03 사용자 지시, 모듈 docstring 참고) ─────
+MAIL_EARLIEST_HOUR_KST = 8
+# 보류분(mail_pending)을 이보다 오래 들고 있지 않는다 — 08:00 이후 실행이 며칠 연속 없을 때의 안전장치.
+MAIL_PENDING_KEEP_DAYS = 7
+
+
+def mail_sent_date(ops_state: dict, sent_log: dict[str, str]):
+    """마지막 신규 항목 메일 날짜(date). ops_state의 last_mail_date와 sent_log 마지막 날짜 중 늦은 것
+    (last_mail_date가 아직 없던 배포 첫날에도 그날 이미 보낸 걸 알아보도록)."""
+    dates = [d for d in [_parse_date_str(ops_state.get("last_mail_date")), last_mail_date(sent_log)] if d]
+    return max(dates) if dates else None
+
+
+def mail_hold_reason(now: datetime, ops_state: dict, sent_log: dict[str, str]) -> str | None:
+    """이번 실행에서 신규 항목 메일을 보류할 이유. 보내도 되면 None."""
+    now = now.astimezone(_KST)
+    if now.hour < MAIL_EARLIEST_HOUR_KST:
+        return f"{MAIL_EARLIEST_HOUR_KST:02d}:00 전 실행"
+    if mail_sent_date(ops_state, sent_log) == now.date():
+        return "오늘 이미 신규 항목 메일을 보냄"
+    return None
+
+
+def merge_pending(ops_state: dict, new_items: list[dict], current_items: list[dict],
+                  sent_ids: set[str], today) -> list[dict]:
+    """보류분 + 이번 신규를 id 기준으로 합친다(보류분 먼저). 현재 data.json에 같은 id가 있으면 그 최신본을
+    쓰고, 없으면(뉴스가 결과에서 빠진 경우 등) 보류할 때의 사본을 쓴다. 이미 발송된 id와
+    MAIL_PENDING_KEEP_DAYS일보다 오래 보류된 건 버린다. ops_state["mail_pending"]도 이 결과로 바꾼다."""
+    current_by_id = {it.get("id"): it for it in current_items}
+    cutoff = today - timedelta(days=MAIL_PENDING_KEEP_DAYS)
+    pending: dict[str, dict] = {}
+    for item_id, entry in (ops_state.get("mail_pending") or {}).items():
+        held = _parse_date_str((entry or {}).get("held_on"))
+        if item_id in sent_ids or (held and held < cutoff) or not (entry or {}).get("item"):
+            continue
+        pending[item_id] = {"held_on": entry["held_on"], "item": current_by_id.get(item_id, entry["item"])}
+    for it in new_items:
+        item_id = it.get("id")
+        if item_id and item_id not in sent_ids and item_id not in pending:
+            pending[item_id] = {"held_on": today.isoformat(), "item": it}
+    ops_state["mail_pending"] = pending
+    return [e["item"] for e in pending.values()]
+
+
+def _ops_alert_key(line: str) -> str:
+    """같은 날 같은 경고를 거듭 보내지 않기 위한 키 — 실행마다 바뀌는 숫자(연속 횟수·실패 건수)는 뺀다."""
+    if line.startswith("구글 뉴스 URL 복원"):
+        return "decode"
+    if line.startswith("직전 수집이"):
+        return "gap"
+    return line.split(" (연속 ")[0]
+
+
+def new_ops_alert_keys(lines: list[str], ops_state: dict, today) -> set[str]:
+    """오늘 [점검] 메일로 아직 안 보낸 경고 키(2026-12-03: 하루 3회 실행에서 같은 소스 실패 경고가
+    세 번 가지 않게)."""
+    sent = ops_state.get("ops_alert_sent") or {}
+    already = set(sent.get("keys") or []) if sent.get("date") == today.isoformat() else set()
+    return {_ops_alert_key(line) for line in lines} - already
+
+
+def mark_ops_alert_sent(lines: list[str], ops_state: dict, today) -> None:
+    sent = ops_state.get("ops_alert_sent") or {}
+    keys = set(sent.get("keys") or []) if sent.get("date") == today.isoformat() else set()
+    keys |= {_ops_alert_key(line) for line in lines}
+    ops_state["ops_alert_sent"] = {"date": today.isoformat(), "keys": sorted(keys)}
+
+
 def _sections(new_official: list[dict], new_news: list[dict]):
     """텍스트/HTML 두 렌더러가 같은 구조를 공유하도록 공통 추출.
     (섹션 제목, 카테고리별 그룹 목록, 요약 표시 여부) 튜플의 리스트.
@@ -592,14 +678,16 @@ def _run() -> None:
     ops_state_path = os.environ.get("OPS_STATE_PATH", OPS_STATE_PATH)
     ops_state = load_ops_state(ops_state_path)
     prev_run_iso = prev_meta.get("generated_at") or ((ops_state.get("runs") or [None])[-1])
-    now = datetime.now(_KST)
+    now = _now_kst()
     record_run(ops_state, current_meta.get("generated_at") or now.isoformat(timespec="seconds"), now)
 
+    # 2026-12-03: 하루 한 통. 강제 발송(테스트)은 이 규칙을 건너뛴다.
+    hold_reason = None if forced else mail_hold_reason(now, ops_state, sent_log)
     try:
         sent_count = _send_new_items_mail(
             current_items=current_items, prev_path=prev_path, sent_log=sent_log, sent_log_path=sent_log_path,
             forced=forced, recipients=recipients, gmail_user=gmail_user, gmail_password=gmail_password,
-            dashboard_url=dashboard_url)
+            dashboard_url=dashboard_url, ops_state=ops_state, hold_reason=hold_reason, today=now.date())
     except Exception as exc:  # noqa: BLE001 - 신규 메일이 실패해도 운영 알림은 보낸다
         print(f"[notify_mail] 신규 항목 메일 발송 실패: {exc}")
         sent_count = 0
@@ -612,7 +700,8 @@ def _run() -> None:
     warn_lines += fallback_notice_lines(current_meta) + decode_notice_lines(current_meta)
     last_mail = last_mail_date(sent_log)
     today = now.date()
-    quiet = (not sent_count and last_mail is not None
+    # 2026-12-03: 보류 중인 신규가 있으면 "새 항목 없음"이 아니다.
+    quiet = (not sent_count and last_mail is not None and not ops_state.get("mail_pending")
              and (today - last_mail).days >= QUIET_ALERT_DAYS
              and ops_state.get("quiet_alert_for") != last_mail.isoformat())
     if quiet:
@@ -622,23 +711,32 @@ def _run() -> None:
         if send_ops_alert(f"최근 {days}일간 새 항목 없음 - {_now_kst_date_str()}", lines, user=gmail_user,
                           app_password=gmail_password, recipients=admins, dashboard_url=dashboard_url):
             ops_state["quiet_alert_for"] = last_mail.isoformat()
+            mark_ops_alert_sent(warn_lines, ops_state, today)
+    elif warn_lines and not new_ops_alert_keys(warn_lines, ops_state, today):
+        # 2026-12-03: 하루 3회 실행 — 같은 경고(예: 같은 소스 실패)는 그날 한 번만. 새 경고가 섞이면 전부 다시 보낸다.
+        print("[notify_mail] 오늘 이미 보낸 운영 경고뿐이라 [점검] 메일을 다시 보내지 않습니다.")
     elif warn_lines:
-        send_ops_alert(ops_alert_summary(warn_lines), warn_lines, user=gmail_user, app_password=gmail_password,
-                       recipients=admins, dashboard_url=dashboard_url)
+        if send_ops_alert(ops_alert_summary(warn_lines), warn_lines, user=gmail_user, app_password=gmail_password,
+                          recipients=admins, dashboard_url=dashboard_url):
+            mark_ops_alert_sent(warn_lines, ops_state, today)
     save_ops_state(ops_state, ops_state_path)
 
 
 def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, sent_log: dict,
                          sent_log_path: str, forced: bool, recipients: list[str], gmail_user: str,
-                         gmail_password: str, dashboard_url: str) -> int:
-    """신규 항목 메일(MAIL_TO 전원). 메일에 실린 항목 수를 돌려준다(안 보냈으면 0)."""
+                         gmail_password: str, dashboard_url: str, ops_state: dict | None = None,
+                         hold_reason: str | None = None, today=None) -> int:
+    """신규 항목 메일(MAIL_TO 전원). 메일에 실린 항목 수를 돌려준다(안 보냈으면 0).
+
+    2026-12-03: `hold_reason`이 있으면 보내지 않고 후보를 ops_state["mail_pending"]에 쌓아 둔다
+    (sent_log는 안 쓴다). 보내는 실행은 보류분까지 합쳐 한 통으로 보낸다."""
+    ops_state = {} if ops_state is None else ops_state
+    today = today or _now_kst().date()
     if prev_path and os.path.exists(prev_path):
         new_items = find_new_items(load_items(prev_path), current_items, sent_ids=set(sent_log))
     else:
         print("[notify_mail] 이전 data.json 백업이 없어 신규 판정을 못 합니다"
-              + ("(강제 발송이라 신규 0건으로 진행)" if forced else " — 건너뜁니다."))
-        if not forced:
-            return 0
+              + ("(강제 발송이라 신규 0건으로 진행)" if forced else " — 보류분만 봅니다."))
         new_items = []
 
     # 2026-10-14 상설 기준 문서, 2026-10-20 해외기준·회의 예정 — 화면 기본 조회와 같은
@@ -647,19 +745,36 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
     for reason, n in dropped.items():
         print(f"[notify_mail] {_HIDDEN_REASON_LABELS.get(reason, reason)} {n}건 메일에서 제외")
 
+    # 2026-12-03: 보류분과 합친다. 보류 실행이면 여기서 끝 — 발송도 sent_log 기록도 없다.
+    # 언론 발행일 필터는 보내는 실행에서 적용한다(그날 기준 어제·오늘).
+    new_items = merge_pending(ops_state, new_items, current_items, set(sent_log), today)
+    if hold_reason:
+        print(f"[notify_mail] 메일 보류({hold_reason}) — 신규 후보 {len(new_items)}건은 다음 발송 때 함께 보냅니다.")
+        return 0
+
     new_official = [it for it in new_items if is_official(it)]
     new_news = [it for it in new_items if not is_official(it)]
 
     # 2026-09-10: 언론(L3)만 발행일 어제·오늘 필터 — 공식(L1/L2)은 면제.
     # site/data.json(대시보드)엔 이미 반영돼 있으므로 여기서 빼도 대시보드는
     # 그대로다 — 메일 본문에서만 뺀다.
-    recent_news = [it for it in new_news if is_recent_enough_for_mail(it.get("published_at"))]
+    # 2026-12-03: 보류됐던 기사는 "처음 잡힌 날(held_on)" 기준으로 본다 — 잡힐 땐 어제·오늘 기사였는데
+    # 하루 넘겨 보낸다는 이유로 빠지면 안 된다(이력 재현: 11-30 17:33 잡힌 11-29 기사).
+    pending = ops_state.get("mail_pending") or {}
+
+    def _detected_on(it):
+        return _parse_date_str((pending.get(it.get("id")) or {}).get("held_on")) or today
+
+    recent_news = [it for it in new_news
+                   if is_recent_enough_for_mail(it.get("published_at"), today=_detected_on(it))]
     stale_count = len(new_news) - len(recent_news)
     if stale_count:
         print(f"[notify_mail] 발행일이 오래된 언론 기사 {stale_count}건 메일에서 제외")
     new_news = recent_news
 
     if not new_official and not new_news and not forced:
+        # 남은 후보는 발행일 지난 언론뿐 — 앞으로도 실릴 일이 없으니 보류분을 비운다.
+        ops_state["mail_pending"] = {}
         print("[notify_mail] 신규 항목이 없어 메일을 보내지 않습니다.")
         return 0
 
@@ -689,6 +804,9 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
     if sent_now:
         _sent_log.record(sent_log, sent_now, _now_kst_date_iso())
         _sent_log.save(sent_log, sent_log_path)
+        # 2026-12-03: 하루 한 통 — 오늘 보냈다고 남기고 보류분을 비운다(상한으로 잘린 건 위 원칙대로 안 넘긴다).
+        ops_state["last_mail_date"] = today.isoformat()
+    ops_state["mail_pending"] = {}
     return len(sent_now)
 
 
