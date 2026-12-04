@@ -21,7 +21,7 @@ from ._config import (CATEGORIES, NOISE_KEYWORDS, TRUST_TIERS,
                       NON_TARGET_TAX_SUBJECTS, OPINION_PREFIX_KEYWORDS,
                       FOREIGN_TAX_COUNTRIES, FOREIGN_TAX_BILATERAL_PREFIXES,
                       OTHER_INDUSTRY_TAX_INDUSTRIES, OTHER_INDUSTRY_TAX_MEASURES,
-                      OTHER_INDUSTRY_TAX_GENERAL_MEASURES, OUR_INDUSTRY_KEYWORDS,
+                      OTHER_INDUSTRY_TAX_GENERAL_MEASURES, OUR_INDUSTRY_KEYWORDS, INDUSTRY_TAX_PROGRAMS,
                       STANDARD_SETTER_GOVERNANCE, STANDING_DOC, STANDING_DOC_FRESH_DAYS,
                       DOC_VARIANT_MODIFIERS, SELF_ACTIVITY_PUBLIC_SUFFIXES,
                       SELF_ACTIVITY_PUBLIC_ABBREV_RE, SELF_ACTIVITY_STAKEHOLDERS,
@@ -1383,6 +1383,30 @@ def is_other_industry_tax(title: str) -> bool:
     if any(_norm(k) in t for k in OTHER_INDUSTRY_TAX_GENERAL_MEASURES + OUR_INDUSTRY_KEYWORDS):
         return False
     return True
+
+
+def is_industry_tax_program(title: str) -> bool:
+    """2026-12-04: 특정 산업 전용 세제를 제도명으로 잡는다("국내생산세액공제" 등,
+    `INDUSTRY_TAX_PROGRAMS`). 업종 규칙(`is_other_industry_tax`)과 예외는 같고, 조치 단어는
+    요구하지 않는다(제도명 자체가 세제)."""
+    t = _norm(title or "")
+    if not any(_norm(k) in t for k in INDUSTRY_TAX_PROGRAMS):
+        return False
+    if any(_norm(k) in t for k in OTHER_INDUSTRY_TAX_GENERAL_MEASURES + OUR_INDUSTRY_KEYWORDS):
+        return False
+    return True
+
+
+def apply_industry_tax_program_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """전 계층. `is_industry_tax_program()` 참고. #2-2(업종) 다음에 돈다 — 둘 다 걸리는 기사는
+    기존처럼 `other_industry_tax`로 남는다."""
+    kept, excluded = [], []
+    for it in items:
+        if not is_industry_tax_program(it.get("title", "")):
+            kept.append(it)
+        else:
+            excluded.append(dict(it, excluded_reason="excluded:industry_tax_program"))
+    return kept, excluded
 
 
 def apply_other_industry_tax_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
