@@ -107,6 +107,32 @@ def test_non_law_item_untouched():
     assert _law_summary.summary_lines({"revision_reason": SEPARATE}) is None
 
 
+TABEOP_IMPACT = "2026.07.01부터 적용. 원 법령 개정에 따른 후속 개정 — 세법 내용 변경 여부 확인 필요"
+
+
+def test_other_law_revision_impact_states_fact_only():
+    assert summarize(_law_item(OTHER_LAW, revision_type="타법개정"))["impact"] == TABEOP_IMPACT
+    # 개정이유가 없어도 타법개정이면 같은 문구
+    assert summarize(_law_item(None, revision_type="타법개정"))["impact"] == TABEOP_IMPACT
+    assert "조치 불필요" not in TABEOP_IMPACT
+
+
+def test_partial_revision_impact_unchanged():
+    assert summarize(_law_item(SEPARATE))["impact"] == "2026.07.01부터 적용. 세무팀 사전 검토 필요."
+
+
+def test_other_law_revision_cached_none_impact_stays_empty():
+    item = dict(_law_item(OTHER_LAW, revision_type="타법개정"), id="x2")
+    r = summarize(item, cache={"x2": {"summary": ["요약"], "impact": None}})
+    assert r["impact"] is None
+
+
+def test_other_law_revision_hand_written_impact_wins():
+    item = dict(_law_item(OTHER_LAW, revision_type="타법개정"), id="x3")
+    r = summarize(item, cache={"x3": {"summary": ["요약"], "impact": "손으로 쓴 영향"}})
+    assert r["impact"] == "손으로 쓴 영향"
+
+
 def test_cached_summary_wins():
     item = dict(_law_item(SEPARATE), id="x1")
     r = summarize(item, cache={"x1": {"summary": ["손으로 쓴 요약"], "impact": "영향"}})
