@@ -44,12 +44,108 @@
     "2026-12-03T14:38:47+09:00",
     "2026-12-03T15:22:59+09:00",
     "2026-12-04T06:17:53+09:00",
-    "2026-12-04T11:31:58+09:00"
+    "2026-12-04T11:31:58+09:00",
+    "2026-12-04T15:24:57+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "3ce9e4221acc5edc": {
+      "held_on": "2026-12-04",
+      "item": {
+        "id": "3ce9e4221acc5edc",
+        "category": "kifrs",
+        "doc_type": "제·개정",
+        "stage": "확정",
+        "title": "｢외부감사 및 회계 등에 관한 규정 일부개정고시안｣ 규정변경예고",
+        "summary": [
+          "의견 접수기간 2026.12.04~2026.12.11",
+          "첨부파일 10건"
+        ],
+        "impact": null,
+        "published_at": "2026-12-04",
+        "collected_at": "2026-12-04T15:22:27+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "금융위원회",
+          "domain": "fsc.go.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 30,
+        "final_score": 79.0,
+        "matched_keywords": [
+          "외부감사 및 회계",
+          "개정"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.fsc.go.kr/po040301/view?noticeId=4194"
+        },
+        "law_meta": null,
+        "attachments": [
+          {
+            "name": "1. [금융위원회 공고(제2026-779호)] 외부감사 및 회계 등에 관한 규정 일부개정고시안 규정변경예고.hwpx (44 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=1"
+          },
+          {
+            "name": "1. [금융위원회 공고(제2026-779호)] 외부감사 및 회계 등에 관한 규정 일부개정고시안 규정변경예고.pdf (172 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=2"
+          },
+          {
+            "name": "2. [일부개정고시안] 외부감사 및 회계 등에 관한 규정 일부개정고시안.hwpx (46 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=3"
+          },
+          {
+            "name": "2. [일부개정고시안] 외부감사 및 회계 등에 관한 규정 일부개정고시안.pdf (418 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=4"
+          },
+          {
+            "name": "3. [조문별 제·개정 이유서] 외부감사 및 회계 등에 관한 규정 일부개정고시안.hwpx (22 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=5"
+          },
+          {
+            "name": "3. [조문별 제·개정 이유서] 외부감사 및 회계 등에 관한 규정 일부개정고시안.pdf (98 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=6"
+          },
+          {
+            "name": "4. 사전예고기간 단축 확인서(외감규정).hwpx (58 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=7"
+          },
+          {
+            "name": "4. 사전예고기간 단축 확인서(외감규정).pdf (128 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=8"
+          },
+          {
+            "name": "5. [규제영향분석서 미첨부 확인서] 외부감사 및 회계 등에 관한 규정 일부개정고시안.hwpx (26 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=9"
+          },
+          {
+            "name": "5. [규제영향분석서 미첨부 확인서] 외부감사 및 회계 등에 관한 규정 일부개정고시안.pdf (55 KB)",
+            "url": "https://www.fsc.go.kr/comm/getFile?srvcId=RULENOTICE&upperNo=4194&fileTy=ATTACH&fileNo=10"
+          }
+        ],
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-04"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-04",
     "keys": [
+      "k-icfr.org(내부회계 모범규준) 수집 실패로 전일 데이터 사용",
       "국민참여입법센터(입법예고) 수집 실패로 전일 데이터 사용",
       "국세청 수집 실패로 전일 데이터 사용",
       "금융위원회(입법예고/규정변경예고) 수집 실패로 전일 데이터 사용",
