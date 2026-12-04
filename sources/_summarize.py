@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 
 from ._config import CATEGORIES
-from . import _esg_roadmap, _summary_cache
+from . import _esg_roadmap, _law_summary, _summary_cache
 
 MAX_LINE_LEN = 60
 MAX_SUMMARY_LINES = 3
@@ -134,6 +134,12 @@ def _build_summary(item: dict) -> list[str]:
         roadmap_lines = _esg_roadmap_summary_lines()
         if roadmap_lines:
             return roadmap_lines[:MAX_SUMMARY_LINES]
+    # 2026-12-04: 법제처 항목은 개정이유(revision_reason)의 주요내용을 앞에 둔다
+    # (_law_summary.py). 원문 줄을 통째로만 넣으므로 _truncate·3줄 상한을 쓰지 않고,
+    # 시행일 줄은 항상 맨 뒤에 붙인다. 못 뽑으면 None → 아래 기존 규칙으로 폴백.
+    law_lines = _law_summary.summary_lines(item)
+    if law_lines:
+        return law_lines + [f for f in _fact_lines(item) if f not in law_lines]
     lines = _summary_from_body(item)
     # 본문 기반 요약이 없거나(0줄) 3줄 미만이면 사실 라인으로 보충한다(있는 것만).
     # 본문도 사실도 전혀 없으면 빈 리스트를 그대로 반환 — 프론트가 요약 영역을 숨긴다.
