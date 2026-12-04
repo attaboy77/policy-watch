@@ -45,7 +45,8 @@
     "2026-12-03T15:22:59+09:00",
     "2026-12-04T06:17:53+09:00",
     "2026-12-04T11:31:58+09:00",
-    "2026-12-04T15:24:57+09:00"
+    "2026-12-04T15:24:57+09:00",
+    "2026-12-04T19:51:23+09:00"
   ],
   "mail_pending": {
     "3ce9e4221acc5edc": {
@@ -62,7 +63,7 @@
         ],
         "impact": null,
         "published_at": "2026-12-04",
-        "collected_at": "2026-12-04T15:22:27+09:00",
+        "collected_at": "2026-12-04T19:49:36+09:00",
         "effective_date": null,
         "source": {
           "name": "금융위원회",
@@ -139,6 +140,55 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-04"
+      }
+    },
+    "38019ee57cb41b62": {
+      "held_on": "2026-12-04",
+      "item": {
+        "id": "38019ee57cb41b62",
+        "category": "tax",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "회원제 골프장 재산세 손본다…입법예고 13일 만에 개정안 추가 - 이택스뉴스",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-09-09",
+        "collected_at": "2026-12-04T19:50:37+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "etaxnews.com",
+          "domain": "https://www.etaxnews.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "개정안",
+          "재산세"
+        ],
+        "urls": {
+          "news": "https://www.etaxnews.com/news/articleView.html?idxno=10479",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-10-19"
       }
     }
   },
