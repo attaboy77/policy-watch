@@ -50,9 +50,63 @@
     "2026-12-06T11:46:00+09:00",
     "2026-12-06T18:27:11+09:00",
     "2026-12-06T23:43:36+09:00",
-    "2026-12-07T11:55:27+09:00"
+    "2026-12-07T11:55:27+09:00",
+    "2026-12-07T19:30:22+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "6dc3cff86e6ce170": {
+      "held_on": "2026-12-07",
+      "item": {
+        "id": "6dc3cff86e6ce170",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "금융사 해킹 땐 매출 3% 과징금…ESG 공시도 의무화",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-07",
+        "collected_at": "2026-12-07T19:29:58+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "thepublic.kr",
+          "domain": "https://www.thepublic.kr/news/articleView.html?idxno=330282",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 35.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.thepublic.kr/news/articleView.html?idxno=330282",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "thepublic.kr",
+          "ppss.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-07"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-06",
     "keys": [
