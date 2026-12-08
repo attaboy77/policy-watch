@@ -807,19 +807,25 @@ class TestRunGapLine:
         line = nm.run_gap_line("2026-11-23T11:00:33+09:00", "2026-11-25T09:10:00+09:00")
         assert line == "직전 수집이 11/23 11:00이었습니다 — 약 46시간 걸렀습니다"
 
-    def test_normal_daily_gap_no_warning(self):
-        assert nm.run_gap_line("2026-11-22T10:35:59+09:00", "2026-11-23T11:00:33+09:00") is None
+    def test_normal_gap_no_warning(self):
+        # 하루 3회 실행의 실측 최대 간격: 12/4 19:51 → 12/5 12:06 = 16.2시간.
+        assert nm.run_gap_line("2026-12-04T19:51:00+09:00", "2026-12-05T12:06:00+09:00") is None
 
     def test_manual_run_shortened_gap_no_warning(self):
         # 11/24 실측: 수동 실행(14:17) 뒤 예약 실행(14:33) — 16분 간격.
         assert nm.run_gap_line("2026-11-24T14:17:53+09:00", "2026-11-24T14:33:01+09:00") is None
 
-    def test_11_24_case_is_under_30h(self):
-        # 11/23 11:00 → 11/24 14:17 = 27.3시간 — 지시대로 30시간 기준이면 안 걸린다(REPORT 참고).
-        assert nm.run_gap_line("2026-11-23T11:00:33+09:00", "2026-11-24T14:17:53+09:00") is None
+    def test_12_01_missed_morning_run_warns(self):
+        # 11/30 17:33 → 12/1 16:57(예약 실행 누락 후 수동 실행) = 23.4시간 — 22시간 기준이면 걸린다.
+        assert nm.run_gap_line("2026-11-30T17:33:00+09:00", "2026-12-01T16:57:00+09:00") is not None
+
+    def test_just_under_threshold_no_warning(self):
+        # 12/1 19:13 → 12/2 17:06 = 21.9시간 — 22시간 미만이라 안 걸린다(REPORT 참고).
+        assert nm.run_gap_line("2026-12-01T19:13:00+09:00", "2026-12-02T17:06:00+09:00") is None
 
     def test_exactly_threshold_warns(self):
-        assert nm.run_gap_line("2026-11-23T00:00:00+09:00", "2026-11-24T06:00:00+09:00") is not None
+        assert nm.run_gap_line("2026-11-23T00:00:00+09:00", "2026-11-23T22:00:00+09:00") is not None
+        assert nm.run_gap_line("2026-11-23T00:00:00+09:00", "2026-11-23T21:59:00+09:00") is None
 
     def test_missing_times(self):
         assert nm.run_gap_line(None, "2026-11-24T14:33:01+09:00") is None
@@ -894,7 +900,7 @@ class TestQuietAndGapAlertsInRun:
         return (datetime.now(nm._KST) - timedelta(hours=hours_ago)).isoformat(timespec="seconds")
 
     def test_quiet_alert_after_3_days_to_admin_only(self):
-        self._write(last_mail_days_ago=3, prev_gen=self._now_iso(24), cur_gen=self._now_iso())
+        self._write(last_mail_days_ago=3, prev_gen=self._now_iso(8), cur_gen=self._now_iso())
         nm._run()
         assert len(self.calls) == 1
         subject, text, _html, recipients, *_ = self.calls[0]
@@ -908,18 +914,18 @@ class TestQuietAndGapAlertsInRun:
 
     def test_quiet_alert_only_once_per_quiet_stretch(self):
         last = (self.today - timedelta(days=4)).isoformat()
-        self._write(last_mail_days_ago=4, prev_gen=self._now_iso(24), cur_gen=self._now_iso(),
+        self._write(last_mail_days_ago=4, prev_gen=self._now_iso(8), cur_gen=self._now_iso(),
                     state={"runs": [], "quiet_alert_for": last})
         nm._run()
         assert self.calls == []
 
     def test_no_quiet_alert_before_3_days(self):
-        self._write(last_mail_days_ago=2, prev_gen=self._now_iso(24), cur_gen=self._now_iso())
+        self._write(last_mail_days_ago=2, prev_gen=self._now_iso(8), cur_gen=self._now_iso())
         nm._run()
         assert self.calls == []
 
     def test_no_quiet_alert_when_new_items_mailed(self):
-        self._write(last_mail_days_ago=5, prev_gen=self._now_iso(24), cur_gen=self._now_iso(),
+        self._write(last_mail_days_ago=5, prev_gen=self._now_iso(8), cur_gen=self._now_iso(),
                     cur_ids=("a", "b"), prev_ids=("a",))
         nm._run()
         assert len(self.calls) == 1
@@ -952,7 +958,7 @@ class TestQuietAndGapAlertsInRun:
 
     def test_run_recorded_in_ops_state(self):
         cur = self._now_iso()
-        self._write(last_mail_days_ago=1, prev_gen=self._now_iso(24), cur_gen=cur)
+        self._write(last_mail_days_ago=1, prev_gen=self._now_iso(8), cur_gen=cur)
         nm._run()
         state = json.loads((self.tmp / "ops_state.json").read_text(encoding="utf-8"))
         assert cur in state["runs"]
