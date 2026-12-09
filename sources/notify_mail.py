@@ -507,6 +507,28 @@ def merge_pending(ops_state: dict, new_items: list[dict], current_items: list[di
     return [e["item"] for e in pending.values()]
 
 
+def drop_already_mailed_news(news: list[dict], sent_keys: dict[str, dict], today
+                             ) -> tuple[list[dict], list[tuple[dict, dict]]]:
+    """2026-12-09: 언론 기사 중 이미 메일로 보낸 기사와 같은 기사(같은 등록도메인 + 제목 유사도
+    ≥ `_sent_log.DUP_TITLE_THRESHOLD`, 최근 `_sent_log.DUP_WINDOW_DAYS`일)를 뺀다. 이번 메일 안에서
+    서로 같은 기사인 것도 앞의 것(보류분이 먼저)만 남긴다 — 12-08 더퍼블릭처럼 보류분 사본과 새 대표가
+    한 통에 같이 실리는 경우. (남긴 항목, [(뺀 항목, 대응하는 발송 키)])를 돌려준다.
+    공식 항목엔 쓰지 않는다 — 같은 제목의 다른 문서(시행령 판본, 감리지적사례 번호)가 흔하다."""
+    batch: dict[str, dict] = {}
+    kept, dropped = [], []
+    for it in news:
+        other = (_sent_log.find_mailed_duplicate(it, sent_keys, today)
+                 or _sent_log.find_mailed_duplicate(it, batch, today))
+        if other:
+            dropped.append((it, sent_keys.get(other) or {"title": batch[other]["title"]}))
+            continue
+        kept.append(it)
+        if it.get("id") and it.get("title"):
+            batch[it["id"]] = {"date": today.isoformat(), "domain": _sent_log.article_domain(it),
+                               "title": it["title"]}
+    return kept, dropped
+
+
 def _ops_alert_key(line: str) -> str:
     """같은 날 같은 경고를 거듭 보내지 않기 위한 키 — 실행마다 바뀌는 숫자(연속 횟수·실패 건수)는 뺀다."""
     if line.startswith("구글 뉴스 URL 복원"):
@@ -794,6 +816,14 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
         print(f"[notify_mail] 발행일이 오래된 언론 기사 {stale_count}건 메일에서 제외")
     new_news = recent_news
 
+    # 2026-12-09: 같은 기사인데 id만 다른 언론 기사(대표 교체·AMP/일반판 등)를 다시 보내지 않는다.
+    # 최근 DUP_WINDOW_DAYS일 안에 보낸 기사, 그리고 이번 메일에 먼저 실린 기사와 비교한다.
+    sent_keys = _sent_log.prune_keys(_sent_log.load_keys(_sent_log.keys_path_for(sent_log_path)))
+    new_news, dup_news = drop_already_mailed_news(new_news, sent_keys, today)
+    for it, other in dup_news:
+        print(f"[notify_mail] 이미 보낸 기사와 같은 기사라 메일에서 제외: {it.get('title')!r} "
+              f"(id {it.get('id')} ≈ {other.get('date', '이번 메일')} {other.get('title')!r})")
+
     if not new_official and not new_news and not forced:
         # 남은 후보는 발행일 지난 언론뿐 — 앞으로도 실릴 일이 없으니 보류분을 비운다.
         ops_state["mail_pending"] = {}
@@ -826,6 +856,9 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
     if sent_now:
         _sent_log.record(sent_log, sent_now, _now_kst_date_iso())
         _sent_log.save(sent_log, sent_log_path)
+        # 2026-12-09: 실제로 실린 언론 기사의 (등록도메인, 제목)도 남긴다 — 다음 실행의 중복 비교용.
+        _sent_log.record_keys(sent_keys, new_news, _now_kst_date_iso())
+        _sent_log.save_keys(sent_keys, _sent_log.keys_path_for(sent_log_path))
         # 2026-12-03: 하루 한 통 — 오늘 보냈다고 남기고 보류분을 비운다(상한으로 잘린 건 위 원칙대로 안 넘긴다).
         ops_state["last_mail_date"] = today.isoformat()
     ops_state["mail_pending"] = {}
