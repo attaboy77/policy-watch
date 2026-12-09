@@ -36,7 +36,7 @@ from .._utils import (classify, doc_type_of, extract_effective_date, extract_tit
                       final_score, pass_tax_filter, recency_score, has_fiscal_year_override)
 
 FSS_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-          "Chrome/124.0.0.0 Safari/537.36 (contact: alchem1024@gmail.com, project: policy-watch)")
+          "Chrome/124.0.0.0 Safari/537.36 (+https://github.com/attaboy77/policy-watch)")
 FSS_BASE = "https://www.fss.or.kr"
 B1_URL = f"{FSS_BASE}/fss/main/contents.do?menuNo=201174"
 B2_LIST_URL = f"{FSS_BASE}/fss/bbs/B0000155/list.do?menuNo=201177"

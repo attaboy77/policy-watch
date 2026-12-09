@@ -12,7 +12,7 @@ from urllib.parse import quote_plus
 
 import requests
 
-USER_AGENT = "PolicyWatchBot/1.0 (+https://github.com/; contact: alchem1024@gmail.com)"
+USER_AGENT = "PolicyWatchBot/1.0 (+https://github.com/attaboy77/policy-watch)"
 DEFAULT_TIMEOUT = 15
 DEFAULT_RETRIES = 3
 DEFAULT_HEADERS = {"User-Agent": USER_AGENT}

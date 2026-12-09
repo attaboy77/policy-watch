@@ -46,7 +46,7 @@
 - **⚠️ FSS User-Agent 차단 — 해결(결정 완료)**: `fss.or.kr`은 UA 문자열에 "Bot"/"PolicyWatchBot"이 포함되면 **TCP 응답 자체가 없음(curl exit 28, timeout)**. 순수 브라우저 UA는 즉시 302 정상 응답. 여러 변형을 테스트한 결과 WAF가 UA 문자열의 특정 패턴(대략 "Bot"이라는 단어)만 걸러내는 것으로 판단됨 — 일반적인 비-브라우저성 자체를 막는 게 아님(`curl/8.0`도 차단되지만 "bot"이 없는 다른 커스텀 UA는 통과 가능성 있음, 실제로는 브라우저 UA에 연락처만 덧붙인 형태로 검증).
   → **결정(사용자 확인 완료)**: robots.txt를 먼저 확인(아래) → 대상 경로가 비허용 목록에 없음을 확인한 뒤에만 **`fss.or.kr` 도메인 한정**으로 다음 UA를 사용한다. 신원을 숨기지 않도록 연락처를 그대로 남긴다:
   ```
-  Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 (contact: alchem1024@gmail.com, project: policy-watch)
+  Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 (+https://github.com/attaboy77/policy-watch)
   ```
   이 UA로 302(홈)·200(B1 정적 페이지)·200(B2 게시판, 실제 행 7건 확인) 모두 재검증했다. **요청 간격은 2초 이상**(SPEC 기본값 0.5~1초보다 보수적으로) 유지한다. `_http.py`에 도메인별 UA/간격 오버라이드를 추가할 것(Phase 3B 구현 항목).
   robots.txt는 `User-agent: Yeti`(네이버 봇) 그룹만 존재하고 일반(`*`) 규칙이 없으며, 어느 해석으로도 우리 대상 경로(`/fss/bbs/B0000155/...`, `/fss/main/contents.do`)는 비허용 목록(`/bos/`, `/upload/`, `/fss/cvpl/stepNotice/`, `/fss/cvpl/extincNotice/`)에 해당하지 않아 진행해도 된다.
