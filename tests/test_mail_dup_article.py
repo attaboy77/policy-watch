@@ -141,6 +141,14 @@ class TestRunIntegration:
         monkeypatch.setattr(nm, "send_via_gmail", lambda *a, **k: calls.append(a))
         now = datetime(2026, 12, 9, 9, 0, tzinfo=nm._KST)
         monkeypatch.setattr(nm, "_now_kst", lambda: now)
+
+        # 12-08 발송 재현이라 날짜를 고정한다. 90일 정리(_sent_log.prune·prune_keys)가 읽는 date.today()도
+        # 같은 날로 맞춘다 — 안 그러면 실제 날짜로 2027-03 이후 12-08 발송분이 정리돼 깨진다.
+        class _Fixed(date):
+            @classmethod
+            def today(cls):
+                return now.date()
+        monkeypatch.setattr(sl, "date", _Fixed)
         for k, v in {"SENT_LOG_PATH": "sent_log.json", "OPS_STATE_PATH": "ops_state.json",
                      "SOURCE_HEALTH_PATH": "source_health.json", "CURRENT_DATA_JSON": "cur.json",
                      "PREV_DATA_JSON": "prev.json"}.items():

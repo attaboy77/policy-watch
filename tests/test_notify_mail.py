@@ -717,7 +717,10 @@ class TestRunGating:
         monkeypatch.setenv("PREV_DATA_JSON", str(prev))
         sent_log_path = tmp_path / "sent_log.json"
         monkeypatch.setenv("SENT_LOG_PATH", str(sent_log_path))
-        sent_log_path.write_text(json.dumps({"a": "2026-09-09"}), encoding="utf-8")
+        # 2026-12-09: 고정 날짜("2026-09-09")는 90일 정리(RETENTION_DAYS)로 지워져 12-09부터 깨졌다.
+        # 이 테스트는 실제 시계로 돈다 — 보관 기한 안쪽인 "오늘 30일 전"으로 둔다(검증 내용은 같다).
+        sent_long_ago = (date.today() - timedelta(days=30)).isoformat()
+        sent_log_path.write_text(json.dumps({"a": sent_long_ago}), encoding="utf-8")
         nm._run()
         # 신규 항목 메일은 없다(이력이 오래돼 관리자 조용함 알림만 나갈 수 있음).
         assert [c for c in calls if not c[0][0].startswith(nm.OPS_SUBJECT_PREFIX)] == []

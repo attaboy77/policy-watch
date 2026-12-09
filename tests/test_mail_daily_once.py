@@ -14,6 +14,17 @@ import pytest
 from sources import notify_mail as nm
 
 
+def _fixed_date(day):
+    """`date.today()`만 `day`를 돌려주는 date 대용(나머지 동작은 date 그대로)."""
+    from datetime import date
+
+    class _Fixed(date):
+        @classmethod
+        def today(cls):
+            return day
+    return _Fixed
+
+
 def _item(i, **kw):
     base = {"id": i, "category": "kifrs", "title": f"제목 {i}", "summary": ["요약"], "impact": "영향",
             "published_at": "2026-11-01", "source": {"type": "official"},
@@ -41,6 +52,10 @@ class Harness:
         h, m = map(int, hhmm.split(":"))
         now = (self.day + timedelta(days=day_offset)).replace(hour=h, minute=m)
         self.mp.setattr(nm, "_now_kst", lambda: now)
+        # 2026-12-09: sent_log·sent_keys 90일 정리(_sent_log.prune)는 date.today()를 읽는다. 이 하네스는 12월 초
+        # 날짜를 고정해 재현하므로 그 "오늘"도 같은 날로 맞춘다 — 안 그러면 실제 날짜가 90일 넘게 지난 뒤
+        # 고정 발송일이 정리돼 테스트가 깨진다(시계를 앞으로 돌려 확인: +85일부터 실패).
+        self.mp.setattr(nm._sent_log, "date", _fixed_date(now.date()))
         # 언론 발행일 필터는 실제 오늘 날짜를 쓰므로, 이 테스트에선 공식 항목만 쓴다.
         meta = {"generated_at": now.isoformat(), "sources_failed": failed or []}
         (self.tmp / "prev.json").write_text(json.dumps({"items": self.items, "meta": {}}), encoding="utf-8")
