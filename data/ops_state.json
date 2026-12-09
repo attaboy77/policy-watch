@@ -55,7 +55,8 @@
     "2026-12-08T21:21:23+09:00",
     "2026-12-09T02:12:52+09:00",
     "2026-12-09T14:31:03+09:00",
-    "2026-12-09T15:09:42+09:00"
+    "2026-12-09T15:09:42+09:00",
+    "2026-12-09T16:28:00+09:00"
   ],
   "mail_pending": {
     "3effb9f119387ea7": {
@@ -69,7 +70,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-26",
-        "collected_at": "2026-12-09T15:08:51+09:00",
+        "collected_at": "2026-12-09T16:27:07+09:00",
         "effective_date": null,
         "source": {
           "name": "ilyoweekly.co.kr",
@@ -105,6 +106,57 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-11-26"
+      }
+    },
+    "c80875b402937ab8": {
+      "held_on": "2026-12-09",
+      "item": {
+        "id": "c80875b402937ab8",
+        "category": "kifrs",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "영업이익 새 판 짠다…K-IFRS 1118호 시행 석 달 앞으로 - 조세일보",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-10-13",
+        "collected_at": "2026-12-09T16:27:07+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "조세일보",
+          "domain": "https://m.joseilbo.com",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 20,
+        "final_score": 50.0,
+        "matched_keywords": [
+          "K-IFRS"
+        ],
+        "urls": {
+          "news": "https://m.joseilbo.com/news/view.htm?newsid=577234",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "조세일보",
+          "biz.chosun.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-10-14"
       }
     }
   },
