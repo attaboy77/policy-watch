@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-09T10:21:51+09:00",
     "2026-11-10T12:57:41+09:00",
     "2026-11-11T10:39:27+09:00",
     "2026-11-12T11:39:58+09:00",
@@ -54,170 +53,15 @@
     "2026-12-08T02:33:57+09:00",
     "2026-12-08T16:19:45+09:00",
     "2026-12-08T21:21:23+09:00",
-    "2026-12-09T02:12:52+09:00"
+    "2026-12-09T02:12:52+09:00",
+    "2026-12-09T14:31:03+09:00"
   ],
-  "mail_pending": {
-    "8117f639dbea1667": {
-      "held_on": "2026-12-08",
-      "item": {
-        "id": "8117f639dbea1667",
-        "category": "esg",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "ESG 공시 의무화법 국회 첫 문턱 넘어…인증기관 등록제 도입 - 한경매거진",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-12-08",
-        "collected_at": "2026-12-09T02:12:01+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "한국경제",
-          "domain": "https://magazine.hankyung.com",
-          "tier": 4,
-          "type": "news"
-        },
-        "trust_score": 50,
-        "keyword_score": 30,
-        "final_score": 51.5,
-        "matched_keywords": [
-          "ESG 공시",
-          "의무화"
-        ],
-        "urls": {
-          "news": "https://magazine.hankyung.com/business/article/202612086730b",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 2,
-        "duplicate_sources": [
-          "한국경제",
-          "한국경제",
-          "한국경제"
-        ],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-12-08"
-      }
-    },
-    "cd334b1ab6690f15": {
-      "held_on": "2026-12-08",
-      "item": {
-        "id": "cd334b1ab6690f15",
-        "category": "tax",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "정의선 회장 \"세액공제 도입, 국회·정부 지원에 감사\"",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-12-08",
-        "collected_at": "2026-12-09T02:12:27+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "biz.sbs.co.kr",
-          "domain": "https://biz.sbs.co.kr/article_hub/20000351555?division=NAVER",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 32.0,
-        "matched_keywords": [
-          "세액공제"
-        ],
-        "urls": {
-          "news": "https://biz.sbs.co.kr/article_hub/20000351555?division=NAVER",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 3,
-        "duplicate_sources": [
-          "biz.sbs.co.kr",
-          "yna.co.kr",
-          "nocutnews.co.kr",
-          "news.mtn.co.kr"
-        ],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-12-08"
-      }
-    },
-    "473b721b9a2f30ac": {
-      "held_on": "2026-12-08",
-      "item": {
-        "id": "473b721b9a2f30ac",
-        "category": "esg",
-        "doc_type": "공개초안",
-        "stage": "의견수렴",
-        "title": "ESG 공시 의무화를 위한 자본시장법 개정안 발의 - 법률신문",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-09-28",
-        "collected_at": "2026-12-08T21:20:34+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "lawtimes.co.kr",
-          "domain": "https://www.lawtimes.co.kr",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 30,
-        "final_score": 20.0,
-        "matched_keywords": [
-          "ESG 공시",
-          "의무화"
-        ],
-        "urls": {
-          "news": "https://www.lawtimes.co.kr/news/articleView.html?idxno=226944",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-11-26"
-      }
-    }
-  },
+  "mail_pending": {},
   "ops_alert_sent": {
     "date": "2026-12-06",
     "keys": [
       "k-icfr.org(내부회계 모범규준) 수집 실패로 전일 데이터 사용"
     ]
   },
-  "last_mail_date": "2026-12-08"
+  "last_mail_date": "2026-12-09"
 }
