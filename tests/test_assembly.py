@@ -1,0 +1,198 @@
+# -*- coding: utf-8 -*-
+"""sources/assembly.py 단위 테스트 (네트워크 모킹, 실제 요청 없음)."""
+import json
+
+import pytest
+import requests
+import yaml
+
+from sources import assembly as asm
+
+FAKE_KEY = "TESTKEY-should-never-appear"
+
+
+class _FakeResp:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def json(self):
+        return self._payload
+
+
+def _allbill(row: dict) -> dict:
+    return {"ALLBILL": [{"head": [{"list_total_count": 1},
+                                  {"RESULT": {"CODE": "INFO-000", "MESSAGE": "정상 처리되었습니다."}}]},
+                        {"row": [row]}]}
+
+
+ROW_PASSED = {
+    "BILL_NO": "2223415", "BILL_NM": "법인세법 일부개정법률안(대안)", "PPSR_NM": "재정경제기획위원장",
+    "PPSL_DT": "2026-12-01", "JRCMIT_NM": "재정경제기획위원회", "JRCMIT_PROC_DT": "2026-11-30",
+    "JRCMIT_PROC_RSLT": "대안가결", "LAW_PROC_DT": None, "LAW_PROC_RSLT": None,
+    "RGS_RSLN_DT": "2026-12-02", "RGS_CONF_RSLT": "원안가결", "GVRN_TRSF_DT": None,
+    "PROM_LAW_NM": None, "PROM_DT": None, "PROM_NO": None, "RGS_CONF_NM": " ", "LINK_URL": "https://x",
+}
+
+
+@pytest.fixture(autouse=True)
+def _no_wait(monkeypatch):
+    monkeypatch.setattr(asm, "_last_request_at", None)
+    monkeypatch.setattr(asm.time, "sleep", lambda s: None)
+
+
+@pytest.fixture
+def calls(monkeypatch):
+    seen = []
+
+    def fake_get_govt(url, *, params=None, **kw):
+        seen.append(dict(params or {}))
+        return _FakeResp(_allbill({**ROW_PASSED, "BILL_NO": params["BILL_NO"]}))
+    monkeypatch.setattr(asm._http, "get_govt", fake_get_govt)
+    return seen
+
+
+@pytest.fixture
+def watch(tmp_path):
+    p = tmp_path / "w.yml"
+    p.write_text(yaml.safe_dump({"bills": [{"bill_no": "2223415", "category": "tax"},
+                                           {"bill_no": 2223411, "category": "tax"}]}, allow_unicode=True),
+                 encoding="utf-8")
+    return str(p)
+
+
+@pytest.fixture
+def data_json(tmp_path):
+    p = tmp_path / "data.json"
+    p.write_text(json.dumps({"items": [
+        {"law_meta": {"law_name": "법인세법", "promulgation_date": "2025-12-23"}},
+        {"law_meta": None},
+    ]}, ensure_ascii=False), encoding="utf-8")
+    return str(p)
+
+
+# ── 키 처리 ────────────────────────────────────────────────────────────
+
+def test_skips_without_key(monkeypatch, calls, watch, capsys):
+    monkeypatch.delenv(asm.KEY_ENV, raising=False)
+    out = asm.run(watch_path=watch)
+    assert out["mode"] == "skipped" and out["results"] == []
+    assert calls == []
+    assert "건너뜀" in capsys.readouterr().out
+
+
+def test_sample_mode_sends_no_key(monkeypatch, calls, watch, data_json):
+    monkeypatch.delenv(asm.KEY_ENV, raising=False)
+    out = asm.run(allow_sample=True, watch_path=watch, data_path=data_json)
+    assert len(out["results"]) == 2
+    assert all("KEY" not in c for c in calls)
+
+
+def test_key_is_sent_but_never_printed(monkeypatch, calls, watch, data_json, capsys):
+    monkeypatch.setenv(asm.KEY_ENV, FAKE_KEY)
+    out = asm.run(watch_path=watch, data_path=data_json)
+    assert all(c["KEY"] == FAKE_KEY for c in calls)
+    assert [c["BILL_NO"] for c in calls] == ["2223415", "2223411"]  # 숫자로 적어도 문자열로
+    md = asm.render_markdown(out)
+    printed = capsys.readouterr().out
+    assert FAKE_KEY not in printed and FAKE_KEY not in md
+
+
+def test_http_error_message_does_not_leak_key(monkeypatch, capsys):
+    def boom(url, *, params=None, **kw):
+        resp = requests.Response()
+        resp.status_code = 500
+        raise requests.HTTPError(f"500 Server Error for url: {url}?KEY={params['KEY']}", response=resp)
+    monkeypatch.setattr(asm._http, "get_govt", boom)
+    r = asm.fetch_bill("2223415", FAKE_KEY)
+    assert r == {"ok": False, "record": None, "total": None, "error": "HTTP 500"}
+    assert FAKE_KEY not in capsys.readouterr().out
+
+
+def test_connection_error_reports_type_only(monkeypatch):
+    def boom(url, *, params=None, **kw):
+        raise requests.ConnectionError(f"failed {url}?KEY={params['KEY']}")
+    monkeypatch.setattr(asm._http, "get_govt", boom)
+    assert asm.fetch_bill("1", FAKE_KEY)["error"] == "ConnectionError"
+
+
+# ── 응답 해석 ──────────────────────────────────────────────────────────
+
+def test_api_error_body(monkeypatch):
+    monkeypatch.setattr(asm._http, "get_govt", lambda url, **kw: _FakeResp(
+        {"RESULT": {"CODE": "ERROR-290", "MESSAGE": "인증키가 유효하지 않습니다."}}))
+    r = asm.fetch_bill("2223415", FAKE_KEY)
+    assert not r["ok"] and r["error"].startswith("ERROR-290")
+
+
+def test_row_for_other_bill_is_not_used(monkeypatch):
+    monkeypatch.setattr(asm._http, "get_govt", lambda url, **kw: _FakeResp(_allbill(ROW_PASSED)))
+    r = asm.fetch_bill("9999999", None)
+    assert not r["ok"] and r["error"] == "해당 의안번호 행 없음"
+
+
+def test_blank_values_stay_blank():
+    rec = asm.parse_row({"BILL_NM": "x", "RGS_CONF_NM": " ", "PROM_DT": "", "PROM_NO": None})
+    assert rec["promulgation_date"] is None and rec["promulgation_no"] is None
+    assert "RGS_CONF_NM" not in rec and set(rec) == set(asm.FIELDS.values())
+
+
+@pytest.mark.parametrize("rec,stage", [
+    ({"promulgation_date": "2026-12-20", "plenary_date": "2026-12-02"}, "공포"),
+    ({"gov_transfer_date": "2026-12-10", "plenary_date": "2026-12-02"}, "정부이송"),
+    ({"plenary_date": "2026-12-02", "plenary_result": "원안가결"}, "본회의 의결(원안가결)"),
+    ({"judiciary_proc_date": "2026-12-08", "judiciary_proc_result": None}, "법사위 처리(결과 빈값)"),
+    ({"committee_proc_date": "2026-11-30", "committee_proc_result": "대안가결"}, "소관위 처리(대안가결)"),
+    ({"proposed_at": "2026-03-30"}, "소관위 단계(처리일 없음)"),
+    ({}, "알 수 없음"),
+])
+def test_current_stage(rec, stage):
+    assert asm.current_stage(rec) == stage
+
+
+# ── law_api 대조 ───────────────────────────────────────────────────────
+
+def test_law_api_overlap(data_json):
+    idx = asm.law_api_index(data_json)
+    assert idx == {"법인세법": ["2025-12-23"]}
+    base = {"bill_name": "법인세법 일부개정법률안(대안)"}
+    assert asm.law_api_overlap(base, idx) == "공포 전. law_api는 법인세법 이전 판만 보유(공포일 2025-12-23)"
+    same = {**base, "promulgated_law_name": "법인세법", "promulgation_date": "2025-12-23"}
+    assert asm.law_api_overlap(same, idx).startswith("겹침")
+    newer = {**base, "promulgated_law_name": "법인세법", "promulgation_date": "2026-12-23"}
+    assert "공포분 없음" in asm.law_api_overlap(newer, idx)
+    other = {"bill_name": "자본시장과 금융투자업에 관한 법률 일부개정법률안"}
+    assert asm.law_api_overlap(other, idx) == "law_api 항목 없음(자본시장과 금융투자업에 관한 법률)"
+
+
+def test_law_api_index_missing_file(tmp_path):
+    assert asm.law_api_index(str(tmp_path / "none.json")) == {}
+
+
+# ── 간격 ───────────────────────────────────────────────────────────────
+
+def test_throttle_waits_at_least_min_interval(monkeypatch):
+    waits = []
+    t = iter([100.0, 100.5, 100.5, 103.0, 103.0])
+    monkeypatch.setattr(asm.time, "monotonic", lambda: next(t))
+    monkeypatch.setattr(asm.time, "sleep", waits.append)
+    asm._throttle()           # 첫 요청: 기다리지 않음
+    asm._throttle()           # 0.5초 뒤: 1.5초 더 기다림
+    asm._throttle()           # 2.5초 뒤: 기다리지 않음
+    assert waits == [pytest.approx(1.5)]
+
+
+# ── 실제 관심 의안 파일 ────────────────────────────────────────────────
+
+def test_real_watchlist_file():
+    bills = asm.load_watchlist()
+    nos = [b["bill_no"] for b in bills]
+    assert nos == ["2217852", "2218192", "2220426", "2223415", "2223411", "2223414", "2223419"]
+    assert {b["category"] for b in bills} <= {"kifrs", "tax", "esg", "icfr"}
+    assert all(b.get("why") for b in bills)
+
+
+def test_pipeline_does_not_import_assembly():
+    """1단계: 수집 파이프라인에 연결하지 않는다."""
+    import pathlib
+    for f in ["sources/main.py", "sources/notify_mail.py"]:
+        assert "assembly" not in pathlib.Path(f).read_text(encoding="utf-8")
