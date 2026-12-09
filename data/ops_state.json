@@ -57,7 +57,8 @@
     "2026-12-09T14:31:03+09:00",
     "2026-12-09T15:09:42+09:00",
     "2026-12-09T16:28:00+09:00",
-    "2026-12-09T22:32:47+09:00"
+    "2026-12-09T22:32:47+09:00",
+    "2026-12-10T04:28:33+09:00"
   ],
   "mail_pending": {
     "3effb9f119387ea7": {
@@ -71,7 +72,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-26",
-        "collected_at": "2026-12-09T22:32:00+09:00",
+        "collected_at": "2026-12-10T04:27:44+09:00",
         "effective_date": null,
         "source": {
           "name": "ilyoweekly.co.kr",
@@ -171,7 +172,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-13",
-        "collected_at": "2026-12-09T22:32:00+09:00",
+        "collected_at": "2026-12-10T04:27:44+09:00",
         "effective_date": null,
         "source": {
           "name": "biz.chosun.com",
