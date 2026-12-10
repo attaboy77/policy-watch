@@ -59,9 +59,59 @@
     "2026-12-09T22:32:47+09:00",
     "2026-12-10T04:28:33+09:00",
     "2026-12-10T16:51:12+09:00",
-    "2026-12-10T16:55:36+09:00"
+    "2026-12-10T16:55:36+09:00",
+    "2026-12-10T19:00:19+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "e1dfdd4d70e99888": {
+      "held_on": "2026-12-10",
+      "item": {
+        "id": "e1dfdd4d70e99888",
+        "category": "kifrs",
+        "doc_type": "감사·검토기준",
+        "stage": "확정",
+        "title": "증선위, 회계처리 위반한 5개사 및 관련 감사인 제재 의결 - 서남투데이",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-10",
+        "collected_at": "2026-12-10T18:59:30+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "seonamtoday.com",
+          "domain": "http://seonamtoday.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 32.0,
+        "matched_keywords": [
+          "회계처리"
+        ],
+        "urls": {
+          "news": "http://seonamtoday.com/news/view.php?idx=57043",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-10"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-06",
     "keys": [
