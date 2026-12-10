@@ -61,7 +61,8 @@
     "2026-12-10T16:51:12+09:00",
     "2026-12-10T16:55:36+09:00",
     "2026-12-10T19:00:19+09:00",
-    "2026-12-11T00:58:57+09:00"
+    "2026-12-11T00:58:57+09:00",
+    "2026-12-11T06:22:39+09:00"
   ],
   "mail_pending": {
     "e1dfdd4d70e99888": {
@@ -75,7 +76,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-10",
-        "collected_at": "2026-12-11T00:58:11+09:00",
+        "collected_at": "2026-12-11T06:21:52+09:00",
         "effective_date": null,
         "source": {
           "name": "seonamtoday.com",
@@ -110,6 +111,63 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-10"
+      }
+    },
+    "8117f639dbea1667": {
+      "held_on": "2026-12-11",
+      "item": {
+        "id": "8117f639dbea1667",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화법 국회 첫 문턱 넘어…인증기관 등록제 도입 - 한경매거진",
+        "summary": [
+          "ESG 공시 의무화 자본시장법 개정안이 정무위 소위 의결. 전체회의·법사위·본회의 남음",
+          "2027 회계연도 ESG 정보를 2028년 3월 사업보고서에 기재. 인증은 2030년 10조·2031년 5조"
+        ],
+        "impact": "확정 시 모회사가 1차 대상이면 2027 회계연도분부터 당사가 연결 공시용 ESG 데이터를 제공해야 함",
+        "published_at": "2026-12-08",
+        "collected_at": "2026-12-11T06:21:52+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "한국경제",
+          "domain": "https://magazine.hankyung.com",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 30,
+        "final_score": 49.7,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://magazine.hankyung.com/business/article/202612086730b",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 3,
+        "duplicate_sources": [
+          "한국경제",
+          "한국경제",
+          "한국경제",
+          "sdgnews.net"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": true,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-08"
       }
     }
   },
