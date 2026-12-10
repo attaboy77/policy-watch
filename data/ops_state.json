@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-10T12:57:41+09:00",
     "2026-11-11T10:39:27+09:00",
     "2026-11-12T11:39:58+09:00",
     "2026-11-13T11:20:58+09:00",
@@ -58,163 +57,15 @@
     "2026-12-09T15:09:42+09:00",
     "2026-12-09T16:28:00+09:00",
     "2026-12-09T22:32:47+09:00",
-    "2026-12-10T04:28:33+09:00"
+    "2026-12-10T04:28:33+09:00",
+    "2026-12-10T16:51:12+09:00"
   ],
-  "mail_pending": {
-    "3effb9f119387ea7": {
-      "held_on": "2026-12-09",
-      "item": {
-        "id": "3effb9f119387ea7",
-        "category": "esg",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "ESG 공시 의무화 앞당긴다…2028년부터 자산 10조 원 이상 코스피 상장사 대상 - 일요주간",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-10-26",
-        "collected_at": "2026-12-10T04:27:44+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "ilyoweekly.co.kr",
-          "domain": "https://ilyoweekly.co.kr",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 30,
-        "final_score": 20.0,
-        "matched_keywords": [
-          "ESG 공시",
-          "의무화"
-        ],
-        "urls": {
-          "news": "https://ilyoweekly.co.kr/news/newsview.php?ncode=1065573287539618",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-11-26"
-      }
-    },
-    "c80875b402937ab8": {
-      "held_on": "2026-12-09",
-      "item": {
-        "id": "c80875b402937ab8",
-        "category": "kifrs",
-        "doc_type": "보도자료",
-        "stage": "참고",
-        "title": "영업이익 새 판 짠다…K-IFRS 1118호 시행 석 달 앞으로 - 조세일보",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-10-13",
-        "collected_at": "2026-12-09T16:27:07+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "조세일보",
-          "domain": "https://m.joseilbo.com",
-          "tier": 2,
-          "type": "news"
-        },
-        "trust_score": 80,
-        "keyword_score": 20,
-        "final_score": 50.0,
-        "matched_keywords": [
-          "K-IFRS"
-        ],
-        "urls": {
-          "news": "https://m.joseilbo.com/news/view.htm?newsid=577234",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 1,
-        "duplicate_sources": [
-          "조세일보",
-          "biz.chosun.com"
-        ],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-10-14"
-      }
-    },
-    "64ab8c34f0f39b26": {
-      "held_on": "2026-12-09",
-      "item": {
-        "id": "64ab8c34f0f39b26",
-        "category": "kifrs",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "내년부터 K-IFRS 1118호 도입…금감원, 기업에 사전준비 주문 - Chosunbiz",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-10-13",
-        "collected_at": "2026-12-10T04:27:44+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "biz.chosun.com",
-          "domain": "https://biz.chosun.com",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 17.0,
-        "matched_keywords": [
-          "K-IFRS"
-        ],
-        "urls": {
-          "news": "https://biz.chosun.com/stock/stock_general/2026/10/13/KHZI7Q2GX5DNRI7IM7C5SY3SRY/",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-10-15"
-      }
-    }
-  },
+  "mail_pending": {},
   "ops_alert_sent": {
     "date": "2026-12-06",
     "keys": [
       "k-icfr.org(내부회계 모범규준) 수집 실패로 전일 데이터 사용"
     ]
   },
-  "last_mail_date": "2026-12-09"
+  "last_mail_date": "2026-12-10"
 }
