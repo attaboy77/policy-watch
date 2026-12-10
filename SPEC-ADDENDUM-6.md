@@ -346,10 +346,11 @@ default_window_days:
 
 ```yaml
 schedules:
-  - id: sch_icfr_consol_2027
+  # 2026-12-10 수정: 2027-01-01 → 2029-01-01(자산 5천억~2조 기준, 그 밖 상장사 2030년). 출처: 금감원 보도자료 「내부회계관리제도 관련 법규 적용에 유의하세요」(2026-12-01)
+  - id: sch_icfr_consol_2029
     category: icfr
     title: 연결 내부회계관리제도 감사 의무 적용 확대
-    effective_date: 2027-01-01
+    effective_date: 2029-01-01
     importance: high
     description: 해당 자산규모 구간 상장사는 연결 기준 내부회계관리제도 외부감사 대상이 된다.
     source_name: 금융위원회

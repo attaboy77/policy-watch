@@ -7,10 +7,12 @@
 # STATUS: Phase 0 스캐폴딩 placeholder — 항목 스키마는 Phase 4(schedules.py)에서 확정.
 # 예시 형태(잠정, SPEC.md §4 schedules 스키마를 따름):
 #
-# - id: sch_2027_icfr_consol
+# (2026-12-10 수정: 아래 예시 일정 2027-01-01 → 2029-01-01, 그 밖 상장사는 2030년.
+#  출처: 금감원 보도자료 「내부회계관리제도 관련 법규 적용에 유의하세요」(2026-12-01))
+# - id: sch_2029_icfr_consol
 #   category: icfr
 #   title: 연결 내부회계관리제도 감사 의무 적용 (자산 5천억~2조)
-#   effective_date: 2027-01-01
+#   effective_date: 2029-01-01
 #   importance: high
 #   description: 해당 규모 상장사는 연결 기준 내부회계관리제도에 대한 외부감사를 받아야 한다.
 #   source:
