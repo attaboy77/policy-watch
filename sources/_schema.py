@@ -23,6 +23,9 @@ DOC_TYPES = [
     "제·개정", "공개초안", "검토의견", "적용지침", "모범규준", "질의회신", "FAQ",
     "예시서식", "감사·검토기준", "해설·교육자료", "로드맵·일정", "보도자료",
     "결정례·판례", "기사", "논의자료", "해외기준", "자발적용",
+    # 2026-12-11: 국회 관심 의안 카드(sources/assembly.py). 법령 제·개정(확정)과 구분한다 —
+    # 본회의 통과·공포 전후의 국회 단계라 stage는 compute_stage() 기본값("참고").
+    "의안",
 ]
 # SPEC-ADDENDUM-2.md §2-2 stage. data.json에는 "확정"까지만 저장(시행예정/시행중은 프론트 계산)
 STAGES = ["의견수렴", "확정", "참고"]
@@ -138,6 +141,19 @@ _ITEM_SCHEMA = {
         "hidden_reason": {"enum": ["static", "foreign", "meeting", None]},
         # 2026-10-29: 처음 수집일(data/first_seen.json). 최근 정책동향이 공식 자료에 쓴다.
         "first_seen_at": {"type": ["string", "null"]},
+        # 2026-12-11: 국회 관심 의안 카드에만 있다(sources/assembly.build_card). 다른 항목엔 키 자체가 없다.
+        "bill": {
+            "type": "object",
+            "required": ["bill_no", "milestone", "stage", "closed", "mail"],
+            "properties": {
+                "bill_no": {"type": "string"},
+                "milestone": {"enum": ["progress", "plenary", "promulgated"]},
+                "stage": {"type": "string"},
+                "last_change": {"type": ["string", "null"]},
+                "closed": {"type": "boolean"},
+                "mail": {"type": "boolean"},
+            },
+        },
     },
 }
 

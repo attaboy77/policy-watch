@@ -35,7 +35,7 @@ from .schedules import build_schedules
 
 from . import google_news, naver_news
 from .official import kasb, fss, moef, nts, fsc, lawmaking
-from . import policy_briefing, law_api
+from . import policy_briefing, law_api, assembly
 
 _KST = timezone(timedelta(hours=9))
 DATA_JSON_PATH = "site/data.json"
@@ -57,21 +57,27 @@ SOURCE_TIMEOUT_SECONDS = 60
 # 올리기보다 요청을 줄이는 쪽"이 원칙이었지만 이번엔 원인 파악 전 응급 조치).
 # 다른 소스는 기존 60초 그대로 — law_api.py의 요청당 로그(`_timed_get_govt`)로
 # 실측 데이터가 모이면 원인 확인 후 이 예외를 다시 없애거나 구조적으로 고칠 것.
-SOURCE_TIMEOUT_OVERRIDES = {"law_api": 120}
+SOURCE_TIMEOUT_OVERRIDES = {"law_api": 120,
+                            # 2026-12-11: 국회 의안 — 의안당 2초 간격 + 직접 접속 실패 시 프록시 전환(최대 ~20초)
+                            "assembly": 120}
 
 # 2026-10-01: 관련 항목이 없는 날 0건이 정상인 소스. 이 소스들은 목록 전체를 받아
 # 우리 카테고리·세목에 걸리는 것만 남기므로(moef/fsc/policy_briefing) 또는 검색 결과가
 # 원래 드물어서(lawmaking) 0건이 흔하다 — 9/9엔 이 0건을 "프록시 경유 시 0건"으로
 # 오진해 moef/fsc/policy_briefing을 꺼뒀었다. 대신 각 어댑터가 "목록 행을 하나도 못
 # 읽음/전 페이지 실패"를 스스로 예외로 올려 진짜 실패와 구분한다.
-ALLOW_EMPTY_SOURCES = {"moef", "fsc", "policy_briefing", "lawmaking"}
+ALLOW_EMPTY_SOURCES = {"moef", "fsc", "policy_briefing", "lawmaking",
+                       # 2026-12-11: 관심 의안이 전부 닫혔거나 목록이 비면 0건이 정상 — 낡은 목록은
+                       # notify_mail이 [점검]으로 따로 알린다(assembly.watch_status_lines).
+                       "assembly"}
 
 # 2026-10-14: 하위 수집을 여러 개 가진 소스의 부분 키. 어댑터가 `PartialFetch`로
 # 일부 실패를 알리면 실패한 부분만 전일 캐시로 채우고, 연속 실패 횟수는
 # "{소스}_{부분}" 키로 따로 센다(라벨은 `SOURCE_LABELS`).
 SUB_SOURCES = {"fss": ("b2", "b3", "press", "notes", "cases"),  # fss press·notes, fsc notice: 11/14
                "kasb": ("notices", "qna", "schedule"),  # kasb·fsc list: 11/13
-               "fsc": ("list", "notice")}
+               "fsc": ("list", "notice"),
+               "assembly": ("bills",)}  # 2026-12-11: 관심 의안 일부 조회 실패(어느 의안인지는 사유에)
 
 
 def _fetch_with_timeout(fetch_fn, *, timeout: float):
@@ -105,6 +111,7 @@ OFFICIAL_SOURCES = [
     ("policy_briefing", policy_briefing.fetch),
     ("law_api", law_api.fetch),
     ("lawmaking", lawmaking.fetch),
+    ("assembly", assembly.fetch),  # 2026-12-11: 국회 관심 의안(data/bills_watch.yml)
 ]
 # (소스명, fetch_all 함수) — 카테고리별 raw item을 돌려주는 뉴스 어댑터. normalize 필요.
 NEWS_SOURCES = [
@@ -319,6 +326,12 @@ def build_data_json(items: list[dict], prior_news_urls: dict[str, str] | None = 
     items, excluded = apply_excluded_ids_filter(items)
     _record_excluded(excluded)
     _log_stage("개별 제외 목록(id) 후", items, n)
+    # 2026-12-11: 국회 관심 의안 카드는 아래 필터 체인을 타지 않는다 — 사람이 고른 의안이고,
+    # 섞어 넣으면 관련 보도 흡수 등으로 기존 소스의 처리 결과가 바뀐다. 끝에서 그대로 붙인다.
+    bill_items = [it for it in items if it.get("bill")]
+    if bill_items:
+        items = [it for it in items if not it.get("bill")]
+        print(f"  [필터] 국회 관심 의안 {len(bill_items)}건은 필터 체인 밖에서 처리")
     n = len(items)
     items, excluded = apply_applicability_gate(items)  # ADDENDUM-6 §1, 전 계층
     _record_excluded(excluded)
@@ -435,6 +448,12 @@ def build_data_json(items: list[dict], prior_news_urls: dict[str, str] | None = 
         it["summary"], it["impact"] = s["summary"], s["impact"]
         it["ai_generated"] = s["ai_generated"]  # ADDENDUM-8 §5-1: 카드에 "(AI 생성)" 라벨 표시용
         finalized.append(finalize_item(it))
+    # 2026-12-11: 국회 의안 카드 — 요약은 어댑터가 만든 진행 경과 그대로(요약 캐시·규칙 요약을 거치지 않음).
+    for it in bill_items:
+        out = finalize_item(it)
+        out["ai_generated"] = False
+        out["bill"] = it["bill"]   # ITEM_FIELDS 밖 — 의안 카드에만 붙는다(기존 항목 모양은 그대로)
+        finalized.append(out)
 
     # 2026-09-08: 위 필터를 전부 통과해 실제로 살아남은 항목만 대상으로 구글
     # 뉴스 리다이렉트 링크(news.google.com/rss/articles/...)를 실제 원문 URL로

@@ -1,25 +1,38 @@
 # -*- coding: utf-8 -*-
-"""국회 관심 의안 진행 조회 — 1단계(보고서 전용), 2026-12-09.
+"""국회 관심 의안 진행 추적 — 1단계(보고서, 2026-12-09) + 2단계(수집 파이프라인 연결, 2026-12-11).
 
 docs/SOURCE_PROBE.md 「국회 의안정보시스템 조사 (2026-12-09)」의 (나)안이다.
 `data/bills_watch.yml`에 사람이 적어 둔 의안번호를 열린국회정보 `ALLBILL` API로
-하나씩 조회해 현재 단계를 보여 준다.
+하나씩 조회한다. 규칙 요약은 docs/FILTER_RULES.md 「국회 관심 의안」.
 
-**수집 파이프라인에 연결하지 않았다**(사용자 지시). main.py·필터·메일·화면은 이
-모듈을 부르지 않는다. 결과는 `python -m sources.assembly`가 표준출력에 찍는
-마크다운 표로만 본다. site/data.json은 law_api 대조용으로 **읽기만** 한다.
+**2단계(2026-12-11 사용자 결정)** — `fetch()`가 main.OFFICIAL_SOURCES의 한 소스다.
+- 의안 하나가 카드 하나다. 카드 id는 `bill-{의안번호}-{단계}`이고 단계는 세 가지뿐이다.
+  `progress`(접수~법사위), `plenary`(본회의 의결, 정부이송 포함), `promulgated`(공포).
+  **새 항목(메일)은 plenary·promulgated 두 단계만** 생긴다. 소관위·법사위·정부이송은
+  같은 id의 카드 내용(제목·요약)만 바뀌므로 신규로 잡히지 않는다. progress 카드는
+  notify_mail이 메일 신규에서 뺀다(의안을 새로 등록한 날에도 메일이 나가지 않게).
+- 중복 방지 키 = 카드 id = 의안번호 + 단계. 기존 sent_log({id: 날짜})를 그대로 쓴다.
+  sent_keys(언론 기사 제목 비교)는 언론 전용이라 이 소스와 무관하다.
+- 공포되면 그 의안을 **닫는다**: bills_watch.yml 해당 항목에 `status: closed`·`closed_on`·
+  `record`(마지막 조회 결과)를 적고, 다음 실행부터 조회하지 않는다. 닫힌 의안의 카드는
+  `record`로 만들고, law_api 대조(법령명 + 공포일)는 매 실행 site/data.json을 읽어 새로 한다.
+- 대안과 원안 연결은 자동으로 하지 않는다. 사람이 대안 항목에 `alternative_of`를 적는다.
+- 분류는 bills_watch.yml의 category 그대로, doc_type은 "의안"(_schema.DOC_TYPES).
+- 카드는 main.build_data_json()의 필터 체인을 타지 않는다(사람이 고른 의안이고, 기존
+  소스의 처리 결과 — 관련 보도 흡수 등 — 를 바꾸지 않기 위해). 개별 제외 목록만 적용한다.
 
-- 요청: `_http.get_govt()` — `PROXY_BASE`가 있으면 프록시 경유, 없으면 직접 접속.
-  로컬에는 `PROXY_BASE`가 없으므로 로컬 실행은 직접 접속이다. 프록시 경유가 되는지는
-  Actions에서만 확인할 수 있다(로그에 매번 적는다).
-- 키: 환경변수 `ASSEMBLY_API_KEY`. 없으면 조회를 건너뛰고 로그에 남긴다
-  (naver_news가 자격 증명 없을 때 하는 방식). 로컬 확인용으로만 `--sample`을 주면
-  키 없이 표본 모드로 조회한다 — 열린국회정보는 키 없는 요청을 표본(최대 5행)으로
-  처리한다. ALLBILL은 의안번호로 1건씩 찾으므로 5행 제한이 결과에 영향이 없다.
+- 요청: **직접 접속을 먼저 시도하고, 실패하면 `PROXY_BASE` 프록시로 넘어간다**(2026-12-11
+  사용자 지시). 프록시 규약상 KEY가 든 URL이 Worker로 가므로 필요할 때만 쓴다. 한 번
+  직접 접속이 실패하면 그 실행의 나머지 요청은 프록시로 보낸다(타임아웃 반복 방지).
+  어느 경로로 성공했는지 실행마다 로그에 남긴다(`[assembly] 접속 경로 …`).
+- 키: 환경변수 `ASSEMBLY_API_KEY`. 수집(`fetch`)에서 키가 없으면 실패로 올린다(전일 캐시
+  사용 + [점검] 경고). 로컬 보고서(`python -m sources.assembly --sample`)만 키 없이 표본
+  모드로 조회할 수 있다 — 열린국회정보는 키 없는 요청을 표본(최대 5행)으로 처리하고,
+  ALLBILL은 의안번호로 1건씩 찾으므로 5행 제한이 결과에 영향이 없다.
 - **키 값은 어디에도 찍지 않는다.** requests 예외 메시지에는 쿼리스트링(KEY 포함)이
   들어간 URL이 실리므로, 예외는 종류와 HTTP 상태만 기록한다.
 - 요청 간격 2초 이상(`MIN_INTERVAL_SEC`).
-- 응답에 없는 값은 채우지 않는다. 빈 값은 None으로 두고 표에는 빈칸으로 적는다.
+- 응답에 없는 값은 채우지 않는다. 빈 값은 None으로 둔다.
 - ALLBILL에는 **소위원회 정보가 없다**(SOURCE_PROBE 1절). 소위 의결(대안반영폐기 등)은
   이 조회로는 보이지 않는다.
 """
@@ -29,17 +42,28 @@ import argparse
 import json
 import os
 import re
+import tempfile
 import time
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 
 from . import _http
+from ._source_health import PartialFetch
 
 WATCH_PATH = "data/bills_watch.yml"
 DATA_JSON_PATH = "site/data.json"
 ALLBILL_URL = "https://open.assembly.go.kr/portal/openapi/ALLBILL"
 KEY_ENV = "ASSEMBLY_API_KEY"
 MIN_INTERVAL_SEC = 2.0
+# 직접 접속 시도는 짧게 — 해외 IP에서 막히면 프록시로 빨리 넘어가야 소스 상한(main) 안에 끝난다.
+DIRECT_TIMEOUT = 10
+DIRECT_RETRIES = 2
+SOURCE_NAME = "국회 의안정보시스템"
+SOURCE_DOMAIN = "likms.assembly.go.kr"
+DOC_TYPE = "의안"
+PART = "bills"   # main.SUB_SOURCES["assembly"] — 일부 의안 조회 실패를 한 부분으로 묶는다
+_KST = timezone(timedelta(hours=9))
 
 # 응답 필드 → 보고서 필드. 이 목록에 없는 값은 꺼내지 않는다.
 FIELDS = {
@@ -126,6 +150,61 @@ def _throttle() -> None:
     _last_request_at = time.monotonic()
 
 
+# 이번 프로세스의 접속 경로: None(아직 안 정함) | "direct" | "proxy". 경로별 성공 횟수는 로그용.
+_route: str | None = None
+_route_counts: dict[str, int] = {"direct": 0, "proxy": 0}
+_direct_failure: str | None = None
+
+
+def reset_route() -> None:
+    global _route, _direct_failure
+    _route = None
+    _direct_failure = None
+    _route_counts.update(direct=0, proxy=0)
+
+
+def _exc_label(exc: Exception) -> str:
+    """키가 든 URL이 실린 예외 메시지 대신 종류(+HTTP 상태)만."""
+    if isinstance(exc, requests.HTTPError):
+        status = exc.response.status_code if exc.response is not None else "?"
+        return f"HTTP {status}"
+    return type(exc).__name__
+
+
+def _request_json(params: dict):
+    """직접 접속 먼저, 실패하면 프록시(2026-12-11). JSON으로 못 읽는 응답(차단 페이지 등)도
+    직접 접속 실패로 본다. 프록시가 없으면 직접 접속 예외를 그대로 올린다."""
+    global _route, _direct_failure
+    if _route != "proxy":
+        try:
+            body = _http.get(ALLBILL_URL, params=params, timeout=DIRECT_TIMEOUT,
+                             retries=DIRECT_RETRIES).json()
+            _route = "direct"
+            _route_counts["direct"] += 1
+            return body
+        except (requests.RequestException, ValueError) as exc:
+            if not _http.proxy_base():
+                raise
+            _direct_failure = _exc_label(exc)
+            print(f"[assembly] 직접 접속 실패({_direct_failure}) → 이번 실행은 프록시 경유로 전환")
+            _route = "proxy"
+    body = _http.get_govt(ALLBILL_URL, params=params).json()
+    _route_counts["proxy"] += 1
+    return body
+
+
+def route_summary() -> str:
+    d, p = _route_counts["direct"], _route_counts["proxy"]
+    if not d and not p:
+        return "성공한 요청 없음" + (f"(직접 접속 실패: {_direct_failure})" if _direct_failure else "")
+    parts = []
+    if d:
+        parts.append(f"직접 접속 {d}건")
+    if p:
+        parts.append(f"프록시 경유 {p}건" + (f"(직접 접속 실패: {_direct_failure})" if _direct_failure else ""))
+    return ", ".join(parts)
+
+
 def fetch_bill(bill_no: str, key: str | None) -> dict:
     """ALLBILL 1건 조회. 반환: {"ok": bool, "record": dict|None, "error": str|None, "total": int|None}.
 
@@ -137,13 +216,9 @@ def fetch_bill(bill_no: str, key: str | None) -> dict:
         params["KEY"] = key
     _throttle()
     try:
-        resp = _http.get_govt(ALLBILL_URL, params=params)
-        body = resp.json()
-    except requests.HTTPError as exc:
-        status = exc.response.status_code if exc.response is not None else "?"
-        return {"ok": False, "record": None, "total": None, "error": f"HTTP {status}"}
+        body = _request_json(params)
     except (requests.RequestException, ValueError) as exc:
-        return {"ok": False, "record": None, "total": None, "error": type(exc).__name__}
+        return {"ok": False, "record": None, "total": None, "error": _exc_label(exc)}
 
     block = body.get("ALLBILL") if isinstance(body, dict) else None
     if not block:
@@ -200,10 +275,9 @@ def law_api_overlap(rec: dict, idx: dict[str, list[str]]) -> str:
 
 def run(*, allow_sample: bool = False, watch_path: str = WATCH_PATH,
         data_path: str = DATA_JSON_PATH) -> dict:
-    """관심 의안 전부 조회. 반환: {"mode", "proxy", "results": [...]} 또는 skipped."""
-    proxy = "프록시 경유(PROXY_BASE 설정됨)" if _http.proxy_base() else \
-        "직접 접속(PROXY_BASE 미설정 — 로컬 실행. 프록시 경유 여부는 Actions에서만 확인 가능)"
-    print(f"[assembly] 접속 경로: {proxy}")
+    """관심 의안 조회 보고서(1단계 CLI). 닫힌 의안은 조회하지 않는다.
+    반환: {"mode", "proxy", "results": [...]} 또는 skipped."""
+    reset_route()
     try:
         key = api_key()
         mode = "인증키"
@@ -211,7 +285,7 @@ def run(*, allow_sample: bool = False, watch_path: str = WATCH_PATH,
         if not allow_sample:
             print(f"[assembly] 건너뜀: {exc}")
             print(f"[assembly] {KEY_ENV} 환경변수를 설정한 뒤 다시 실행하세요(로컬 확인은 --sample).")
-            return {"mode": "skipped", "proxy": proxy, "results": []}
+            return {"mode": "skipped", "proxy": "조회 안 함", "results": []}
         key = None
         mode = "표본(키 없음, --sample)"
     print(f"[assembly] 조회 모드: {mode}")
@@ -219,15 +293,272 @@ def run(*, allow_sample: bool = False, watch_path: str = WATCH_PATH,
     idx = law_api_index(data_path)
     results = []
     for b in load_watchlist(watch_path):
+        if is_closed(b):
+            rec = b.get("record") or None
+            results.append({"watch": b, "ok": bool(rec), "error": None if rec else "닫힘(기록 없음)",
+                            "total": None, "record": rec, "closed": True,
+                            "stage": "닫힘 — 법제처로 넘어감" if rec and rec.get("promulgation_date") else "닫힘",
+                            "law_api": law_api_overlap(rec, idx) if rec else ""})
+            print(f"[assembly] {b['bill_no']}: {results[-1]['stage']} (조회 안 함)")
+            continue
         r = fetch_bill(b["bill_no"], key)
         rec = r["record"]
         results.append({
             "watch": b, "ok": r["ok"], "error": r["error"], "total": r["total"], "record": rec,
+            "closed": False,
             "stage": current_stage(rec) if rec else "",
             "law_api": law_api_overlap(rec, idx) if rec else "",
         })
         print(f"[assembly] {b['bill_no']}: " + (results[-1]["stage"] if r["ok"] else f"실패 — {r['error']}"))
+    proxy = route_summary()
+    print(f"[assembly] 접속 경로: {proxy}")
     return {"mode": mode, "proxy": proxy, "results": results}
+
+
+# ── 2단계: 수집 파이프라인(2026-12-11) ────────────────────────────────────
+
+MILESTONE_PROGRESS = "progress"        # 접수~법사위 — 카드만, 메일 신규 아님
+MILESTONE_PLENARY = "plenary"          # 본회의 의결(정부이송 포함) — 메일 신규
+MILESTONE_PROMULGATED = "promulgated"  # 공포 — 메일 신규, 의안 닫힘
+MAIL_MILESTONES = (MILESTONE_PLENARY, MILESTONE_PROMULGATED)
+
+_DATE_FIELDS = ("proposed_at", "committee_proc_date", "judiciary_proc_date", "plenary_date",
+                "gov_transfer_date", "promulgation_date")
+
+
+def is_closed(watch: dict) -> bool:
+    return str(watch.get("status") or "").strip().lower() == "closed"
+
+
+def milestone_of(rec: dict) -> str:
+    if rec.get("promulgation_date"):
+        return MILESTONE_PROMULGATED
+    if rec.get("plenary_date"):
+        return MILESTONE_PLENARY
+    return MILESTONE_PROGRESS
+
+
+def bill_item_id(bill_no: str, milestone: str) -> str:
+    """중복 방지 키 = 의안번호 + 단계(2026-12-11 사용자 결정). sent_log·first_seen의 키로 그대로 쓴다."""
+    return f"bill-{bill_no}-{milestone}"
+
+
+def last_change_date(rec: dict) -> str | None:
+    """응답에 있는 단계 날짜 중 가장 늦은 것(마지막 단계 변화). 소위 경과는 API에 없어 못 본다."""
+    dates = [str(rec[f])[:10] for f in _DATE_FIELDS if rec.get(f)]
+    return max(dates) if dates else None
+
+
+def _milestone_date(rec: dict, milestone: str) -> str | None:
+    if milestone == MILESTONE_PROMULGATED:
+        return rec.get("promulgation_date")
+    if milestone == MILESTONE_PLENARY:
+        return rec.get("plenary_date")
+    return last_change_date(rec)
+
+
+def _progress_line(rec: dict) -> str:
+    steps = [("제안", rec.get("proposed_at"), None),
+             ("소관위", rec.get("committee_proc_date"), rec.get("committee_proc_result")),
+             ("법사위", rec.get("judiciary_proc_date"), rec.get("judiciary_proc_result")),
+             ("본회의", rec.get("plenary_date"), rec.get("plenary_result")),
+             ("정부이송", rec.get("gov_transfer_date"), None),
+             ("공포", rec.get("promulgation_date"),
+              f"법률 제{rec['promulgation_no']}호" if rec.get("promulgation_no") else None)]
+    done = [f"{name} {d}" + (f" {res}" if res else "") for name, d, res in steps if d]
+    return "진행: " + (" → ".join(done) if done else "단계 날짜 없음")
+
+
+def _now_kst() -> datetime:
+    return datetime.now(_KST)
+
+
+def build_card(watch: dict, rec: dict, idx: dict[str, list[str]], *, closed: bool = False,
+               now: datetime | None = None) -> dict:
+    """의안 1건 → 수집 원본 항목(main이 finalize). 카드 내용은 단계가 바뀌면 같은 id 안에서 바뀐다."""
+    from ._utils import final_score, keyword_score, matched_keywords, recency_score
+    now = now or _now_kst()
+    bill_no = watch["bill_no"]
+    category = watch.get("category")
+    milestone = milestone_of(rec)
+    name = rec.get("bill_name") or watch.get("bill_name") or f"의안 {bill_no}"
+    proposer = rec.get("proposer") or watch.get("proposer")
+    stage = current_stage(rec)
+    if milestone == MILESTONE_PLENARY and rec.get("gov_transfer_date"):
+        stage = f"본회의 의결({rec.get('plenary_result') or '결과 빈값'}) · 정부이송"
+    if milestone == MILESTONE_PROMULGATED and rec.get("promulgation_no"):
+        stage = f"공포(법률 제{rec['promulgation_no']}호)"
+    title = f"{name}" + (f" [{proposer}]" if proposer else "") + f" — {stage}"
+
+    summary = [_progress_line(rec)]
+    if milestone == MILESTONE_PROMULGATED:
+        summary.append(f"법제처로 넘어감 — 더 조회하지 않음. law_api 대조: {law_api_overlap(rec, idx)}")
+    elif milestone == MILESTONE_PROGRESS:
+        summary.append("소위원회 심사 경과는 국회 API에 없어 반영되지 않음(의안정보시스템 화면에서 확인)")
+    alt = watch.get("alternative_of")
+    if alt:
+        nos = alt if isinstance(alt, list) else [alt]
+        summary.append("원안(사람이 연결): " + "·".join(str(n) for n in nos))
+
+    published = _milestone_date(rec, milestone) or now.date().isoformat()
+    try:
+        rec_score = recency_score(date.fromisoformat(published[:10]), now.date())
+    except ValueError:
+        rec_score = 0
+    kw = keyword_score(title, category)
+    return {
+        "id": bill_item_id(bill_no, milestone),
+        "category": category,
+        "doc_type": DOC_TYPE,
+        "title": title,
+        "summary": summary[:3],
+        "impact": None,
+        "published_at": published[:10],
+        "collected_at": now.isoformat(timespec="seconds"),
+        "effective_date": None,
+        "source": {"name": SOURCE_NAME, "domain": SOURCE_DOMAIN, "tier": 1, "type": "official"},
+        "trust_score": 100,
+        "keyword_score": kw,
+        "final_score": final_score(100, kw, rec_score),
+        "matched_keywords": matched_keywords(title, category),
+        "urls": {"news": None, "official": rec.get("link")},
+        "law_meta": None,   # law_meta가 있으면 현행 기준 탭(세법)이 법령으로 읽는다 — 의안은 법령이 아니다
+        "attachments": None,
+        "layer": "L1",
+        "is_noise": False,
+        # 파이프라인·메일용 의안 정보(main이 finalize 뒤에 다시 붙인다)
+        "bill": {"bill_no": bill_no, "milestone": milestone, "stage": stage,
+                 "last_change": last_change_date(rec), "closed": closed,
+                 "mail": milestone in MAIL_MILESTONES},
+    }
+
+
+def close_in_watchlist(path: str, bill_no: str, rec: dict, today: str) -> bool:
+    """공포된 의안을 bills_watch.yml에서 닫는다 — 해당 항목 블록 끝에 status·closed_on·record 줄을 붙인다.
+    주석·순서를 지키려고 yaml을 다시 쓰지 않고 줄 단위로 고친다. record는 JSON(=YAML flow)으로 한 줄.
+    이미 닫혀 있거나 항목을 못 찾으면 False."""
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().splitlines(keepends=True)
+    head_re = re.compile(r'^(\s*)-\s+bill_no:\s*["\']?' + re.escape(bill_no) + r'["\']?\s*(#.*)?$')
+    start = next((i for i, ln in enumerate(lines) if head_re.match(ln.rstrip("\r\n"))), None)
+    if start is None:
+        return False
+    indent = len(head_re.match(lines[start].rstrip("\r\n")).group(1)) + 2
+    end = start + 1
+    while end < len(lines):
+        ln = lines[end]
+        stripped = ln.strip()
+        if stripped and (len(ln) - len(ln.lstrip(" "))) < indent:
+            break
+        if not stripped:  # 빈 줄 뒤가 다른 항목이면 거기서 끝
+            break
+        end += 1
+    block = "".join(lines[start:end])
+    if re.search(r"^\s+status:\s*closed", block, re.M):
+        return False
+    pad = " " * indent
+    nl = "\r\n" if lines[start].endswith("\r\n") else "\n"
+    if end > 0 and not lines[end - 1].endswith(("\n", "\r\n")):
+        lines[end - 1] += nl
+    add = [f"{pad}status: closed  # 자동 기록: 공포 → 법제처로 넘어감, 더 조회하지 않음{nl}",
+           f'{pad}closed_on: "{today}"{nl}',
+           f"{pad}record: {json.dumps(rec, ensure_ascii=False, sort_keys=True)}{nl}"]
+    lines[end:end] = add
+    d = os.path.dirname(os.path.abspath(path))
+    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
+    with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+        f.write("".join(lines))
+    os.replace(tmp, path)
+    return True
+
+
+def fetch(*, watch_path: str = WATCH_PATH, data_path: str = DATA_JSON_PATH,
+          now: datetime | None = None) -> list[dict]:
+    """main.OFFICIAL_SOURCES 어댑터. 열린 의안은 조회하고, 닫힌 의안은 record로 카드만 만든다.
+
+    - 열린 의안이 있는데 키가 없으면 예외(전일 캐시 + [점검] 경고).
+    - 열린 의안이 전부 조회 실패면 예외(소스 단위 폴백). 일부만 실패면 `PartialFetch`로
+      그 의안들만 전일 캐시에서 채우게 한다(부분 키 `assembly_bills`).
+    - 목록이 비었거나 전부 닫혀 있으면 조회 없이 닫힌 카드만(0건일 수 있다 — main.ALLOW_EMPTY_SOURCES).
+      목록이 낡은 것은 notify_mail이 [점검]으로 알린다(`watch_status_lines`)."""
+    now = now or _now_kst()
+    reset_route()
+    watch = load_watchlist(watch_path)
+    idx = law_api_index(data_path)
+    items: list[dict] = []
+    open_bills = [b for b in watch if not is_closed(b)]
+    for b in watch:
+        if is_closed(b) and b.get("record"):
+            items.append(build_card(b, b["record"], idx, closed=True, now=now))
+    if not open_bills:
+        print(f"[assembly] 추적 중인 의안 없음(등록 {len(watch)}건, 닫힘 {len(watch) - len(open_bills)}건) — 조회 안 함")
+        return items
+
+    key = api_key()   # 없으면 AssemblyKeyMissing → main이 실패로 처리
+    failed: dict[str, str] = {}
+    for b in open_bills:
+        r = fetch_bill(b["bill_no"], key)
+        if not r["ok"]:
+            failed[b["bill_no"]] = r["error"] or "알 수 없음"
+            print(f"[assembly] {b['bill_no']}: 조회 실패 — {failed[b['bill_no']]}")
+            continue
+        rec = r["record"]
+        closed = False
+        if milestone_of(rec) == MILESTONE_PROMULGATED:
+            closed = close_in_watchlist(watch_path, b["bill_no"], rec, now.date().isoformat())
+            print(f"[assembly] {b['bill_no']}: 공포 {rec.get('promulgation_date')} → 닫음(법제처로 넘어감)"
+                  f"{'' if closed else ' — bills_watch.yml 기록 실패, 다음 실행에서 다시 시도'}")
+            closed = True
+        else:
+            print(f"[assembly] {b['bill_no']}: {current_stage(rec)}")
+        items.append(build_card(b, rec, idx, closed=closed, now=now))
+    print(f"[assembly] 접속 경로: {route_summary()}")
+    if failed and len(failed) == len(open_bills):
+        raise RuntimeError("관심 의안 전부 조회 실패: " + "; ".join(f"{n} {e}" for n, e in failed.items()))
+    if failed:
+        nos = set(failed)
+        raise PartialFetch(items, {PART: "; ".join(f"{n} {e}" for n, e in failed.items())},
+                           lambda it: PART if (it.get("bill") or {}).get("bill_no") in nos else None)
+    return items
+
+
+def watch_status_lines(watch: list[dict], bill_cards: list[dict], today: date,
+                       stale_days: int | None = None) -> list[str]:
+    """목록이 낡았을 때 [점검] 한 줄(2026-12-11 사용자 지시). 해당 없으면 [].
+
+    - 추적 중(열린) 의안이 0건: 목록이 비었는지(방치) / 전부 공포로 닫혔는지(정상 종료)를 문구로 가른다.
+    - 열린 의안 전부가 `stale_days`일 넘게 단계 변화 없음. 마지막 단계 변화는 열린 의안 카드의
+      `bill.last_change` 중 가장 늦은 날. 카드가 하나도 없으면(조회가 아직 한 번도 안 됨) 판단하지
+      않는다 — 그 경우는 소스 실패 경고가 따로 나간다."""
+    stale_days = STALE_DAYS if stale_days is None else stale_days
+    head = "국회 관심 의안 목록을 갱신할 때입니다"
+    open_bills = [b for b in watch if not is_closed(b)]
+    if not watch:
+        return [f"{head} (추적 중 0건 — bills_watch.yml에 등록된 의안이 없음)"]
+    if not open_bills:
+        proms = [str((b.get("record") or {}).get("promulgation_date") or "") for b in watch]
+        proms = [p for p in proms if p]
+        n_prom = len(proms)
+        tail = f", 마지막 공포 {max(proms)}" if proms else ""
+        other = len(watch) - n_prom
+        return [f"{head} (추적 중 0건 — 등록 {len(watch)}건 모두 닫힘: 공포 {n_prom}건"
+                + (f", 사람이 닫음 {other}건" if other else "") + f"{tail})"]
+    open_nos = {b["bill_no"] for b in open_bills}
+    changes = [c["bill"]["last_change"] for c in bill_cards
+               if (c.get("bill") or {}).get("bill_no") in open_nos and (c.get("bill") or {}).get("last_change")]
+    if not changes:
+        return []
+    last = max(changes)
+    if (today - date.fromisoformat(last)).days > stale_days:
+        return [f"{head} (추적 중 {len(open_bills)}건, 마지막 단계 변화 {last})"]
+    return []
+
+
+# 90일: 정기국회(9~12월, 100일)와 임시회(대개 2·4·6·8월, 30일 이내)가 번갈아 열리므로, 계류 중인
+# 의안이라도 석 달이면 소관위·법사위·본회의 중 어느 단계든 움직일 기회가 한 번 이상 지나간다.
+# 추적 중인 의안 전부가 그보다 오래 아무 변화가 없으면, 의안이 멈춘 것보다 목록이 낡았을
+# (대안 번호를 안 넣었거나, 대안반영폐기된 원안만 남은) 가능성이 높다. 운영해 보고 다시 정한다.
+STALE_DAYS = 90
 
 
 def _cell(v) -> str:

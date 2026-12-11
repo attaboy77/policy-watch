@@ -118,6 +118,9 @@ jobs:
           PROXY_BASE: ${{ secrets.PROXY_BASE }}
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          # 2026-12-11: 국회 관심 의안(sources/assembly.py). 직접 접속 먼저, 실패하면 PROXY_BASE 경유.
+          # 키는 로그에 찍지 않는다(어댑터가 예외 메시지 대신 종류·HTTP 상태만 남긴다).
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
         run: python -m sources.main
 
       # 2026-09-02: 신규 항목(공식 L1/L2 또는 언론 L3) 발생 시 메일 발송.
@@ -153,7 +156,9 @@ jobs:
           # (sources/_first_seen.py 참고).
           # 2026-12-09: data/sent_keys.json(발송한 언론 기사의 등록도메인·제목)도 포함 — 빠지면
           # id만 다른 같은 기사를 다음 실행이 못 알아보고 다시 보낸다(sources/_sent_log.py 참고).
-          git add site/data.json docs/EFFECTIVE_DATE_GAPS.md docs/EXCLUDED_LOG.md data/source_cache.json data/source_health.json data/sent_log.json data/sent_keys.json data/first_seen.json data/ops_state.json
+          # 2026-12-11: data/bills_watch.yml도 포함 — 공포된 의안을 수집 중에 닫는다(status: closed).
+          # 빠지면 다음 실행(새 VM)이 닫힌 걸 몰라 다시 조회한다.
+          git add site/data.json docs/EFFECTIVE_DATE_GAPS.md docs/EXCLUDED_LOG.md data/source_cache.json data/source_health.json data/sent_log.json data/sent_keys.json data/first_seen.json data/ops_state.json data/bills_watch.yml
           git diff --cached --quiet || git commit -m "chore: 정책 데이터 갱신 $(date +'%Y-%m-%d')"
 
           # 2026-09-15: 사용자가 크롤 실행 도중(수집에 몇 분 걸림) 직접 push하면,

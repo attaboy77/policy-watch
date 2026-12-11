@@ -72,7 +72,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr
 
-from . import _sent_log, _source_health
+from . import _sent_log, _source_health, assembly
 from ._config import CATEGORIES, MAIL_MAX_ITEMS, SOURCE_LABELS
 from ._utils import feed_hidden_reason
 
@@ -193,6 +193,43 @@ def find_new_items(prev_items: list[dict], current_items: list[dict],
 
 
 _HIDDEN_REASON_LABELS = {"static": "상설 자료", "foreign": "해외기준", "meeting": "위원회 회의 예정"}
+
+
+def exclude_bill_progress(items: list[dict]) -> tuple[list[dict], int]:
+    """2026-12-11: 국회 관심 의안 카드 중 메일 단계(본회의 의결·공포)가 아닌 것을 뺀다.
+    접수~법사위 단계 카드(`bill.mail` False)는 화면에만 둔다 — 의안을 목록에 새로 적은 날에도
+    메일이 나가지 않게(사용자 결정: 새 항목은 본회의 의결과 공포 두 가지만)."""
+    kept = [it for it in items if (it.get("bill") or {}).get("mail", True)]
+    return kept, len(items) - len(kept)
+
+
+def bills_watch_alert_lines(current_items: list[dict], ops_state: dict, today,
+                            watch_path: str | None = None) -> list[str]:
+    """2026-12-11: 국회 관심 의안 목록이 낡았을 때의 [점검] 한 줄(`assembly.watch_status_lines`).
+
+    같은 날 반복은 기존 ops_alert_sent가 막는다. 그 장치는 하루 단위라 그것만으로는 상태가 이어지는
+    동안 매일 [점검]이 나가므로, 같은 문구(= 같은 상태: 건수·마지막 날짜가 같음)는 한 번 보낸 뒤
+    다시 넣지 않는다(`ops_state["bills_watch_alert_for"]`). 목록이 갱신돼 조건이 풀리면 기록을 지워,
+    다음에 다시 낡으면 또 알린다."""
+    path = watch_path or os.environ.get("BILLS_WATCH_PATH", assembly.WATCH_PATH)
+    try:
+        watch = assembly.load_watchlist(path)
+    except (OSError, ValueError) as exc:
+        return [f"국회 관심 의안 목록({path})을 읽지 못했습니다: {type(exc).__name__}"]
+    except Exception as exc:  # noqa: BLE001 - yaml 오류 등
+        return [f"국회 관심 의안 목록({path})을 읽지 못했습니다: {type(exc).__name__}"]
+    cards = [it for it in current_items if it.get("bill")]
+    lines = assembly.watch_status_lines(watch, cards, today)
+    if not lines:
+        ops_state.pop("bills_watch_alert_for", None)
+        return []
+    return [ln for ln in lines if ln != ops_state.get("bills_watch_alert_for")]
+
+
+def mark_bills_watch_alert_sent(sent_lines: list[str], ops_state: dict) -> None:
+    for ln in sent_lines:
+        if ln.startswith("국회 관심 의안 목록을 갱신할 때입니다"):
+            ops_state["bills_watch_alert_for"] = ln
 
 
 def exclude_hidden_items(items: list[dict]) -> tuple[list[dict], dict[str, int]]:
@@ -742,6 +779,7 @@ def _run() -> None:
     #  - 소스 실패·부분 실패·구글 URL 복원 경고(전엔 신규 메일 하단에만 붙어 조용한 날엔 안 나갔다)
     warn_lines = [line for line in [run_gap_line(prev_run_iso, current_meta.get("generated_at"))] if line]
     warn_lines += fallback_notice_lines(current_meta) + decode_notice_lines(current_meta)
+    warn_lines += bills_watch_alert_lines(current_items, ops_state, now.date())  # 2026-12-11
     last_mail = last_mail_date(sent_log)
     today = now.date()
     # 2026-12-03: 보류 중인 신규가 있으면 "새 항목 없음"이 아니다.
@@ -756,6 +794,7 @@ def _run() -> None:
                           app_password=gmail_password, recipients=admins, dashboard_url=dashboard_url):
             ops_state["quiet_alert_for"] = last_mail.isoformat()
             mark_ops_alert_sent(warn_lines, ops_state, today)
+            mark_bills_watch_alert_sent(warn_lines, ops_state)
     elif warn_lines and not new_ops_alert_keys(warn_lines, ops_state, today):
         # 2026-12-03: 하루 3회 실행 — 같은 경고(예: 같은 소스 실패)는 그날 한 번만. 새 경고가 섞이면 전부 다시 보낸다.
         print("[notify_mail] 오늘 이미 보낸 운영 경고뿐이라 [점검] 메일을 다시 보내지 않습니다.")
@@ -763,6 +802,7 @@ def _run() -> None:
         if send_ops_alert(ops_alert_summary(warn_lines), warn_lines, user=gmail_user, app_password=gmail_password,
                           recipients=admins, dashboard_url=dashboard_url):
             mark_ops_alert_sent(warn_lines, ops_state, today)
+            mark_bills_watch_alert_sent(warn_lines, ops_state)
     save_ops_state(ops_state, ops_state_path)
 
 
@@ -788,6 +828,9 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
     new_items, dropped = exclude_hidden_items(new_items)
     for reason, n in dropped.items():
         print(f"[notify_mail] {_HIDDEN_REASON_LABELS.get(reason, reason)} {n}건 메일에서 제외")
+    new_items, n_progress = exclude_bill_progress(new_items)
+    if n_progress:
+        print(f"[notify_mail] 국회 의안 진행 단계 카드(본회의 의결 전) {n_progress}건 메일에서 제외")
 
     # 2026-12-03: 보류분과 합친다. 보류 실행이면 여기서 끝 — 발송도 sent_log 기록도 없다.
     # 언론 발행일 필터는 보내는 실행에서 적용한다(그날 기준 어제·오늘).

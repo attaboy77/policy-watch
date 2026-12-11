@@ -38,16 +38,33 @@ ROW_PASSED = {
 def _no_wait(monkeypatch):
     monkeypatch.setattr(asm, "_last_request_at", None)
     monkeypatch.setattr(asm.time, "sleep", lambda s: None)
+    monkeypatch.delenv("PROXY_BASE", raising=False)
+    asm.reset_route()
+
+
+def _no_network(*a, **kw):
+    raise AssertionError("실제 네트워크 요청 금지")
+
+
+@pytest.fixture(autouse=True)
+def _block_network(monkeypatch):
+    """직접 접속(_http.get)·프록시(_http.get_govt) 둘 다 막아 둔다 — 테스트가 필요한 쪽만 덮어쓴다."""
+    monkeypatch.setattr(asm._http, "get", _no_network)
+    monkeypatch.setattr(asm._http, "get_govt", _no_network)
+
+
+def _set_direct(monkeypatch, fn):
+    monkeypatch.setattr(asm._http, "get", fn)
 
 
 @pytest.fixture
 def calls(monkeypatch):
     seen = []
 
-    def fake_get_govt(url, *, params=None, **kw):
+    def fake_get(url, *, params=None, **kw):
         seen.append(dict(params or {}))
         return _FakeResp(_allbill({**ROW_PASSED, "BILL_NO": params["BILL_NO"]}))
-    monkeypatch.setattr(asm._http, "get_govt", fake_get_govt)
+    _set_direct(monkeypatch, fake_get)
     return seen
 
 
@@ -102,7 +119,7 @@ def test_http_error_message_does_not_leak_key(monkeypatch, capsys):
         resp = requests.Response()
         resp.status_code = 500
         raise requests.HTTPError(f"500 Server Error for url: {url}?KEY={params['KEY']}", response=resp)
-    monkeypatch.setattr(asm._http, "get_govt", boom)
+    _set_direct(monkeypatch, boom)
     r = asm.fetch_bill("2223415", FAKE_KEY)
     assert r == {"ok": False, "record": None, "total": None, "error": "HTTP 500"}
     assert FAKE_KEY not in capsys.readouterr().out
@@ -111,21 +128,21 @@ def test_http_error_message_does_not_leak_key(monkeypatch, capsys):
 def test_connection_error_reports_type_only(monkeypatch):
     def boom(url, *, params=None, **kw):
         raise requests.ConnectionError(f"failed {url}?KEY={params['KEY']}")
-    monkeypatch.setattr(asm._http, "get_govt", boom)
+    _set_direct(monkeypatch, boom)
     assert asm.fetch_bill("1", FAKE_KEY)["error"] == "ConnectionError"
 
 
 # ── 응답 해석 ──────────────────────────────────────────────────────────
 
 def test_api_error_body(monkeypatch):
-    monkeypatch.setattr(asm._http, "get_govt", lambda url, **kw: _FakeResp(
+    _set_direct(monkeypatch, lambda url, **kw: _FakeResp(
         {"RESULT": {"CODE": "ERROR-290", "MESSAGE": "인증키가 유효하지 않습니다."}}))
     r = asm.fetch_bill("2223415", FAKE_KEY)
     assert not r["ok"] and r["error"].startswith("ERROR-290")
 
 
 def test_row_for_other_bill_is_not_used(monkeypatch):
-    monkeypatch.setattr(asm._http, "get_govt", lambda url, **kw: _FakeResp(_allbill(ROW_PASSED)))
+    _set_direct(monkeypatch, lambda url, **kw: _FakeResp(_allbill(ROW_PASSED)))
     r = asm.fetch_bill("9999999", None)
     assert not r["ok"] and r["error"] == "해당 의안번호 행 없음"
 
@@ -191,8 +208,8 @@ def test_real_watchlist_file():
     assert all(b.get("why") for b in bills)
 
 
-def test_pipeline_does_not_import_assembly():
-    """1단계: 수집 파이프라인에 연결하지 않는다."""
-    import pathlib
-    for f in ["sources/main.py", "sources/notify_mail.py"]:
-        assert "assembly" not in pathlib.Path(f).read_text(encoding="utf-8")
+def test_pipeline_registers_assembly():
+    """2단계(2026-12-11): 수집 파이프라인의 공식 소스 하나다."""
+    from sources import main
+    assert ("assembly", asm.fetch) in main.OFFICIAL_SOURCES
+    assert "assembly" in main.ALLOW_EMPTY_SOURCES and main.SUB_SOURCES["assembly"] == (asm.PART,)

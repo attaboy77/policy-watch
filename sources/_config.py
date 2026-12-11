@@ -655,6 +655,8 @@ SOURCE_LABELS = {
     "policy_briefing": "정책브리핑",
     "law_api": "법제처",
     "lawmaking": "국민참여입법센터(입법예고)",
+    "assembly": "국회 의안정보시스템(관심 의안)",  # 2026-12-11
+    "assembly_bills": "국회 의안정보시스템(관심 의안 일부)",
     "google_news": "구글 뉴스",
     "naver_news": "네이버 뉴스",
 }
@@ -823,7 +825,8 @@ SUMMARY_CACHE_PATH = "data/summary_cache.json"
 SUMMARIZE_CONFIG = {
     "enabled": False,  # 기본 꺼짐. 사용자가 명시적으로 시킬 때만 후보를 뽑는다.
     "min_tier": 2,      # tier 3 이하(일반 뉴스)는 대상에서 제외 — 공식 자료 위주
-    "skip_doc_types": ["논의자료", "해외기준"],  # is_static은 코드에서 별도 처리
+    # 2026-12-11: "의안"(국회 관심 의안) — 카드 요약은 어댑터가 진행 경과로 만들고 요약 캐시를 쓰지 않는다(main.build_data_json).
+    "skip_doc_types": ["논의자료", "해외기준", "의안"],  # is_static은 코드에서 별도 처리
     "max_batch": 30,    # 한 번에 처리할 후보 상한(§4-4의 max_new_per_run과 같은 취지)
 }
 
