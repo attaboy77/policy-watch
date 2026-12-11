@@ -7,7 +7,7 @@
 아래 "2026-09-14~09-30 요약"의 "미검증" 항목과 "2026-09-10 세션 요약"의 "미검증" 항목 참고.
 
 - 2026-12-11 **테스트 자동 실행** `.github/workflows/tests.yml` 추가(crawl.yml과 분리, 시크릿 없음, 외부 네트워크 차단 `.github/ci/nonet/`). push·PR에서 돈다. 봇 데이터 갱신 커밋(site/data.json·data/*.json·docs/**)과 문서(*.md)만 바뀐 커밋에서는 안 돈다. 임시 브랜치에서 실제 Actions로 2회 통과(1,114 통과·1 건너뜀, 테스트 3~4초, 실행 전체 17~19초). **미검증**:
-  1. main 첫 push(이 커밋)에서 tests.yml이 실제로 도는지 — Actions 목록 "tests".
+  1. ~~main 첫 push에서 tests.yml이 실제로 도는지~~ **확인됨(2026-12-11)**: 19da834 push에서 돌아 1,114 통과·1 건너뜀(2.43초), 외부 접속 시도 0건. crawl.yml은 안 돎.
   2. 다음 봇 커밋(chore: 정책 데이터 갱신)에서 tests.yml이 **안** 도는지(경로 조건). 봇이 bills_watch.yml을 닫는 날(의안 공포)에는 도는 게 정상.
   3. **00~09시(KST)에 push하면 `tests/test_schedules.py::TestStatusOf::test_today_is_upcoming`이 실패한다**(러너는 UTC, 테스트는 `date.today()`, 코드는 KST 오늘). 테스트 수정 또는 워크플로 TZ 지정 중 사용자 결정 대기(docs/REPORT.md).
   4. 의안이 공포돼 봇이 bills_watch.yml을 닫으면 `test_assembly_pipeline.py::test_real_watchlist_has_no_closed_bills_yet`가, 관심 의안 목록을 사람이 고치면 `test_assembly.py::test_real_watchlist_file`이 실패한다(실제 파일 내용을 고정해 둔 테스트). 그때 테스트를 고칠 것.
