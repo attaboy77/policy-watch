@@ -9,9 +9,9 @@
 - 2026-12-11 **테스트 자동 실행** `.github/workflows/tests.yml` 추가(crawl.yml과 분리, 시크릿 없음, 외부 네트워크 차단 `.github/ci/nonet/`). push·PR에서 돈다. 봇 데이터 갱신 커밋(site/data.json·data/*.json·docs/**)과 문서(*.md)만 바뀐 커밋에서는 안 돈다. 임시 브랜치에서 실제 Actions로 2회 통과(1,114 통과·1 건너뜀, 테스트 3~4초, 실행 전체 17~19초). **미검증**:
   1. ~~main 첫 push에서 tests.yml이 실제로 도는지~~ **확인됨(2026-12-11)**: 19da834 push에서 돌아 1,114 통과·1 건너뜀(2.43초), 외부 접속 시도 0건. crawl.yml은 안 돎.
   2. 다음 봇 커밋(chore: 정책 데이터 갱신)에서 tests.yml이 **안** 도는지(경로 조건). 봇이 bills_watch.yml을 닫는 날(의안 공포)에는 도는 게 정상.
-  3. **00~09시(KST)에 push하면 `tests/test_schedules.py::TestStatusOf::test_today_is_upcoming`이 실패한다**(러너는 UTC, 테스트는 `date.today()`, 코드는 KST 오늘). 테스트 수정 또는 워크플로 TZ 지정 중 사용자 결정 대기(docs/REPORT.md).
-  4. 의안이 공포돼 봇이 bills_watch.yml을 닫으면 `test_assembly_pipeline.py::test_real_watchlist_has_no_closed_bills_yet`가, 관심 의안 목록을 사람이 고치면 `test_assembly.py::test_real_watchlist_file`이 실패한다(실제 파일 내용을 고정해 둔 테스트). 그때 테스트를 고칠 것.
-  5. Playwright 테스트 14개(tests/test_site_url_range.py)는 Actions에서 건너뜀 — 돌릴지는 사용자 결정 대기(docs/REPORT.md 의견).
+  3. ~~00~09시(KST) push에서 `test_today_is_upcoming` 실패~~ **해결(2026-12-11)**: 테스트의 "오늘"을 KST로. 워크플로 TZ는 지정 안 함(UTC 그대로). Playwright 9개도 같은 원인이라 함께 고침.
+  4. ~~실제 관심 의안 목록에 묶인 테스트~~ **해결(2026-12-11)**: 형식 검사·동작 검사로 바꿈(같은 성격 1개 더 포함, 3개). 공포로 닫힘·대안 추가를 흉내 내도 통과 확인.
+  5. ~~Playwright 테스트 Actions 미실행~~ **해결(2026-12-11)**: tests.yml `browser` 작업(Playwright 1.66.0 고정, 건너뜀은 실패). 두 작업이 서로 영향 없음을 임시 브랜치 실험으로 확인. 미검증: main 첫 push에서 두 작업이 다 도는지.
 - 2026-12-11 국회 관심 의안 2단계(수집 파이프라인 연결) **미검증** — 다음 예약 실행 Actions 로그로 확인:
   1. **첫 예약 실행에서 의안 메일 신규 0건**: `[notify_mail]` 줄에 의안 카드가 안 나오는지(미리 기록한 7개 id가 sent_log에 있어 신규 아님). 화면엔 카드 7장(진행 3·본회의 4)이 `doc_type 의안`으로 보여야 한다.
   2. **접속 경로**: `[assembly] 접속 경로: …` 줄. "직접 접속 7건"이면 open.assembly.go.kr이 해외 IP에서도 직접 된다는 뜻이고 키는 Worker로 가지 않는다. "프록시 경유 N건(직접 접속 실패: …)"이면 직접이 막힌 것 — 그 경우 Worker가 URL을 로그에 남기는지 점검할 것(키가 URL 쿼리에 들어 있다).
