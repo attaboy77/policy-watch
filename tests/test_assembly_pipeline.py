@@ -283,9 +283,25 @@ def test_close_handles_last_entry_without_trailing_newline(tmp_path):
     assert b["category"] == "tax" and b["status"] == "closed" and b["record"]["promulgation_date"] == "2026-12-23"
 
 
-def test_real_watchlist_has_no_closed_bills_yet():
-    """2026-12-11 기준 공포된 관심 의안은 없다(세법 대안 4건 본회의 통과, 공포 전)."""
-    assert not [b for b in asm.load_watchlist() if asm.is_closed(b)]
+def test_closed_bills_are_skipped_in_lookup(monkeypatch, tmp_path, data_json):
+    """닫힌 의안(공포로 자동 닫힘·사람이 닫음)은 조회하지 않는다. 공포로 닫힌 것은 기록으로 카드를
+    계속 만들고, 사람이 닫은 것(기록 없음)은 카드도 없다. 열린 의안만 조회한다."""
+    rec = asm.parse_row({**PROMULGATED_ROW, "BILL_NO": "2223415"})
+    p = tmp_path / "w.yml"
+    p.write_text(
+        "bills:\n"
+        '  - bill_no: "2217852"\n    category: esg\n    why: 원안\n    status: closed\n'
+        '  - bill_no: "2223415"\n    category: tax\n    why: 대안\n    status: closed\n'
+        f'    closed_on: "2026-12-24"\n    record: {json.dumps(rec, ensure_ascii=False)}\n'
+        '  - bill_no: "2223411"\n    category: tax\n    why: 대안\n',
+        encoding="utf-8")
+    seen = []
+    _serve(monkeypatch, {"2223411": BASE_ROW}, seen=seen)   # 다른 번호를 조회하면 KeyError
+    items = asm.fetch(watch_path=str(p), data_path=data_json, now=NOW)
+    assert [q["BILL_NO"] for _, q in seen] == ["2223411"]
+    assert sorted(it["id"] for it in items) == ["bill-2223411-plenary", "bill-2223415-promulgated"]
+    closed = next(it for it in items if it["id"] == "bill-2223415-promulgated")
+    assert closed["bill"]["closed"] is True and "법제처로 넘어감" in closed["summary"][1]
 
 
 # ── 목록 낡음 [점검] 한 줄 ─────────────────────────────────────────────
@@ -321,9 +337,12 @@ def test_status_without_cards_does_not_guess():
     assert asm.watch_status_lines([{"bill_no": "1"}], [], TODAY) == []
 
 
-def test_real_watchlist_is_not_stale_today():
-    cards = [_status_card("2223415", "2026-12-02")]
-    assert asm.watch_status_lines(asm.load_watchlist(), cards, TODAY) == []
+def test_status_recent_change_no_alert():
+    """열린 의안 중 하나라도 최근(90일 안)에 움직였으면 알리지 않는다. 닫힌 의안이 섞여 있어도 같다."""
+    watch = [{"bill_no": "1"}, {"bill_no": "2"},
+             {"bill_no": "3", "status": "closed", "record": {"promulgation_date": "2026-12-23"}}]
+    cards = [_status_card("1", "2026-03-30"), _status_card("2", "2026-12-02")]
+    assert asm.watch_status_lines(watch, cards, TODAY) == []
 
 
 # ── notify_mail ────────────────────────────────────────────────────────

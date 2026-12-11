@@ -10,7 +10,7 @@
 site/index.html을 file://로 열면 data.json fetch가 막혀 data.js 폴백으로 뜬다.
 Playwright(+Chromium)가 없는 환경(CI 수집 워크플로 등)에서는 건너뛴다.
 """
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -19,7 +19,11 @@ import pytest
 sync_api = pytest.importorskip("playwright.sync_api")
 
 INDEX = (Path(__file__).resolve().parent.parent / "site" / "index.html").as_uri()
-TODAY = datetime(2026, 11, 20, 10, 0, 0)  # 테스트 기준 "오늘"
+# 테스트 기준 "오늘". 2026-12-11: 시간대를 명시한다 — 시간대 없는 시각은 파이썬(TZ 환경변수)과
+# 브라우저(시스템 시간대)가 서로 다르게 읽을 수 있어, 기계 시간대에 따라 "오늘"이 하루 어긋났다.
+# 화면 사용자는 한국에 있으므로 브라우저도 Asia/Seoul로 띄운다(app.js는 브라우저 날짜를 쓴다).
+TODAY = datetime(2026, 11, 20, 10, 0, 0, tzinfo=timezone(timedelta(hours=9)))
+BROWSER_TZ = "Asia/Seoul"
 
 
 @pytest.fixture(scope="module")
@@ -38,7 +42,7 @@ def open_page(browser):
     pages = []
 
     def _open(query=""):
-        page = browser.new_page()
+        page = browser.new_page(timezone_id=BROWSER_TZ)
         page.clock.set_fixed_time(TODAY)
         page.goto(INDEX + query)
         page.wait_for_function("document.getElementById('dateTo').value !== ''")

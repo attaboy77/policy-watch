@@ -200,12 +200,31 @@ def test_throttle_waits_at_least_min_interval(monkeypatch):
 
 # ── 실제 관심 의안 파일 ────────────────────────────────────────────────
 
-def test_real_watchlist_file():
-    bills = asm.load_watchlist()
-    nos = [b["bill_no"] for b in bills]
-    assert nos == ["2217852", "2218192", "2220426", "2223415", "2223411", "2223414", "2223419"]
-    assert {b["category"] for b in bills} <= {"kifrs", "tax", "esg", "icfr"}
-    assert all(b.get("why") for b in bills)
+def test_real_watchlist_file_format():
+    """실제 data/bills_watch.yml은 형식·필수 항목만 본다(2026-12-11) — 의안번호·상태는 업무에 따라
+    바뀐다(대안 추가, 공포로 닫힘). 개별 번호에 묶으면 정상 업무 사건에 테스트가 깨진다."""
+    import yaml
+    with open(asm.WATCH_PATH, encoding="utf-8") as f:
+        raw = yaml.safe_load(f)
+    assert isinstance(raw, dict) and isinstance(raw.get("bills"), list)
+    nos = []
+    for b in raw["bills"]:
+        assert isinstance(b, dict)
+        no = b.get("bill_no")
+        assert isinstance(no, str) and no.isdigit(), f"의안번호는 숫자 문자열: {no!r}"
+        nos.append(no)
+        assert b.get("category") in {"kifrs", "tax", "esg", "icfr"}, b
+        assert b.get("why"), f"{no}: why 없음"
+        if "alternative_of" in b:
+            alt = b["alternative_of"]
+            assert all(str(x).isdigit() for x in (alt if isinstance(alt, list) else [alt])), b
+        if "status" in b:
+            assert asm.is_closed(b), f"{no}: status는 closed만 쓴다"
+        if "record" in b:  # 자동 기록(공포로 닫힘) — 닫힌 의안에만, 카드를 만들 수 있는 모양
+            assert asm.is_closed(b) and isinstance(b["record"], dict), b
+            assert set(b["record"]) <= set(asm.FIELDS.values()), b
+    assert len(nos) == len(set(nos)), "의안번호 중복"
+    assert len(asm.load_watchlist()) == len(nos)  # 로더가 빠뜨리는 항목 없음
 
 
 def test_pipeline_registers_assembly():

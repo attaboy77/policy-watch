@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """sources/schedules.py 단위 테스트 (SPEC.md §4 schedules 스키마)."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -96,17 +96,26 @@ class TestImportanceOf:
         assert _importance_of(_item(final_score=score)) == expected
 
 
+def _today_kst() -> date:
+    """2026-12-11: `_status_of()`는 KST 오늘과 비교한다. 테스트의 "오늘"도 KST로 만든다 —
+    `date.today()`(기계 시간대)는 UTC 러너에서 KST 00~09시에 하루 이르다."""
+    return datetime.now(timezone(timedelta(hours=9))).date()
+
+
 class TestStatusOf:
     def test_future_date_is_upcoming(self):
-        future = (date.today() + timedelta(days=30)).isoformat()
+        future = (_today_kst() + timedelta(days=30)).isoformat()
         assert _status_of(future) == "upcoming"
 
     def test_past_date_is_passed(self):
-        past = (date.today() - timedelta(days=30)).isoformat()
+        past = (_today_kst() - timedelta(days=30)).isoformat()
         assert _status_of(past) == "passed"
 
     def test_today_is_upcoming(self):
-        assert _status_of(date.today().isoformat()) == "upcoming"
+        assert _status_of(_today_kst().isoformat()) == "upcoming"
+
+    def test_yesterday_is_passed(self):
+        assert _status_of((_today_kst() - timedelta(days=1)).isoformat()) == "passed"
 
 
 class TestBuildSchedules:
