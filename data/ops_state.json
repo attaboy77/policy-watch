@@ -63,7 +63,8 @@
     "2026-12-11T00:58:57+09:00",
     "2026-12-11T06:22:39+09:00",
     "2026-12-11T20:11:41+09:00",
-    "2026-12-12T02:04:18+09:00"
+    "2026-12-12T02:04:18+09:00",
+    "2026-12-12T07:27:00+09:00"
   ],
   "mail_pending": {
     "e1dfdd4d70e99888": {
@@ -169,6 +170,59 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-08"
+      }
+    },
+    "68b357ad996eb1fc": {
+      "held_on": "2026-12-12",
+      "item": {
+        "id": "68b357ad996eb1fc",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화법 국회 첫 문턱 넘어…인증기관 등록제 도입",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-08",
+        "collected_at": "2026-12-12T07:26:40+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "한국경제",
+          "domain": "https://magazine.hankyung.com/business/article/202612086730b",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 30,
+        "final_score": 48.8,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://magazine.hankyung.com/business/article/202612086730b",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 2,
+        "duplicate_sources": [
+          "한국경제",
+          "한국경제",
+          "sdgnews.net"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-12"
       }
     }
   },
