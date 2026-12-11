@@ -57,6 +57,22 @@ jobs:
       - name: 의존성 설치
         run: pip install -r requirements.txt
 
+      # 차단 장치가 실제로 켜졌는지 먼저 확인한다(안 켜졌으면 아래 "시도 없음"이 아무 의미가 없다).
+      - name: 네트워크 차단 장치 확인
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.github/ci/nonet
+        run: |
+          python - <<'PY'
+          import socket, sitecustomize
+          assert "nonet" in sitecustomize.__file__, sitecustomize.__file__
+          try:
+              socket.getaddrinfo("example.com", 443)
+          except OSError as e:
+              print("차단 장치 동작:", e)
+          else:
+              raise SystemExit("차단 장치가 외부 이름 풀이를 막지 못했다")
+          PY
+
       - name: 테스트 실행 (외부 네트워크 차단)
         env:
           PYTHONPATH: ${{ github.workspace }}/.github/ci/nonet
