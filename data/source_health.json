@@ -1,61 +1,62 @@
 {
   "kasb": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-11-19T11:52:58+09:00",
     "last_failure_reason": null
   },
   "fss": {
-    "consecutive_failures": 0,
+    "consecutive_failures": 1,
     "last_success_at": "2026-12-12T20:28:40+09:00",
-    "last_failure_at": "2026-12-06T11:41:49+09:00",
-    "last_failure_reason": null
+    "last_failure_at": "2026-12-13T00:59:37+09:00",
+    "last_failure_reason": "60초 초과(응답 없음)",
+    "failing_since": "2026-12-13"
   },
   "moef": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-09-09T16:05:53+09:00",
     "last_failure_reason": null
   },
   "nts": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-12-04T06:09:49+09:00",
     "last_failure_reason": null
   },
   "fsc": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-10-13T11:46:28+09:00",
     "last_failure_reason": null
   },
   "policy_briefing": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-12-10T18:56:18+09:00",
     "last_failure_reason": null
   },
   "law_api": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-12-04T06:09:49+09:00",
     "last_failure_reason": null
   },
   "google_news": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-11-03T12:11:31+09:00",
     "last_failure_reason": null
   },
   "naver_news": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-09-07T13:44:17+09:00",
     "last_failure_reason": null
   },
   "lawmaking": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-12-04T06:09:49+09:00",
     "last_failure_reason": null
   },
@@ -73,25 +74,25 @@
   },
   "kasb_notices": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "kasb_qna": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "kasb_schedule": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "fsc_list": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
@@ -109,7 +110,7 @@
   },
   "fsc_notice": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": "2026-12-04T06:09:49+09:00",
     "last_failure_reason": null
   },
@@ -121,55 +122,55 @@
   },
   "assembly": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "assembly_bills": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_국제조세조정에 관한 법률": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_법인세법": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_부가가치세법": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_소득세법": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_조세특례제한법": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_지방세법": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   },
   "law_api_지방세특례제한법": {
     "consecutive_failures": 0,
-    "last_success_at": "2026-12-12T20:28:40+09:00",
+    "last_success_at": "2026-12-13T00:59:37+09:00",
     "last_failure_at": null,
     "last_failure_reason": null
   }
