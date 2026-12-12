@@ -99,8 +99,8 @@ def _classify_extra_hits(text: str, cat_key: str) -> list[str]:
     """분류 단계에서만 필수 키워드로 인정하는 추가 목록의 히트(0-2 참고)."""
     if cat_key == "tax":
         return tax_subject_name_hits(text)
-    t = _norm(text)
-    return [k for k in CATEGORIES[cat_key].get("classify_extra", []) if _norm(k) in t]
+    t = _match_text(text)
+    return [k for k in CATEGORIES[cat_key].get("classify_extra", []) if t.has(k)]
 
 
 def _has_required_match(text: str, cat_key: str) -> bool:
@@ -109,17 +109,17 @@ def _has_required_match(text: str, cat_key: str) -> bool:
     2026-11-20: 분류 전용 추가 목록(`_classify_extra_hits`)에 걸려도 통과.
     """
     c = CATEGORIES[cat_key]
-    t = _norm(text)
+    t = _match_text(text)
     if _classify_extra_hits(text, cat_key):
         return True
     if "required_strong" in c:
-        if any(_norm(k) in t for k in c["required_strong"]):
+        if any(t.has(k) for k in c["required_strong"]):
             return True
         weak = c.get("required_weak", [])
-        if any(_norm(k) in t for k in weak):
-            return any(_norm(k) in t for k in c.get("weak_context", []))
+        if any(t.has(k) for k in weak):
+            return any(t.has(k) for k in c.get("weak_context", []))
         return False
-    return any(_norm(k) in t for k in c["required"])
+    return any(t.has(k) for k in c["required"])
 
 
 # ── 1) 구글 뉴스 RSS: (A OR B) AND (C OR D) NOT(...) 완전 지원 ──────────────
@@ -160,10 +160,10 @@ def match_loose(text: str, cat_key: str) -> bool:
 
 
 def keyword_score(text: str, cat_key: str) -> int:
-    t = _norm(text)
+    t = _match_text(text)
     c = CATEGORIES[cat_key]
-    hit_req = sum(1 for k in _required_list(cat_key) if _norm(k) in t)
-    hit_com = sum(1 for k in c["combine"]  if _norm(k) in t)
+    hit_req = sum(1 for k in _required_list(cat_key) if t.has(k))
+    hit_com = sum(1 for k in c["combine"]  if t.has(k))
     # 2026-11-20: 분류 전용 추가 목록(_classify_extra_hits)으로만 통과한 제목은 그 히트를
     # 필수 키워드처럼 친다. 기존 필수 키워드가 이미 있으면 더하지 않는다 — 기존 항목의
     # 점수·순위는 그대로 두기 위해서다("법인세법"은 "세법"으로 이미 20점). 조합 키워드와
@@ -178,9 +178,9 @@ def keyword_score(text: str, cat_key: str) -> int:
 
 
 def matched_keywords(text: str, cat_key: str) -> list[str]:
-    t = _norm(text)
+    t = _match_text(text)
     c = CATEGORIES[cat_key]
-    hits = [k for k in (_required_list(cat_key) + c["combine"]) if _norm(k) in t]
+    hits = [k for k in (_required_list(cat_key) + c["combine"]) if t.has(k)]
     hits += [k for k in _classify_extra_hits(text, cat_key) if k not in hits]
     if cat_key == "tax" and matches_tax_investigation_combo(text):
         hits.append("세무조사")
@@ -199,12 +199,81 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", "", (s or "")).lower()
 
 
+# ── 0-3) 키워드 포함 판정 — 공백을 지운 비교의 "없는 단어" 막기 (2026-12-12) ──
+# 예전에는 제목과 키워드의 공백을 모두 지우고(`_norm`) 부분 문자열로 비교했다.
+# 그러면 앞 어절의 끝 글자와 뒤 어절의 첫 글자가 이어 붙어 **제목에 없는 단어**가
+# 생긴다: "책임 명문화"→"임명"(행사·인사 공지로 제외), "10만 원 전액"→"원전",
+# "입법예고 (예고 시작"→"고시". 공백 제거는 "세제 개편"↔"세제개편",
+# "내부통제"↔"내부 통제"처럼 띄어쓰기가 갈리는 표기를 같게 보려고 쓰는 것이라
+# 버릴 수 없다. 그래서 공백을 넘는 일치는 받아 주되, 제목의 공백이 키워드를 자른
+# 자리 양쪽 조각 중 하나라도 **한글 한 글자**면 우연한 이어 붙임으로 본다(한국어는
+# 두 글자 낱말을 띄어 쓰지 않는다 — "임|명"·"원|전"은 서로 다른 낱말의 끝과 처음).
+# 키워드에 원래 있는 공백("창사 첫"·"외부감사 및 회계")은 자른 자리로 치지 않고,
+# 숫자·영문 조각("스코프 3"↔"스코프3")은 한 글자여도 받아 준다.
+# 이력 제목 전체 대조 결과는 docs/FILTER_RULES.md "공백을 지우고 비교하면…" 참고.
+_HANGUL_SYLLABLE_RE = re.compile(r"[가-힣]")
+
+
+def _compact_with_cuts(s: str) -> tuple[str, frozenset[int]]:
+    """공백을 지운 소문자 문자열과, 원래 공백이 있던 자리(그 뒤 글자의 위치) 집합."""
+    out: list[str] = []
+    cuts: set[int] = set()
+    pending = False
+    for ch in (s or "").lower():
+        if ch.isspace():
+            pending = True
+            continue
+        if pending and out:
+            cuts.add(len(out))
+        pending = False
+        out.append(ch)
+    return "".join(out), frozenset(cuts)
+
+
+class _MatchText:
+    """제목 하나를 여러 키워드와 비교할 때 쓰는 준비된 문자열. `t.has(k)`로 판정한다."""
+    __slots__ = ("compact", "cuts")
+
+    def __init__(self, s: str):
+        self.compact, self.cuts = _compact_with_cuts(s)
+
+    def has(self, keyword: str) -> bool:
+        nk, own = _compact_with_cuts(keyword)
+        if not nk:
+            return False
+        s, n = self.compact, len(nk)
+        i = s.find(nk)
+        while i != -1:
+            j = i + n
+            foreign = [b for b in range(i + 1, j) if b in self.cuts and (b - i) not in own]
+            if not foreign or _cuts_are_spacing_variant(s, i, j, foreign, own):
+                return True
+            i = s.find(nk, i + 1)
+        return False
+
+
+def _cuts_are_spacing_variant(s: str, i: int, j: int, foreign: list[int], own: frozenset[int]) -> bool:
+    """제목 공백이 키워드를 자른 자리(`foreign`) 양옆 조각이 모두 띄어쓰기 변형으로 볼 만한지."""
+    bounds = sorted({i, j, *foreign, *(i + o for o in own if 0 < o < j - i)})
+    fset = set(foreign)
+    for a, b in zip(bounds, bounds[1:]):
+        if a not in fset and b not in fset:
+            continue  # 제목 공백에 닿지 않은 조각
+        if b - a == 1 and _HANGUL_SYLLABLE_RE.match(s[a]):
+            return False
+    return True
+
+
+def _match_text(s: str) -> _MatchText:
+    return _MatchText(s)
+
+
 # ── 4) 노이즈 필터 (tier 1 공식기관은 면제) ───────────────────────────────
 def is_noise(text: str, tier: int = 5) -> bool:
     if tier == 1:
         return False
-    t = _norm(text)
-    return any(_norm(n) in t for n in NOISE_KEYWORDS)
+    t = _match_text(text)
+    return any(t.has(n) for n in NOISE_KEYWORDS)
 
 
 # ── 4-1) 조직 운영성 공지 제외 (SPEC-ADDENDUM-4.md §1) ──────────────────────
@@ -213,8 +282,8 @@ def is_admin_noise(title: str) -> bool:
     L1(공식기관)도 NOISE_KEYWORDS는 면제받지만 이 판정은 면제받지 않는다.
     각 어댑터가 `classify()`/카테고리 확정 이전에 이 함수로 먼저 걸러야 한다.
     """
-    t = _norm(title)
-    return any(_norm(k) in t for k in ADMIN_NOISE_KEYWORDS)
+    t = _match_text(title)
+    return any(t.has(k) for k in ADMIN_NOISE_KEYWORDS)
 
 
 # ── 4-1b) 행사·포럼 안내 제외 보강 (SPEC-ADDENDUM-7.md §4) ──────────────────
@@ -230,18 +299,17 @@ def is_event_announcement(title: str) -> bool:
     한 번 더 본다. §5 처리순서 2번(수집 단계) — google_news.py/naver_news.py의
     is_noise_l3()와 각 공식 어댑터가 기존 is_admin_noise() 대신 이 함수를 쓴다.
 
-    "회계기준위원회 제12차 회의 결과"처럼 강한 신호 없이 회차 번호만 있는
-    제목도 걸릴 것 같지만, `_norm()`이 공백을 지우면서 "회의 결과"가
-    "회의결과"가 되고 그 안에 강한 신호 "의결"이 부분 문자열로 우연히 포함돼
-    실제로는 안 걸린다(§4 "주의" 사례와 동일한 부분일치 특성 — is_discussion_
-    material()의 `_norm_keep_spaces()` 도입 배경이 된 바로 그 현상). 이 함수가
-    특별 취급을 하는 게 아니라 `_norm()`을 다른 함수들과 똑같이 쓴 결과다.
+    2026-12-12까지는 `_norm()`이 공백을 지워 "회의 결과"가 "회의결과"가 되고
+    그 안의 "의결"이 강한 신호로 우연히 걸렸다. 그래서 "…제12차 회의 결과"류는
+    이 판정을 빠져나갔다. 지금은 `_match_text()`가 "의|결" 이어 붙음을 받지 않는다.
+    이력 제목 전체에서 이 변화로 새로 걸린 것은 정책브리핑 부서 밖 행사 2건뿐이었다
+    (docs/REPORT.md 2026-12-12). 원문에 공백이 없는 "회의결과"는 지금도 "의결"에 걸린다.
     """
-    t = _norm(title)
-    if any(_norm(k) in t for k in ADMIN_NOISE_KEYWORDS):
+    t = _match_text(title)
+    if any(t.has(k) for k in ADMIN_NOISE_KEYWORDS):
         return True
     if _SERIAL_EVENT_RE.search(title):
-        return not any(_norm(k) in t for k in EVENT_ANNOUNCEMENT_STRONG_SIGNALS)
+        return not any(t.has(k) for k in EVENT_ANNOUNCEMENT_STRONG_SIGNALS)
     return False
 
 
@@ -256,11 +324,11 @@ def is_applicable(title: str, body: str = "") -> tuple[bool, str | None]:
     Returns:
         (적용여부, 제외사유). 적용되면 (True, None).
     """
-    t = _norm(title + " " + body)
+    t = _match_text(title + " " + body)
 
     for scope, kws in APPLICABILITY["excluded_entities"].items():
         for k in kws:
-            if _norm(k) not in t:
+            if not t.has(k):
                 continue
             # 2026-09-02 사용자 지시: "제1104호"(보험계약, 舊 기준서)는 업종특화로
             # 제외 대상이지만, "2020년 이자율지표 개혁 - 2단계"류 항목은 여러
@@ -271,8 +339,8 @@ def is_applicable(title: str, body: str = "") -> tuple[bool, str | None]:
                 continue
             return False, f"excluded:{scope}"
 
-    if any(_norm(k) in t for k in APPLICABILITY["foreign_jurisdiction"]):
-        if not any(_norm(k) in t for k in APPLICABILITY["foreign_exception_context"]):
+    if any(t.has(k) for k in APPLICABILITY["foreign_jurisdiction"]):
+        if not any(t.has(k) for k in APPLICABILITY["foreign_exception_context"]):
             return False, "excluded:foreign"
 
     return True, None
@@ -302,8 +370,8 @@ def is_non_target_tax_subject(category: str, title: str) -> bool:
     항상 False(다른 카테고리는 이 필터 대상이 아님)."""
     if category != "tax":
         return False
-    t = _norm(title)
-    return any(_norm(k) in t for k in NON_TARGET_TAX_SUBJECTS)
+    t = _match_text(title)
+    return any(t.has(k) for k in NON_TARGET_TAX_SUBJECTS)
 
 
 def apply_non_target_tax_subject_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -513,10 +581,10 @@ def is_foreign_standard(title: str) -> bool:
     안 B(전면 제외)로 전환하려면 이 함수를 안 쓰고 FOREIGN_STANDARD_BODIES를
     `APPLICABILITY.foreign_jurisdiction`으로 옮기면 된다(§3-3, _config.py 참고).
     """
-    t = _norm(title)
-    if not any(_norm(k) in t for k in FOREIGN_STANDARD_BODIES):
+    t = _match_text(title)
+    if not any(t.has(k) for k in FOREIGN_STANDARD_BODIES):
         return False
-    if any(_norm(k) in t for k in APPLICABILITY["foreign_exception_context"]):
+    if any(t.has(k) for k in APPLICABILITY["foreign_exception_context"]):
         return False
     return True
 
@@ -526,12 +594,12 @@ def is_standard_setter_governance(title: str) -> bool:
     Agenda Consultation)에 관한 자료인지 — 2026-10-01 사용자 지시, 전 계층 제외.
     `STANDARD_SETTER_GOVERNANCE` 참고. IASB 기준서 공개초안("IASB 공개초안 '…'")은
     terms에 안 걸려 False다."""
-    t = _norm(title)
+    t = _match_text(title)
     g = STANDARD_SETTER_GOVERNANCE
-    if any(_norm(k) in t for k in g["standalone"]):
+    if any(t.has(k) for k in g["standalone"]):
         return True
-    return (any(_norm(k) in t for k in g["context"])
-            and any(_norm(k) in t for k in g["terms"]))
+    return (any(t.has(k) for k in g["context"])
+            and any(t.has(k) for k in g["terms"]))
 
 
 def apply_standard_setter_governance_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -703,11 +771,10 @@ def matches_tax_investigation_combo(text: str) -> bool:
     조합으로만 매칭한다. keyword_score()/matched_keywords()가 tax 카테고리에서
     이 함수 결과를 추가로 반영한다.
     """
-    t = _norm(text)
-    trigger = _norm(TAX_INVESTIGATION_COMBO["trigger"])
-    if trigger not in t:
+    t = _match_text(text)
+    if not t.has(TAX_INVESTIGATION_COMBO["trigger"]):
         return False
-    return any(_norm(q) in t for q in TAX_INVESTIGATION_COMBO["qualifiers"])
+    return any(t.has(q) for q in TAX_INVESTIGATION_COMBO["qualifiers"])
 
 
 # ── 9) 세법 카테고리 노이즈 보강 (SPEC-ADDENDUM.md §5) ──────────────────────
@@ -720,35 +787,37 @@ def is_incident_noise(text: str, tier: int = 5) -> bool:
     """
     if tier == 1:
         return False
-    t = _norm(text)
-    has_incident = any(_norm(k) in t for k in INCIDENT_KEYWORDS)
+    t = _match_text(text)
+    has_incident = any(t.has(k) for k in INCIDENT_KEYWORDS)
     if not has_incident:
         return False
-    has_procedural = any(_norm(k) in t for k in PROCEDURAL_KEYWORDS)
+    has_procedural = any(t.has(k) for k in PROCEDURAL_KEYWORDS)
     return not has_procedural
 
 
 # ── 규제성 판정 게이트 (SPEC-ADDENDUM-5.md §1) ──────────────────────────────
 # 2026-11-05: 신호 바로 뒤에 "서·북"이 붙으면 책·문서 이름(지침서·안내서·가이드북)이지 제도 변경이 아니다.
 # 실측: "…초보자용 실전 주식 지침서 - 뉴스1"이 "지침"으로 통과했다. 9/1~ 뉴스 1,831건 중 판정이 바뀐 건 이 1건.
+# 2026-12-12: 공백이 남은 제목(`_match_text` 비교용)에 걸도록 신호 글자 사이에 공백을 허용한다.
 _SIGNAL_COMPOUND_RE = re.compile(
-    "(" + "|".join(sorted((re.escape(_norm(k)) for k in REGULATORY_SIGNALS), key=len, reverse=True)) + ")(서|북)")
+    "(" + "|".join(sorted((r"\s*".join(re.escape(ch) for ch in _norm(k)) for k in REGULATORY_SIGNALS),
+                          key=len, reverse=True)) + r")(서|북)")
 
 
 def has_regulatory_signal(title: str) -> bool:
     """제목에 "제도가 바뀌었다"는 신호가 있는지. L3 통과의 필요조건(§1)."""
-    t = _SIGNAL_COMPOUND_RE.sub("", _norm(title))
-    return any(_norm(k) in t for k in REGULATORY_SIGNALS)
+    t = _match_text(_SIGNAL_COMPOUND_RE.sub("", (title or "").lower()))
+    return any(t.has(k) for k in REGULATORY_SIGNALS)
 
 
 # ── 타사 홍보성 보도 제외 (SPEC-ADDENDUM-5.md §3) ───────────────────────────
 def is_corporate_pr(title: str) -> bool:
     """타사 홍보성 보도 판정. 홍보 동사가 있으면서 강한 규제 신호(제도 변경
     절차)가 없으면 홍보성으로 본다(§3)."""
-    t = _norm(title)
-    if not any(_norm(k) in t for k in CORPORATE_PR_KEYWORDS):
+    t = _match_text(title)
+    if not any(t.has(k) for k in CORPORATE_PR_KEYWORDS):
         return False
-    return not any(_norm(k) in t for k in CORPORATE_PR_STRONG_SIGNALS)
+    return not any(t.has(k) for k in CORPORATE_PR_STRONG_SIGNALS)
 
 
 # ── 개별 기업 소식 제외 (SPEC-ADDENDUM-7.md §1) ─────────────────────────────
@@ -757,7 +826,10 @@ def is_corporate_pr(title: str) -> bool:
 # "상장법인"/"상장회사"(회사 상태를 가리키는 일반 명사), "비상장"(그 부정형)은
 # 걸러내고 "상장 확정"/"상장 추진"처럼 실제 이벤트만 잡는다.
 _LISTING_EVENT_RE = re.compile(r"상장(?!사|기업|법인|회사)")
-_EMERGENCY_RE = re.compile(r"비상(?!장)")
+# 2026-12-12: "비상"은 어절 첫머리에서만 본다. 앞에 한글이 붙으면 다른 낱말의 일부다
+# ("기업 준비상황 점검" → "준비|상황"에 "비상"이 걸려 K-IFRS 제1118호 금감원 당부 기사가
+# 개별 기업 소식으로 빠졌다. 원문에 공백이 없는 한 단어 안의 일치라 `_match_text`로는 못 막는다).
+_EMERGENCY_RE = re.compile(r"(?<![가-힣])비상(?!장)")
 
 # ── 집계·통계성 보도 (2026-09-01 사용자 지시) — is_company_event()가 함께 검사 ──
 # "감사의견" 근처에 의견 종류(적정/한정/부적정/의견거절)와 퍼센트가 같이 있으면
@@ -787,17 +859,17 @@ def is_company_event(title: str) -> bool:
     2026-09-01 사용자가 실제 화면에서 이 유형의 기사를 직접 보고 "뒤에 K-IFRS가
     언급돼도 그냥 통계 기사"라고 재확인했다(2026-08-31의 반대 결정을 뒤집음).
     """
-    t = _norm(title)
+    t = _match_text(title)
     is_stat_report = (bool(_AUDIT_OPINION_STATS_RE.search(title))
                        or (bool(_PERCENT_STAT_RE.search(title))
-                           and any(_norm(k) in t for k in STATISTICAL_REPORT_SIGNALS)))
-    has_event_kw = (any(_norm(k) in t for k in COMPANY_EVENTS)
+                           and any(t.has(k) for k in STATISTICAL_REPORT_SIGNALS)))
+    has_event_kw = (any(t.has(k) for k in COMPANY_EVENTS)
                     or bool(_LISTING_EVENT_RE.search(title))
                     or bool(_EMERGENCY_RE.search(title))
                     or is_stat_report)
     if not has_event_kw:
         return False
-    if any(_norm(k) in t for k in MANUFACTURING_ACCOUNTING_CONTEXT):
+    if any(t.has(k) for k in MANUFACTURING_ACCOUNTING_CONTEXT):
         return False  # §1-2 예외
     if _AUDIT_OPINION_STATS_RE.search(title):
         # 2026-09-01 사용자 재확인: "상장사 감사의견 '적정' 97%…내년 새로운
@@ -807,7 +879,7 @@ def is_company_event(title: str) -> bool:
         # 뒤집었다 — 감사의견 통계 리드는 뒤에 K-IFRS가 언급돼도 오버라이드 없이
         # 항상 제외한다(아래 일반 STRONG_SIGNALS 오버라이드는 이 케이스를 건너뛴다).
         return True
-    return not any(_norm(k) in t for k in COMPANY_EVENT_STRONG_SIGNALS)
+    return not any(t.has(k) for k in COMPANY_EVENT_STRONG_SIGNALS)
 
 
 def is_noise_l3(text: str, tier: int, category: str) -> bool:
@@ -853,8 +925,8 @@ def match_tax_subject(text: str) -> list[str]:
     """
     if not TAX_SUBJECTS:
         return ["_all"]
-    t = _norm(text)
-    return [s["key"] for s in TAX_SUBJECTS if any(_norm(k) in t for k in s["keywords"])]
+    t = _match_text(text)
+    return [s["key"] for s in TAX_SUBJECTS if any(t.has(k) for k in s["keywords"])]
 
 
 def configured_tax_laws() -> list[str]:
@@ -1335,10 +1407,10 @@ def is_foreign_news_only(title: str, domain: str | None = None) -> bool:
     """
     if _is_foreign_news_domain(domain):
         return True
-    t = _norm(title)
-    if not any(_norm(k) in t for k in FOREIGN_NEWS_SIGNALS):
+    t = _match_text(title)
+    if not any(t.has(k) for k in FOREIGN_NEWS_SIGNALS):
         return False
-    return not any(_norm(k) in t for k in APPLICABILITY["foreign_exception_context"])
+    return not any(t.has(k) for k in APPLICABILITY["foreign_exception_context"])
 
 
 def is_foreign_tax_news(category: str, title: str) -> bool:
@@ -1375,12 +1447,12 @@ def is_other_industry_tax(title: str) -> bool:
     제목에 `OTHER_INDUSTRY_TAX_INDUSTRIES` 산업명과 `OTHER_INDUSTRY_TAX_MEASURES` 세제 단어가
     같이 있으면 True. 업종 무관 세제(`OTHER_INDUSTRY_TAX_GENERAL_MEASURES`)나 당사 업종
     (`OUR_INDUSTRY_KEYWORDS`)이 제목에 있으면 False. 카테고리·계층 무관."""
-    t = _norm(title or "")
-    if not any(_norm(k) in t for k in OTHER_INDUSTRY_TAX_INDUSTRIES):
+    t = _match_text(title or "")
+    if not any(t.has(k) for k in OTHER_INDUSTRY_TAX_INDUSTRIES):
         return False
-    if not any(_norm(k) in t for k in OTHER_INDUSTRY_TAX_MEASURES):
+    if not any(t.has(k) for k in OTHER_INDUSTRY_TAX_MEASURES):
         return False
-    if any(_norm(k) in t for k in OTHER_INDUSTRY_TAX_GENERAL_MEASURES + OUR_INDUSTRY_KEYWORDS):
+    if any(t.has(k) for k in OTHER_INDUSTRY_TAX_GENERAL_MEASURES + OUR_INDUSTRY_KEYWORDS):
         return False
     return True
 
@@ -1389,10 +1461,10 @@ def is_industry_tax_program(title: str) -> bool:
     """2026-12-04: 특정 산업 전용 세제를 제도명으로 잡는다("국내생산세액공제" 등,
     `INDUSTRY_TAX_PROGRAMS`). 업종 규칙(`is_other_industry_tax`)과 예외는 같고, 조치 단어는
     요구하지 않는다(제도명 자체가 세제)."""
-    t = _norm(title or "")
-    if not any(_norm(k) in t for k in INDUSTRY_TAX_PROGRAMS):
+    t = _match_text(title or "")
+    if not any(t.has(k) for k in INDUSTRY_TAX_PROGRAMS):
         return False
-    if any(_norm(k) in t for k in OTHER_INDUSTRY_TAX_GENERAL_MEASURES + OUR_INDUSTRY_KEYWORDS):
+    if any(t.has(k) for k in OTHER_INDUSTRY_TAX_GENERAL_MEASURES + OUR_INDUSTRY_KEYWORDS):
         return False
     return True
 
@@ -1468,12 +1540,12 @@ def apply_blog_community_filter(items: list[dict]) -> tuple[list[dict], list[dic
 def is_internal_activity(title: str) -> bool:
     """제목에 내부 인원(직원·공무원·임직원 …)과 교육·연수가 같이 있으면 그 조직 안의 일.
     주체(공적 기관/기업)는 따지지 않는다. 의무화·개정안·입법예고 등 제도 신호가 있으면 통과."""
-    t = _norm(title)
-    if not any(_norm(k) in t for k in INTERNAL_AUDIENCE_KEYWORDS):
+    t = _match_text(title)
+    if not any(t.has(k) for k in INTERNAL_AUDIENCE_KEYWORDS):
         return False
-    if not any(_norm(k) in t for k in INTERNAL_TRAINING_KEYWORDS):
+    if not any(t.has(k) for k in INTERNAL_TRAINING_KEYWORDS):
         return False
-    return not any(_norm(k) in t for k in INTERNAL_ACTIVITY_OVERRIDE)
+    return not any(t.has(k) for k in INTERNAL_ACTIVITY_OVERRIDE)
 
 
 def apply_internal_activity_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -1558,8 +1630,8 @@ def is_company_self_activity(title: str) -> bool:
     if not subject or is_public_or_non_entity_subject(subject):
         return False
     # 강한 제도 신호 오버라이드는 두지 않는다(`_config.SELF_ACTIVITY_*` 주석 참고).
-    t = _norm(title)
-    return not any(_norm(k) in t for k in MANUFACTURING_ACCOUNTING_CONTEXT)  # §1-2 예외와 동일
+    t = _match_text(title)
+    return not any(t.has(k) for k in MANUFACTURING_ACCOUNTING_CONTEXT)  # §1-2 예외와 동일
 
 
 def apply_company_self_activity_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -1592,8 +1664,8 @@ def is_opinion_piece(title: str) -> bool:
     m = _BRACKET_PREFIX_RE.match(title or "")
     if not m:
         return False
-    prefix = _norm(m.group(0))
-    return any(_norm(k) in prefix for k in OPINION_PREFIX_KEYWORDS)
+    prefix = _match_text(m.group(0))
+    return any(prefix.has(k) for k in OPINION_PREFIX_KEYWORDS)
 
 
 def apply_opinion_piece_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -1639,7 +1711,7 @@ def reader_content_kind(title: str) -> str | None:
     행사·도서는 주최·발간 주체가 공적 기관이면 None(제도 내용을 알리는 자리) — 교육 상품과 말머리는 주체 무관.
     """
     m = _BRACKET_PREFIX_RE.match(title or "")
-    if m and any(_norm(k) in _norm(m.group(0)) for k in READER_BRACKET_LABELS):
+    if m and any(_match_text(m.group(0)).has(k) for k in READER_BRACKET_LABELS):
         return "bracket"
     h = _READER_HEAD_RE.search(clean_title_for_compare(title))
     if not h:
