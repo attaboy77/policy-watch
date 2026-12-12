@@ -150,25 +150,38 @@ def fetch_data_board(*, fetch_attachments: bool = True) -> list[dict]:
     resp = _http.get(B2_LIST_URL, headers={"User-Agent": FSS_UA})
     soup = BeautifulSoup(resp.text, "html.parser")
     items: list[dict] = []
+    _ROW_ERRORS["b2"] = 0
 
     for row in soup.select("table tbody tr"):
-        cells = row.find_all("td")
-        title_cell = row.select_one("td.title a")
-        if title_cell is None or len(cells) < 4:
+        title, url = "", None
+        try:  # 2026-12-12(위험 6번): 행 단위 격리 — 11/13 kasb·fsc, 11/14 press·notes와 같은 방식
+            cells = row.find_all("td")
+            title_cell = row.select_one("td.title a")
+            if title_cell is None or len(cells) < 4:
+                continue
+            title = title_cell.get_text(strip=True)
+            href = title_cell.get("href", "")
+            if not title or not href:
+                continue
+            url = href if href.startswith("http") else f"{FSS_BASE}{href}"
+            published_at = cells[3].get_text(strip=True) or None
+            if published_at is not None:
+                # 전엔 _build_item() 안에서 해석하다 예외가 나 B2 전체가 멈췄다(형식 확인만, 값은 그대로).
+                _parse_iso_date(published_at)
+            if is_event_announcement(title):  # ADDENDUM-4 §1 + ADDENDUM-7 §4
+                _excluded_log.skip(source="금융감독원", reason="collect:event_announcement", title=title,
+                                   url=url, category="icfr")
+                continue
+            doc_type = doc_type_of(title, source_tier=1)
+            item = _build_item(title=title, url=url, published_at=published_at,
+                                doc_type=doc_type, domain="fss.or.kr", source_name="금융감독원")
+        except Exception as exc:  # noqa: BLE001
+            _ROW_ERRORS["b2"] += 1
+            shown = title or "(제목 없음)"
+            print(f"[fss] b2 행 건너뜀: {shown} — {exc}")
+            _excluded_log.skip(source="금융감독원", reason="collect:row_parse_error",
+                               title=f"{shown} — {exc}", url=url, category="icfr")
             continue
-        title = title_cell.get_text(strip=True)
-        href = title_cell.get("href", "")
-        if not title or not href:
-            continue
-        url = href if href.startswith("http") else f"{FSS_BASE}{href}"
-        if is_event_announcement(title):  # ADDENDUM-4 §1 + ADDENDUM-7 §4
-            _excluded_log.skip(source="금융감독원", reason="collect:event_announcement", title=title,
-                               url=url, category="icfr")
-            continue
-        published_at = cells[3].get_text(strip=True) or None
-        doc_type = doc_type_of(title, source_tier=1)
-        item = _build_item(title=title, url=url, published_at=published_at,
-                            doc_type=doc_type, domain="fss.or.kr", source_name="금융감독원")
         if fetch_attachments:
             time.sleep(SLEEP_BETWEEN_REQUESTS)
             try:
@@ -183,6 +196,10 @@ def fetch_data_board(*, fetch_attachments: bool = True) -> list[dict]:
         if not has_fiscal_year_override(item["id"]):
             _gap_log.record(source="금융감독원(fss.or.kr)", category="icfr", title=title, url=url)
     return items
+
+
+# 2026-12-12: B2 행 해석 실패 수(kasb `_ROW_ERRORS`와 같은 방식 — fetch_data_board()의 반환형은 그대로 둔다).
+_ROW_ERRORS: dict[str, int] = {}
 
 
 def fetch_kicfr_guidelines() -> list[dict]:
@@ -451,15 +468,22 @@ def fetch() -> list[dict]:
 
     2026-11-14: press(보도자료)·notes(주석공시 모범사례) 추가. 이 둘은 행 단위 격리 +
     "목록 행을 읽었는데 관련 항목이 없으면 정상 0건" 기준(fsc 11/13 방식) — 예외·행 0개·
-    행 해석 실패만 부분 실패다. B2·B3의 "0건 = 실패" 기준은 그대로 둔다."""
+    행 해석 실패만 부분 실패다. B2·B3의 "0건 = 실패" 기준은 그대로 둔다.
+
+    2026-12-12(위험 6번): B2도 행 단위 격리 — 행 해석 실패 1건 이상이면 b2 부분 실패(나머지 행은 살림)."""
     out: list[dict] = []
     failed: dict[str, str] = {}
+    _ROW_ERRORS.clear()
     try:
         got = fetch_data_board()
         if got:
             out.extend(got)
         else:
             failed["b2"] = "결과 0건(목록 행 없음 또는 파싱 실패)"
+        # 2026-12-12: 행 해석 실패가 1건 이상이면 부분 실패(kasb·fsc와 같은 판정). 살린 행은 그대로 쓴다.
+        if _ROW_ERRORS.get("b2"):
+            failed["b2"] = (failed.get("b2", "") + " / " if "b2" in failed else "") + \
+                f"행 {_ROW_ERRORS['b2']}개 해석 실패(건너뜀, EXCLUDED_LOG collect:row_parse_error)"
     except Exception as exc:  # noqa: BLE001
         failed["b2"] = str(exc)
     if "b2" in failed:

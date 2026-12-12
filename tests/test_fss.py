@@ -258,3 +258,106 @@ def test_press_id_does_not_change_with_list_query_params(monkeypatch):
         ids.append((items[0]["id"], items[0]["urls"]["official"]))
     assert ids[0] == ids[1]
     assert ids[0][1] == "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=240494&menuNo=200218"
+
+
+# ── 2026-12-12(위험 6번): B2 행 단위 격리 ───────────────────────────────────────────
+def _b2_row(ntt, title, date):
+    """실제 B0000155 목록 행 구조(2026-12-12 실측)를 줄인 것: 번호 / 제목 / 담당부서 / 등록일 / 첨부."""
+    return (f'<tr><td class="num"> {ntt} </td><td class="title"><a href="/fss/bbs/B0000155/view.do?nttId={ntt}'
+            f'&amp;menuNo=201177&amp;pageIndex=1">{title}</a></td><td>회계감독국</td><td>{date}</td>'
+            f'<td><a href="/fss/cmmn/file/fileDown.do?atchFileId=x{ntt}&amp;fileSn=1"><span class="name">{title}.hwpx</span></a></td></tr>')
+
+
+def _b2_page(monkeypatch, rows):
+    from sources import _excluded_log, _gap_log
+    _excluded_log.clear()
+    monkeypatch.setattr(fss._http, "get", lambda url, **kw: SimpleNamespace(
+        text="<table><tbody>" + "".join(rows) + "</tbody></table>"))
+    monkeypatch.setattr(_gap_log, "record", lambda **kw: None)
+    return _excluded_log
+
+
+B2_ROWS = [_b2_row(208328, "내부회계관리제도 관련 FAQ('26.12)", "2025-12-23"),
+           _b2_row(208001, "내부회계관리제도 평가 및 보고 가이드라인", "2025-11-03"),
+           _b2_row(207500, "내부회계관리제도 설계 및 운영 개념체계", "2025-06-30")]
+
+
+def test_b2_bad_date_row_is_skipped_others_kept(monkeypatch):
+    log = _b2_page(monkeypatch, [B2_ROWS[0], _b2_row(1, "기간형 날짜 행", "2026-10-30 ~ 2026-11-06"), *B2_ROWS[1:]])
+    items = fss.fetch_data_board(fetch_attachments=False)
+    assert [it["published_at"] for it in items] == ["2025-12-23", "2025-11-03", "2025-06-30"]
+    assert fss._ROW_ERRORS["b2"] == 1
+    (ex,) = log.excluded()
+    assert ex["reason"] == "collect:row_parse_error" and ex["title"].startswith("기간형 날짜 행 — ")
+    assert "nttId=1" in ex["url"]
+
+
+def test_b2_several_bad_rows(monkeypatch):
+    bad = [_b2_row(1, "점 구분 날짜", "2025.12.23"), _b2_row(2, "기간형", "2026-10-30 ~ 2026-11-06"),
+           _b2_row(3, "없는 날짜", "2025-02-30")]
+    log = _b2_page(monkeypatch, [bad[0], B2_ROWS[0], bad[1], B2_ROWS[1], bad[2]])
+    items = fss.fetch_data_board(fetch_attachments=False)
+    assert len(items) == 2 and fss._ROW_ERRORS["b2"] == 3
+    assert [e["reason"] for e in log.excluded()] == ["collect:row_parse_error"] * 3
+
+
+def test_b2_empty_date_is_still_kept_as_before(monkeypatch):
+    # 등록일 칸이 빈 행은 전에도 published_at=None으로 살렸다 — 그대로(행 해석 실패 아님).
+    _b2_page(monkeypatch, [_b2_row(5, "날짜 빈 행", "")])
+    items = fss.fetch_data_board(fetch_attachments=False)
+    assert items[0]["published_at"] is None and fss._ROW_ERRORS["b2"] == 0
+
+
+def test_b2_row_errors_make_b2_partial_failure(monkeypatch):
+    monkeypatch.setattr(fss, "fetch_kicfr_guidelines", lambda: [B3])
+    _b2_page(monkeypatch, [B2_ROWS[0], _b2_row(1, "깨진 행", "2025.12.23"), _b2_row(2, "깨진 행2", "미정")])
+    with pytest.raises(sh.PartialFetch) as ei:
+        fss.fetch()
+    pf = ei.value
+    assert pf.failed == {"b2": "행 2개 해석 실패(건너뜀, EXCLUDED_LOG collect:row_parse_error)"}
+    assert [fss.part_of(it) for it in pf.items] == ["b2", "b3"]  # 살린 B2 행은 그대로 실린다
+
+
+def test_b2_all_rows_bad_is_zero_and_row_errors(monkeypatch):
+    monkeypatch.setattr(fss, "fetch_kicfr_guidelines", lambda: [B3])
+    _b2_page(monkeypatch, [_b2_row(1, "깨진 행", "2025.12.23")])
+    with pytest.raises(sh.PartialFetch) as ei:
+        fss.fetch()
+    assert ei.value.failed["b2"].startswith("결과 0건") and "행 1개 해석 실패" in ei.value.failed["b2"]
+
+
+def test_b2_clean_page_has_no_row_errors(monkeypatch):
+    monkeypatch.setattr(fss, "fetch_kicfr_guidelines", lambda: [B3])
+    _b2_page(monkeypatch, B2_ROWS)
+    out = fss.fetch()
+    assert len(out) == 4 and fss._ROW_ERRORS == {"b2": 0}
+
+
+def test_b2_row_failure_then_recovery_no_resend(monkeypatch, tmp_path):
+    """실제 fss.fetch()를 main.collect_all에 넣어 정상 → 깨진 행 2개 → 복구. 빠졌던 행은 전일 캐시로
+    메워지고(이번에 없는 id만), 복구 날 신규 후보가 0건이어야 한다."""
+    from sources import main, notify_mail
+    monkeypatch.setattr(sh, "CACHE_PATH", str(tmp_path / "c.json"))
+    monkeypatch.setattr(sh, "HEALTH_PATH", str(tmp_path / "h.json"))
+    monkeypatch.setattr(fss, "fetch_kicfr_guidelines", lambda: [B3])
+    monkeypatch.setattr(main, "OFFICIAL_SOURCES", [("fss", fss.fetch)])
+    monkeypatch.setattr(main, "NEWS_SOURCES", [])
+
+    def run(rows):
+        _b2_page(monkeypatch, rows)
+        return main.collect_all()
+
+    day0, _, f0 = run(B2_ROWS)
+    broken = [B2_ROWS[0].replace("2025-12-23", "2025.12.23"),
+              B2_ROWS[1].replace("2025-11-03", "2025-10-30 ~ 2025-11-06"), B2_ROWS[2]]
+    day1, ok1, f1 = run(broken)
+    h1 = sh.load_health()["fss_b2"]["consecutive_failures"]
+    day2, _, f2 = run(B2_ROWS)
+
+    assert f0 == [] and len(day0) == 4
+    assert ok1 == ["fss"] and [f["name"] for f in f1] == ["fss_b2"] and f1[0]["fallback_count"] == 2
+    assert sorted(it["id"] for it in day1) == sorted(it["id"] for it in day0)  # 깨진 2행은 전일분으로
+    assert len(day1) == len({it["id"] for it in day1})  # 중복 없음
+    assert h1 == 1
+    assert f2 == [] and sh.load_health()["fss_b2"]["consecutive_failures"] == 0
+    assert notify_mail.find_new_items(day1, day2) == []
