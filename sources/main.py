@@ -77,7 +77,9 @@ ALLOW_EMPTY_SOURCES = {"moef", "fsc", "policy_briefing", "lawmaking",
 SUB_SOURCES = {"fss": ("b2", "b3", "press", "notes", "cases"),  # fss press·notes, fsc notice: 11/14
                "kasb": ("notices", "qna", "schedule"),  # kasb·fsc list: 11/13
                "fsc": ("list", "notice"),
-               "assembly": ("bills",)}  # 2026-12-11: 관심 의안 일부 조회 실패(어느 의안인지는 사유에)
+               "assembly": ("bills",),  # 2026-12-11: 관심 의안 일부 조회 실패(어느 의안인지는 사유에)
+               # 2026-12-12(위험 3번): 법령(검색 루트)별 — 키가 법령명이라 [점검]에 어느 법령인지 바로 보인다.
+               "law_api": tuple(law_api.search_roots())}
 
 
 def _fetch_with_timeout(fetch_fn, *, timeout: float):

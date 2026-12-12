@@ -459,3 +459,63 @@ class TestCollectAllPartialFallback:
         for name, parts in main.SUB_SOURCES.items():
             for part in parts:
                 assert f"{name}_{part}" in main.SOURCE_LABELS
+
+
+class TestLawApiPartialFailure:
+    """2026-12-12(위험 3번): 실제 law_api.fetch()로 법인세법 검색만 실패 → 복구까지."""
+
+    ROOTS = ["법인세법", "소득세법"]
+
+    def _search(self, fail_root):
+        from sources import law_api
+
+        def fake_search_law(root_name, *, oc=None, wanted=None):
+            if root_name == fail_root:
+                raise RuntimeError("HTTP 502 Bad Gateway")
+            return [{"법령명한글": n, "법령ID": n, "법령일련번호": f"{len(n)}{ord(n[0])}",
+                     "공포일자": "20260101", "제개정구분명": "일부개정", "소관부처명": "재정경제부",
+                     "시행일자": "20260101"}
+                    for n in (root_name, f"{root_name} 시행령")]
+        return fake_search_law
+
+    def _run(self, monkeypatch, fail_root):
+        from sources import law_api
+        monkeypatch.setattr(law_api, "search_law", self._search(fail_root))
+        monkeypatch.setattr(law_api, "revision_reason", lambda *a, **kw: None)
+        monkeypatch.setattr(law_api, "_configured_law_names",
+                            lambda: [n for r in self.ROOTS for n in (r, f"{r} 시행령")])
+        monkeypatch.setattr(time, "sleep", lambda s: None)
+        monkeypatch.setattr(main, "OFFICIAL_SOURCES", [("law_api", law_api.fetch)])
+        monkeypatch.setattr(main, "NEWS_SOURCES", [])
+        monkeypatch.setitem(main.SUB_SOURCES, "law_api", tuple(self.ROOTS))
+        return main.collect_all()
+
+    def test_one_law_fails_then_recovers_without_resend(self, monkeypatch, tmp_path):
+        from sources import notify_mail
+        _isolate_cache_health(monkeypatch, tmp_path)
+        day0, _, f0 = self._run(monkeypatch, None)
+        assert len(day0) == 4 and f0 == []
+
+        day1, ok1, f1 = self._run(monkeypatch, "법인세법")
+        assert ok1 == ["law_api"]
+        assert [f["name"] for f in f1] == ["law_api_법인세법"]
+        assert f1[0]["used_fallback"] and f1[0]["fallback_count"] == 2
+        assert "HTTP 502" in f1[0]["reason"]
+        assert sorted(it["id"] for it in day1) == sorted(it["id"] for it in day0)  # 전일분으로 메워짐
+        health = sh.load_health()
+        assert health["law_api"]["consecutive_failures"] == 0
+        assert health["law_api_법인세법"]["consecutive_failures"] == 1
+        assert "HTTP 502" in health["law_api_법인세법"]["last_failure_reason"]
+        assert health["law_api_소득세법"]["consecutive_failures"] == 0
+        lines = notify_mail.fallback_notice_lines({"sources_failed": f1})
+        assert lines and lines[0].startswith("법제처(법인세법) 수집 실패로 전일 데이터 사용")
+
+        day2, _, f2 = self._run(monkeypatch, None)  # 복구
+        assert f2 == []
+        assert notify_mail.find_new_items(day1, day2) == []  # 빠졌던 건이 신규로 다시 안 나감
+        assert sh.load_health()["law_api_법인세법"]["consecutive_failures"] == 0
+
+    def test_labels_for_configured_law_roots(self):
+        from sources import law_api
+        for root in law_api.search_roots():
+            assert main.SOURCE_LABELS[f"law_api_{root}"] == f"법제처({root})"

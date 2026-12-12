@@ -29,6 +29,7 @@ from datetime import date, datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 from . import _excluded_log, _http
+from ._source_health import PartialFetch
 from ._config import TAX_SUBJECTS
 from ._utils import keyword_score, matched_keywords, make_id_exact, final_score, recency_score
 
@@ -58,6 +59,18 @@ def _configured_law_names() -> list[str]:
         for law_name in subject.get("laws", []):
             seen.setdefault(law_name, None)
     return list(seen) or _FALLBACK_LAW_NAMES
+
+
+def search_roots(law_names: list[str] | None = None) -> list[str]:
+    """검색 루트(본법 이름) 목록 — `fetch()`가 루트마다 한 번 검색한다.
+    2026-12-12: 부분 실패의 부분 키이기도 하다(main.SUB_SOURCES["law_api"], health 키 `law_api_{루트}`)."""
+    return sorted({_search_root(name) for name in (law_names or _configured_law_names())})
+
+
+def part_of(item: dict) -> str | None:
+    """캐시 항목이 어느 검색 루트에서 왔는지 — 부분 폴백용(main.SUB_SOURCES["law_api"])."""
+    name = (item.get("law_meta") or {}).get("law_name") or item.get("title")
+    return _search_root(name) if name else None
 
 _MINISTRY_NAME_FIX = {"기획재정부": "재정경제부"}  # 2026.1.2 개편 전 명칭 → 현행 명칭
 _KST = timezone(timedelta(hours=9))
@@ -183,6 +196,11 @@ def search_law(law_name: str, *, oc: str | None = None, wanted: set[str] | None 
         "OC": oc or _oc(), "target": "law", "type": "XML", "query": law_name,
     }, label=f"검색 '{law_name}'")
     root = ET.fromstring(resp.content)
+    if root.tag == "Response":
+        # 2026-12-12: 오류 응답(HTTP 200, 예: "사용자 정보 검증에 실패하였습니다." — IP 미등록)을
+        # 빈 검색 결과로 읽지 않고 사유를 그대로 올린다(fetch()가 그 법령의 부분 실패로 기록).
+        raise RuntimeError("법제처 오류 응답: " + " ".join(
+            t for t in (_tag_text(root, "result"), _tag_text(root, "msg")) if t))
     wanted = wanted or {law_name, f"{law_name} 시행령", f"{law_name} 시행규칙"}
     out = []
     for law in root.findall("law"):
@@ -269,6 +287,12 @@ def fetch(law_names: list[str] | None = None) -> list[dict]:
     시행령·시행규칙까지 딸려오므로), `law_names`에 정확히 속하는 것만 채택한다.
     법령 하나 조회가 실패해도 나머지는 계속 진행한다(SPEC §9-4).
 
+    2026-12-12(위험 3번): 루트 검색 실패를 print만 하고 넘기던 것을 드러낸다 — 일부 루트만
+    실패하면 `PartialFetch(failed={루트: 사유})`로 올려 main이 그 루트만 전일 캐시로 채우고
+    source_health(`law_api_{루트}`)·[점검] 메일에 남기게 한다. 전부 실패하면 일반 예외(소스 단위
+    폴백). 검색은 됐는데 루트에 해당하는 법령이 0건인 것도 실패로 본다(설정된 법령은 늘 있어야
+    하므로 — 오류 응답을 빈 결과로 읽은 것). 개정이유 조회 실패는 항목이 남으므로 그대로 둔다.
+
     2026-09-08: 상세 조회(`law_detail()`, lawService.do)는 **본법(검색 루트와
     이름이 같은 항목)에만** 한다 — 시행일자는 이제 `search_law()` 응답에서
     바로 나오므로(위 docstring 참고) 시행령/시행규칙까지 상세 조회할 필요가
@@ -291,8 +315,9 @@ def fetch(law_names: list[str] | None = None) -> list[dict]:
     oc = _oc()
     items: list[dict] = []
     wanted = set(law_names or _configured_law_names())
-    roots = sorted({_search_root(name) for name in wanted})
+    roots = search_roots(sorted(wanted))
     skipped_for_budget: list[str] = []
+    failed: dict[str, str] = {}
 
     for i, root_name in enumerate(roots):
         if i > 0:
@@ -301,6 +326,11 @@ def fetch(law_names: list[str] | None = None) -> list[dict]:
             matches = search_law(root_name, oc=oc, wanted=wanted)
         except Exception as exc:  # noqa: BLE001
             print(f"[law_api] '{root_name}' 검색 실패: {exc}")
+            failed[root_name] = f"검색 실패: {exc}"
+            continue
+        if not matches:
+            print(f"[law_api] '{root_name}' 검색 결과에 해당 법령 0건")
+            failed[root_name] = "검색 결과에 해당 법령 0건"
             continue
         for m in matches:
             title = m["법령명한글"]
@@ -359,6 +389,11 @@ def fetch(law_names: list[str] | None = None) -> list[dict]:
     with_reason = sum(1 for it in items if it["revision_reason"])
     print(f"[law_api] fetch() 완료 - 요청 {_request_count}회, 총 {total_elapsed:.2f}초, {len(items)}건"
           f" (개정이유 {with_reason}건)")
+    if failed and len(failed) == len(roots):
+        raise RuntimeError("법령 전부 조회 실패: " + "; ".join(f"{r} {e}" for r, e in failed.items()))
+    if failed:
+        print(f"[law_api] 일부 법령 조회 실패 {len(failed)}/{len(roots)}: {', '.join(failed)}")
+        raise PartialFetch(items, failed, part_of)
     return items
 
 

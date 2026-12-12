@@ -175,16 +175,71 @@ class TestFetchRevisionReasons:
         assert items[0]["effective_date"] == "2026-07-01"
         assert items[0]["revision_reason"] is None
 
-    def test_search_failure_skips_root_without_crashing(self, monkeypatch):
+    def test_all_roots_failed_raises(self, monkeypatch):
+        # 2026-12-12: 전부 실패면 일반 예외(소스 단위 폴백). 예전엔 []를 돌려 main이 "0건"으로 잡았다.
         def fake_search_law(root_name, *, oc=None, wanted=None):
             raise RuntimeError("lawSearch.do 실패")
 
         monkeypatch.setattr(law_api, "search_law", fake_search_law)
         monkeypatch.setattr(time, "sleep", lambda s: None)
 
-        items = law_api.fetch(law_names=["테스트법"])
+        with pytest.raises(RuntimeError, match="법령 전부 조회 실패"):
+            law_api.fetch(law_names=["테스트법"])
 
-        assert items == []
+
+def test_search_law_error_response_raises(monkeypatch):
+    # 2026-12-12: IP 미등록 등 오류 응답(HTTP 200)을 빈 결과로 읽지 않는다(로컬 실측 응답).
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><Response><result>사용자 정보 검증에 실패하였습니다.</result>'
+           '<msg>OPEN API 호출 시 사용자 검증을 위하여 정확한 서버장비의 IP주소 및 도메인주소를 등록해 주세요.</msg>'
+           '</Response>').encode()
+    monkeypatch.setattr(law_api._http, "get_govt", lambda *a, **kw: _FakeResp(xml))
+    with pytest.raises(RuntimeError, match="사용자 정보 검증에 실패"):
+        law_api.search_law("법인세법", oc="x")
+
+
+class TestFetchPartialFailure:
+    """2026-12-12(위험 3번): 루트 일부만 실패하면 PartialFetch — 그 루트만 전일 캐시로."""
+
+    NAMES = ["가법", "가법 시행령", "나법", "다법"]
+
+    def _run(self, monkeypatch, fail: dict):
+        def fake_search_law(root_name, *, oc=None, wanted=None):
+            if fail.get(root_name) == "raise":
+                raise RuntimeError("HTTP 502")
+            if fail.get(root_name) == "empty":
+                return []
+            names = [n for n in wanted if law_api._search_root(n) == root_name]
+            return [{"법령명한글": n, "법령ID": n, "법령일련번호": str(abs(hash(n)) % 10**6),
+                     "공포일자": "20260101", "제개정구분명": "일부개정",
+                     "소관부처명": "재정경제부", "시행일자": "20260101"} for n in sorted(names)]
+        monkeypatch.setattr(law_api, "search_law", fake_search_law)
+        monkeypatch.setattr(law_api, "revision_reason", lambda *a, **kw: None)
+        monkeypatch.setattr(time, "sleep", lambda s: None)
+        return law_api.fetch(law_names=self.NAMES)
+
+    def test_one_root_fails(self, monkeypatch):
+        with pytest.raises(law_api.PartialFetch) as ei:
+            self._run(monkeypatch, {"나법": "raise"})
+        pf = ei.value
+        assert sorted(it["title"] for it in pf.items) == ["가법", "가법 시행령", "다법"]
+        assert list(pf.failed) == ["나법"] and "HTTP 502" in pf.failed["나법"]
+        assert {pf.part_of(it) for it in pf.items} == {"가법", "다법"}
+
+    def test_zero_matches_counts_as_failure(self, monkeypatch):
+        with pytest.raises(law_api.PartialFetch) as ei:
+            self._run(monkeypatch, {"다법": "empty"})
+        assert ei.value.failed == {"다법": "검색 결과에 해당 법령 0건"}
+
+    def test_all_ok_returns_list(self, monkeypatch):
+        assert len(self._run(monkeypatch, {})) == 4
+
+    def test_part_of_uses_root_of_law_name(self):
+        assert law_api.part_of({"law_meta": {"law_name": "가법 시행규칙"}}) == "가법"
+        assert law_api.part_of({"title": "나법 시행령"}) == "나법"
+        assert law_api.part_of({}) is None
+
+    def test_search_roots(self):
+        assert law_api.search_roots(self.NAMES) == ["가법", "나법", "다법"]
 
 
 # lsRvsDocInfoR.do 실제 구조(2026-10-01 실측)를 줄인 것.

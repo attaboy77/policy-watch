@@ -857,6 +857,13 @@ K-IFRS 적용 대상이며 금융업·공공기관·비영리법인이 아니다
 
 TAX_SUBJECTS, TAX_FEATURES = _load_tax_subjects()
 
+# 2026-12-12(위험 3번): law_api 법령별 부분 실패 라벨(main.SUB_SOURCES["law_api"] = 검색 루트).
+# notify_mail은 main을 안 거치고 따로 실행되므로 여기서 등록한다. 루트 = 본법 이름(law_api._search_root).
+for _subject in TAX_SUBJECTS:
+    for _law in _subject.get("laws", []):
+        _root = _law.removesuffix(" 시행규칙").removesuffix(" 시행령")
+        SOURCE_LABELS.setdefault(f"law_api_{_root}", f"법제처({_root})")
+
 # ── 소스 활성/비활성 설정 (2026-09-09 사용자 지시) ──────────────────────────
 # moef/fsc/policy_briefing 3개가 프록시 경유 시 0건 반환(캐시도 없어서 폴백할
 # 데도 없음, 원인 미규명 — docs/NEXT.md 참고)하며 로그/메일에 계속 실패
