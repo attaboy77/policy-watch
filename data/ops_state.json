@@ -66,7 +66,8 @@
     "2026-12-13T01:04:14+09:00",
     "2026-12-13T06:04:12+09:00",
     "2026-12-13T18:20:48+09:00",
-    "2026-12-13T23:59:46+09:00"
+    "2026-12-13T23:59:46+09:00",
+    "2026-12-14T05:23:10+09:00"
   ],
   "mail_pending": {
     "38fba265ef1227a4": {
@@ -80,7 +81,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-13",
-        "collected_at": "2026-12-13T23:58:53+09:00",
+        "collected_at": "2026-12-14T05:22:16+09:00",
         "effective_date": null,
         "source": {
           "name": "ESG경제",
@@ -131,7 +132,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-13",
-        "collected_at": "2026-12-13T23:58:53+09:00",
+        "collected_at": "2026-12-14T05:22:16+09:00",
         "effective_date": null,
         "source": {
           "name": "daily.hankooki.com",
@@ -181,7 +182,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-13",
-        "collected_at": "2026-12-13T23:58:53+09:00",
+        "collected_at": "2026-12-14T05:22:16+09:00",
         "effective_date": null,
         "source": {
           "name": "biz.chosun.com",
