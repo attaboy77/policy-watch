@@ -1,7 +1,5 @@
 {
   "runs": [
-    "2026-11-14T10:57:17+09:00",
-    "2026-11-14T14:14:55+09:00",
     "2026-11-15T10:29:39+09:00",
     "2026-11-15T18:22:34+09:00",
     "2026-11-15T18:27:52+09:00",
@@ -67,164 +65,15 @@
     "2026-12-13T06:04:12+09:00",
     "2026-12-13T18:20:48+09:00",
     "2026-12-13T23:59:46+09:00",
-    "2026-12-14T05:23:10+09:00"
+    "2026-12-14T05:23:10+09:00",
+    "2026-12-14T18:45:06+09:00"
   ],
-  "mail_pending": {
-    "38fba265ef1227a4": {
-      "held_on": "2026-12-13",
-      "item": {
-        "id": "38fba265ef1227a4",
-        "category": "esg",
-        "doc_type": "보도자료",
-        "stage": "참고",
-        "title": "ESG 공시 유예, 준비하라는 것이지 쉬라는 게 아니다 - ESG경제",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-12-13",
-        "collected_at": "2026-12-14T05:22:16+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "ESG경제",
-          "domain": "https://www.esgeconomy.com",
-          "tier": 2,
-          "type": "news"
-        },
-        "trust_score": 80,
-        "keyword_score": 20,
-        "final_score": 65.0,
-        "matched_keywords": [
-          "ESG 공시"
-        ],
-        "urls": {
-          "news": "https://www.esgeconomy.com/news/articleView.html?idxno=17748",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 1,
-        "duplicate_sources": [
-          "ESG경제",
-          "ESG경제"
-        ],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-12-13"
-      }
-    },
-    "113aef2f5cfac775": {
-      "held_on": "2026-12-13",
-      "item": {
-        "id": "113aef2f5cfac775",
-        "category": "tax",
-        "doc_type": "제·개정",
-        "stage": "확정",
-        "title": "국회 앞 집회 예고한 렌터카 업계…'지방세법 개정 시 중소업체 궤멸' - 데일리한국",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-12-13",
-        "collected_at": "2026-12-14T05:22:16+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "daily.hankooki.com",
-          "domain": "https://daily.hankooki.com",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 32.0,
-        "matched_keywords": [
-          "세법",
-          "지방세",
-          "지방세법"
-        ],
-        "urls": {
-          "news": "https://daily.hankooki.com/news/articleView.html?idxno=1434794",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-12-13"
-      }
-    },
-    "64ab8c34f0f39b26": {
-      "held_on": "2026-12-13",
-      "item": {
-        "id": "64ab8c34f0f39b26",
-        "category": "kifrs",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "내년부터 K-IFRS 1118호 도입…금감원, 기업에 사전준비 주문 - Chosunbiz",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-10-13",
-        "collected_at": "2026-12-14T05:22:16+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "biz.chosun.com",
-          "domain": "https://biz.chosun.com",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 17.0,
-        "matched_keywords": [
-          "K-IFRS"
-        ],
-        "urls": {
-          "news": "https://biz.chosun.com/stock/stock_general/2026/10/13/KHZI7Q2GX5DNRI7IM7C5SY3SRY/",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-10-15"
-      }
-    }
-  },
+  "mail_pending": {},
   "ops_alert_sent": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "keys": [
       "k-icfr.org(내부회계 모범규준) 수집 실패로 전일 데이터 사용"
     ]
   },
-  "last_mail_date": "2026-12-13"
+  "last_mail_date": "2026-12-14"
 }
