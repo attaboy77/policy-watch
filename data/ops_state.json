@@ -66,7 +66,8 @@
     "2026-12-14T18:45:06+09:00",
     "2026-12-15T01:20:02+09:00",
     "2026-12-15T08:25:18+09:00",
-    "2026-12-16T00:45:03+09:00"
+    "2026-12-16T00:45:03+09:00",
+    "2026-12-16T05:54:39+09:00"
   ],
   "mail_pending": {
     "301a5470be7b98b3": {
@@ -80,7 +81,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-15",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "조세일보",
@@ -131,7 +132,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-11-30",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "한국세정신문",
@@ -180,7 +181,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-15",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "4th.kr",
@@ -229,7 +230,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-15",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "enewstoday.co.kr",
@@ -278,7 +279,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-15",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "kyosu.net",
@@ -326,7 +327,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-15",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "hansbiz.co.kr",
@@ -374,7 +375,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-15",
-        "collected_at": "2026-12-16T00:44:36+09:00",
+        "collected_at": "2026-12-16T05:54:17+09:00",
         "effective_date": null,
         "source": {
           "name": "pressman.kr",
@@ -422,7 +423,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-06",
-        "collected_at": "2026-12-16T00:44:13+09:00",
+        "collected_at": "2026-12-16T05:53:52+09:00",
         "effective_date": null,
         "source": {
           "name": "mediaccbb.com",
@@ -471,7 +472,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-19",
-        "collected_at": "2026-12-16T00:44:13+09:00",
+        "collected_at": "2026-12-16T05:53:52+09:00",
         "effective_date": null,
         "source": {
           "name": "futurechosun.com",
@@ -496,6 +497,173 @@
         "date_estimated": false,
         "duplicate_count": 0,
         "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-16"
+      }
+    },
+    "b912f9b12ece3e0a": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "b912f9b12ece3e0a",
+        "category": "esg",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "ESG 공시의무화법 정무위 소위 통과…ESG 담당이사 서명 의무, 인증기관...",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-08",
+        "collected_at": "2026-12-16T05:54:17+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "임팩트온",
+          "domain": "https://www.impacton.net/news/articleView.html?idxno=31028",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 30,
+        "final_score": 61.7,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.impacton.net/news/articleView.html?idxno=31028",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 12,
+        "duplicate_sources": [
+          "임팩트온",
+          "ESG경제",
+          "ESG경제",
+          "이데일리",
+          "eroun.net",
+          "hansbiz.co.kr",
+          "eroun.net",
+          "etoday.co.kr",
+          "segyebiz.com",
+          "etoday.co.kr",
+          "greened.kr",
+          "etoday.co.kr",
+          "etoday.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-16"
+      }
+    },
+    "132e7fbafaf6bda4": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "132e7fbafaf6bda4",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "2028년 ESG 공시 의무화 … 재계, 정부에 면책 보완 촉구 - 뉴데일리 경제",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-30",
+        "collected_at": "2026-12-16T05:53:52+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "biz.newdaily.co.kr",
+          "domain": "https://biz.newdaily.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 21.5,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://biz.newdaily.co.kr/site/data/html/2026/11/30/2026113050069.html",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "biz.newdaily.co.kr",
+          "econonews.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-13"
+      }
+    },
+    "ea87ba13d0ffbd4b": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "ea87ba13d0ffbd4b",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화·탄소 규제 대응…대·중소기업 공급망 상생 해법 모색 - 매일일보",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-26",
+        "collected_at": "2026-12-16T05:53:52+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "m-i.kr",
+          "domain": "https://www.m-i.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.m-i.kr/news/articleView.html?idxno=2023645",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "m-i.kr",
+          "energydaily.co.kr"
+        ],
         "related_news": [],
         "is_meeting_schedule": false,
         "ai_generated": false,
