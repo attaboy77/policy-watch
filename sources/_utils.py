@@ -26,6 +26,8 @@ from ._config import (CATEGORIES, NOISE_KEYWORDS, TRUST_TIERS,
                       DOC_VARIANT_MODIFIERS, SELF_ACTIVITY_PUBLIC_SUFFIXES,
                       SELF_ACTIVITY_PUBLIC_ABBREV_RE, SELF_ACTIVITY_STAKEHOLDERS,
                       SELF_ACTIVITY_NON_ENTITY_RE, NEWS_MAX_AGE_DAYS,
+                      SELF_ACTIVITY_ABBREV_ANY_LEN_RE, SELF_ACTIVITY_POLITICAL_BLOC_RE,
+                      SELF_ACTIVITY_BILL_SIGNAL,
                       SELF_ACTIVITY_PARTY_PREFIXES, SELF_ACTIVITY_COLLECTIVE_SUFFIXES,
                       BLOG_COMMUNITY_DOMAINS, INTERNAL_AUDIENCE_KEYWORDS,
                       INTERNAL_TRAINING_KEYWORDS, INTERNAL_ACTIVITY_OVERRIDE, EXCLUDED_IDS,
@@ -1625,9 +1627,37 @@ def is_public_or_non_entity_subject(subject: str) -> bool:
             or bool(_NON_ENTITY_RE.search(s)))
 
 
+_ABBREV_ANY_LEN_RE = re.compile(SELF_ACTIVITY_ABBREV_ANY_LEN_RE)
+_POLITICAL_BLOC_RE = re.compile(SELF_ACTIVITY_POLITICAL_BLOC_RE)
+_COUNTRY_NAMES = frozenset(FOREIGN_TAX_COUNTRIES) | frozenset(FOREIGN_NEWS_SIGNALS)
+
+
+def _subject_is_not_company(title: str, subject: str) -> str | None:
+    """2026-12-15(12-12 점검 E): 공적 주체 이름 목록에 없어도 기업이 아닌 주체. 해당하면 그 이유.
+
+    `_config.SELF_ACTIVITY_ABBREV_ANY_LEN_RE` 주석 참고 — 이름을 더하지 않고 구조로 본다."""
+    s = subject.replace(" ", "")
+    first = subject.split()[0]
+    if _ABBREV_ANY_LEN_RE.match(s):
+        return "abbrev"          # 회계기준위·개인정보위·국민권익위
+    if _POLITICAL_BLOC_RE.match(s):
+        return "political_bloc"  # 당정·여야
+    if first in LOCAL_GOV_NAMES:
+        return "local_gov"       # 경기도(도 단위는 _LOCAL_GOV_SUBJECT_RE 밖)·"용인시 건의"
+    if first in _COUNTRY_NAMES:
+        return "country"         # EU·베트남·美
+    if any(matched_keywords(subject, c) for c in CATEGORIES):
+        return "topic"           # ESG 공시·공급망 실사지침·조특법 개정안
+    if SELF_ACTIVITY_BILL_SIGNAL in title:
+        return "bill"            # 김주영, … 개정안 발의
+    return None
+
+
 def is_company_self_activity(title: str) -> bool:
     subject = extract_actor_subject(title)
     if not subject or is_public_or_non_entity_subject(subject):
+        return False
+    if _subject_is_not_company(title, subject):
         return False
     # 강한 제도 신호 오버라이드는 두지 않는다(`_config.SELF_ACTIVITY_*` 주석 참고).
     t = _match_text(title)

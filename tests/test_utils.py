@@ -1844,6 +1844,34 @@ class TestCompanySelfActivity:
     def test_kept(self, title):
         assert not is_company_self_activity(title)
 
+    # 2026-12-15(12-12 점검 E): 공적 주체 이름 목록에 없어도 기업이 아닌 주체 — 이력 제목 실례.
+    @pytest.mark.parametrize("title", [
+        "회계기준위, ‘IFRS 19 자회사 공시’ 국내 도입 않기로 - 조세금융신문",     # "~위" 5자(전엔 4자까지)
+        "개인정보위, 안전조치 의무 위반 2개 사업자에 38억 8,500만 원 과징금 부과",
+        "[종합] 당정, ESG공시 법정공시 전환 확정...2028년 107社 대상 - 뉴스핌",    # 정치 주체 합성어
+        "여야, 전기차 국내생산세액공제 포함 가닥…오늘 조세소위서 결론",
+        "경기도, 지방세제 개편 입법 논의 본격화",                                # 광역(도) — 기존 LOCAL_GOV_NAMES
+        "용인시 건의,철도건설용역 \"영세율\" 적용개정안 국회재경위통과 - 광역행정신문",
+        "[ESGX 이슈 5] EU, 역외기업 지속가능성 공시 완화안 재검토…공시 범위...",  # 국가 — 기존 국가 목록
+        "ESG 공시, 2028년부터 대폭 확대…자산 10조 이상 코스피 기업 의무화",       # 주체가 주제(키워드)
+        "\"조특법 개정안, 자사주 소각을 주주환원 실적으로 인정\"-대신",
+        "공급망 실사지침, EU에 직접 질문…산업부, 설명회 마련",
+        "김주영, 조세특례제한법 개정안 발의…2031년 말까지 연장",                   # 의원 — "발의"
+        "한정애, 'ESG 공시 의무화법' 발의…\"기업 지속가능성도 사업보고서에\" - 월요신문",
+    ])
+    def test_non_company_subjects_kept(self, title):
+        assert not is_company_self_activity(title)
+
+    @pytest.mark.parametrize("title", [
+        # 회사 이름에 키워드가 없고 "발의"도 없다 — 새 신호가 기업 판정을 건드리지 않는다.
+        "우리은행, AI 기반 ESG보고서 발간… KSSB 기준 첫 준용 - 한국보험신문",
+        "화우, 장석일 전 금감원 전문심의위원 영입…회계감리 대응 강화",
+        "코오롱베니트, ESG 공시 의무화 앞두고 통합관리 사업 확대…공급망 실사까지 지원 - 지디넷코리아",
+        "삼정KPMG, 9일 콘텐츠 산업 세미나…AI 도입·새 회계기준 대응 논의 - 뉴스1",
+    ])
+    def test_companies_still_excluded(self, title):
+        assert is_company_self_activity(title)
+
     def test_middle_dot_is_not_subject_separator(self):
         """오탐 수정: "·"는 나열에 쓰여 주체 구분자로 쓰지 않는다."""
         assert extract_actor_subject("대출 인지세·전산용역 부가세 면제 종료…농가 실익 축소 우려") is None
