@@ -69,7 +69,8 @@
     "2026-12-16T05:54:39+09:00",
     "2026-12-16T10:34:36+09:00",
     "2026-12-16T18:41:10+09:00",
-    "2026-12-16T21:53:02+09:00"
+    "2026-12-16T21:53:02+09:00",
+    "2026-12-17T01:24:05+09:00"
   ],
   "mail_pending": {
     "09b8874426364773": {
@@ -131,7 +132,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-16",
-        "collected_at": "2026-12-16T21:52:30+09:00",
+        "collected_at": "2026-12-17T01:23:36+09:00",
         "effective_date": null,
         "source": {
           "name": "greenpostkorea.co.kr",
@@ -180,7 +181,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-16",
-        "collected_at": "2026-12-16T21:52:06+09:00",
+        "collected_at": "2026-12-17T01:23:11+09:00",
         "effective_date": null,
         "source": {
           "name": "seoulfn.com",
@@ -228,7 +229,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-11-23",
-        "collected_at": "2026-12-16T21:52:06+09:00",
+        "collected_at": "2026-12-17T01:23:11+09:00",
         "effective_date": null,
         "source": {
           "name": "edata.ekn.kr",
@@ -329,7 +330,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-16",
-        "collected_at": "2026-12-16T21:52:06+09:00",
+        "collected_at": "2026-12-17T01:23:11+09:00",
         "effective_date": null,
         "source": {
           "name": "newsway.co.kr",
@@ -377,7 +378,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-15",
-        "collected_at": "2026-12-16T21:52:06+09:00",
+        "collected_at": "2026-12-17T01:23:11+09:00",
         "effective_date": null,
         "source": {
           "name": "asiae.co.kr",
@@ -427,7 +428,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-13",
-        "collected_at": "2026-12-16T21:52:06+09:00",
+        "collected_at": "2026-12-17T01:23:11+09:00",
         "effective_date": null,
         "source": {
           "name": "biz.chosun.com",
@@ -462,6 +463,102 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-10-15"
+      }
+    },
+    "8e8df5f0a1e7f118": {
+      "held_on": "2026-12-17",
+      "item": {
+        "id": "8e8df5f0a1e7f118",
+        "category": "tax",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요.",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-17T01:20:21+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "국세청",
+          "domain": "korea.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 20,
+        "final_score": 76.0,
+        "matched_keywords": [
+          "연말정산"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794043&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-17&endDate=2026-12-17&srchWord=&period="
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-17"
+      }
+    },
+    "2086a3f8ba69f508": {
+      "held_on": "2026-12-17",
+      "item": {
+        "id": "2086a3f8ba69f508",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "\"준비시간 부족\" vs \"투자정보 필요\"… ESG 의무화 진통 - 머니투데이",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-22",
+        "collected_at": "2026-12-17T01:23:11+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "머니투데이",
+          "domain": "https://www.mt.co.kr",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 10,
+        "final_score": 30.5,
+        "matched_keywords": [
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.mt.co.kr/stock/2026/11/22/2026111914355024603",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-03"
       }
     }
   },
