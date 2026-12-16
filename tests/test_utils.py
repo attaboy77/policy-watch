@@ -1370,6 +1370,23 @@ class TestIsCorporatePr:
     def test_esg_roadmap_presentation_is_pr(self):
         assert is_corporate_pr("OO그룹, 2030 ESG 로드맵 제시") is True
 
+    # 2026-12-16 사용자 지시(12-12 점검 C): "확대"·"추진"은 정책·제도 기사의 동사라 홍보 신호가 아니다.
+    @pytest.mark.parametrize("title", [
+        "자금부정통제 공시 전면 시행…2029년 연결내부회계 확대 적용",
+        "“횡령 방지 내부통제 공시 확대”…금감원, 기업 회계관리 강화",
+        "2029년부터 내부회계관리 확대 시행…금감원, 유의사항 안내",
+        "금감원, 자금부정통제 공시 전면 시행…연결내부회계 적용도 확대",
+        "금감원, 상장사 회계감리 주기 단축 추진···부실감사 감독 강화 - 서울파이낸스",
+        "20년에 한 번꼴 상장사 회계감리… 금감원, 주기 단축·책임강화 추진 - 문화일보",
+        "국힘 \"법인세 전 구간 1%p 인하·주52시간제 완화 추진해야\"",
+    ])
+    def test_policy_expand_or_pursue_is_not_pr(self, title):
+        assert is_corporate_pr(title) is False
+
+    def test_other_pr_words_still_catch_with_expand(self):
+        # "확대"를 빼도 같은 제목의 다른 홍보 문구는 그대로 잡는다.
+        assert is_corporate_pr("오스템임플란트, ESG 공시 항목 70% 확대…지속가능경영보고서 발간") is True
+
 
 class TestApplyCorporatePrFilter:
     """2026-09-02 사용자 지시로 (통과분, 제외분) 튜플 반환으로 변경."""
