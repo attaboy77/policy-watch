@@ -67,9 +67,257 @@
     "2026-12-15T08:25:18+09:00",
     "2026-12-16T00:45:03+09:00",
     "2026-12-16T05:54:39+09:00",
-    "2026-12-16T10:34:36+09:00"
+    "2026-12-16T10:34:36+09:00",
+    "2026-12-16T18:41:10+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "09b8874426364773": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "09b8874426364773",
+        "category": "tax",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요.",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-16T18:39:09+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "국세청",
+          "domain": "korea.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 20,
+        "final_score": 76.0,
+        "matched_keywords": [
+          "연말정산"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794043&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-16&endDate=2026-12-16&srchWord=&period="
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-16"
+      }
+    },
+    "47e352be8089a036": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "47e352be8089a036",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG공시 의무화 ··· \"형식적인 보고와 인증 절차에 매몰 안돼\"",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-16T18:40:40+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "greenpostkorea.co.kr",
+          "domain": "https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308376",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 35.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308376",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-16"
+      }
+    },
+    "2fe429e29a4bfb37": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "2fe429e29a4bfb37",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "금감원, 디지털금융보안국·회계감리3국 신설···금융범죄 대응 강화 - 서울파이낸스",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-16T18:40:17+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "seoulfn.com",
+          "domain": "https://www.seoulfn.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 32.0,
+        "matched_keywords": [
+          "회계감리"
+        ],
+        "urls": {
+          "news": "https://www.seoulfn.com/news/articleView.html?idxno=645984",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-16"
+      }
+    },
+    "940ba764b46b95b7": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "940ba764b46b95b7",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화 코앞으로…기업별 데이터 관리 ‘제각각’ - 기후에너지데이터뱅크",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-23",
+        "collected_at": "2026-12-16T18:40:17+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "edata.ekn.kr",
+          "domain": "https://edata.ekn.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://edata.ekn.kr/article/view/ekn202611230012",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-02"
+      }
+    },
+    "ea87ba13d0ffbd4b": {
+      "held_on": "2026-12-16",
+      "item": {
+        "id": "ea87ba13d0ffbd4b",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화·탄소 규제 대응…대·중소기업 공급망 상생 해법 모색 - 매일일보",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-26",
+        "collected_at": "2026-12-16T18:40:17+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "m-i.kr",
+          "domain": "https://www.m-i.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.m-i.kr/news/articleView.html?idxno=2023645",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "m-i.kr",
+          "energydaily.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-16"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-15",
     "keys": [
