@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-17T13:19:20+09:00",
     "2026-11-18T12:17:29+09:00",
     "2026-11-19T11:57:26+09:00",
     "2026-11-20T11:49:29+09:00",
@@ -71,12 +70,163 @@
     "2026-12-16T18:41:10+09:00",
     "2026-12-16T21:53:02+09:00",
     "2026-12-17T01:24:05+09:00",
-    "2026-12-17T10:59:16+09:00"
+    "2026-12-17T10:59:16+09:00",
+    "2026-12-17T16:46:29+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "10d97adf4beb2846": {
+      "held_on": "2026-12-17",
+      "item": {
+        "id": "10d97adf4beb2846",
+        "category": "tax",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요.",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-17T16:43:50+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "국세청",
+          "domain": "korea.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 20,
+        "final_score": 75.1,
+        "matched_keywords": [
+          "연말정산"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794043&pageIndex=9&repCodeType=&repCode=&startDate=2025-12-17&endDate=2026-12-17&srchWord=&period="
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-17"
+      }
+    },
+    "ad4eb6dfb2df8f5a": {
+      "held_on": "2026-12-17",
+      "item": {
+        "id": "ad4eb6dfb2df8f5a",
+        "category": "tax",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "렌터카 업계 “지방세법 개정안 철회하라”…세금 인상 규탄 집회 - 채널A",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-17",
+        "collected_at": "2026-12-17T16:45:31+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "ichannela.com",
+          "domain": "https://ichannela.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 35.0,
+        "matched_keywords": [
+          "세법",
+          "개정안",
+          "지방세",
+          "지방세법"
+        ],
+        "urls": {
+          "news": "https://ichannela.com/news/detail/000000564976.do",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-17"
+      }
+    },
+    "473b721b9a2f30ac": {
+      "held_on": "2026-12-17",
+      "item": {
+        "id": "473b721b9a2f30ac",
+        "category": "esg",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "ESG 공시 의무화를 위한 자본시장법 개정안 발의 - 법률신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-09-28",
+        "collected_at": "2026-12-17T16:45:31+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "lawtimes.co.kr",
+          "domain": "https://www.lawtimes.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.lawtimes.co.kr/news/articleView.html?idxno=226944",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-11-26"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-17",
     "keys": [
+      "decode",
       "금융위원회(입법예고/규정변경예고) 수집 실패로 전일 데이터 사용"
     ]
   },
