@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-18T12:17:29+09:00",
     "2026-11-19T11:57:26+09:00",
     "2026-11-20T11:49:29+09:00",
     "2026-11-21T11:50:02+09:00",
@@ -73,9 +72,455 @@
     "2026-12-17T10:59:16+09:00",
     "2026-12-17T16:46:29+09:00",
     "2026-12-17T20:58:18+09:00",
-    "2026-12-18T10:02:26+09:00"
+    "2026-12-18T10:02:26+09:00",
+    "2026-12-18T16:08:59+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "53403f064e00ce1b": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "53403f064e00ce1b",
+        "category": "esg",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "지속가능성 공시기준 수정목록 26-1 발표",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-18",
+        "collected_at": "2026-12-18T16:03:36+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "한국회계기준원",
+          "domain": "kasb.or.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 30,
+        "final_score": 79.0,
+        "matched_keywords": [
+          "공시기준",
+          "지속가능성 공시"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.kasb.or.kr/front/board/comm010View.do?seq=2220"
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "9b9c18e1e693b0da": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "9b9c18e1e693b0da",
+        "category": "esg",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "자연 관련 공시 실무서 공개초안에 대한 검토의견 조회",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-18",
+        "collected_at": "2026-12-18T16:03:34+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "한국회계기준원",
+          "domain": "kasb.or.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 0,
+        "final_score": 70.0,
+        "matched_keywords": [],
+        "urls": {
+          "news": null,
+          "official": "https://www.kasb.or.kr/front/board/comm010View.do?seq=2221"
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "05d2e8c8744dd588": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "05d2e8c8744dd588",
+        "category": "kifrs",
+        "doc_type": "질의회신",
+        "stage": "참고",
+        "title": "한국회계기준원, 2026년 K-IFRS 질의회신 교육 제공 - Daily NTN",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-18",
+        "collected_at": "2026-12-18T16:07:59+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "일간NTN",
+          "domain": "https://www.intn.co.kr",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 60,
+        "final_score": 77.0,
+        "matched_keywords": [
+          "K-IFRS",
+          "회계기준원",
+          "회계기준"
+        ],
+        "urls": {
+          "news": "https://www.intn.co.kr/news/articleView.html?idxno=3001099",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "fcdb4d962f7153f4": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "fcdb4d962f7153f4",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "새 회계기준 도입 코앞인데...미리 설명한 기업은 없었다 - 이데일리",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-17",
+        "collected_at": "2026-12-18T16:07:59+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "이데일리",
+          "domain": "https://www.edaily.co.kr",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 20,
+        "final_score": 47.6,
+        "matched_keywords": [
+          "회계기준"
+        ],
+        "urls": {
+          "news": "https://www.edaily.co.kr/News/Read?newsId=01144726645679832&mediaCodeNo=257",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "af6aa8d38cf98e79": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "af6aa8d38cf98e79",
+        "category": "tax",
+        "doc_type": "질의회신",
+        "stage": "참고",
+        "title": "[예규·판례] 부산지법, 국세청 주류도매면허취소·부가세 가산세 부과...",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-18",
+        "collected_at": "2026-12-18T16:08:28+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "tfmedia.co.kr",
+          "domain": "https://www.tfmedia.co.kr/news/article.html?no=209863",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 40,
+        "final_score": 38.0,
+        "matched_keywords": [
+          "예규",
+          "판례",
+          "부가세"
+        ],
+        "urls": {
+          "news": "https://www.tfmedia.co.kr/news/article.html?no=209863",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "da5e553d6309a621": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "da5e553d6309a621",
+        "category": "tax",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "충북 렌터카업계 “장기렌터카 증세 반대…지방세법 개정안 철회하라” - 충청타임즈",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-18",
+        "collected_at": "2026-12-18T16:07:59+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "cctimes.kr",
+          "domain": "https://www.cctimes.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 35.0,
+        "matched_keywords": [
+          "세법",
+          "개정안",
+          "지방세",
+          "지방세법"
+        ],
+        "urls": {
+          "news": "https://www.cctimes.kr/news/articleView.html?idxno=943114",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "cctimes.kr",
+          "ichannela.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "4b4b3625067e269b": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "4b4b3625067e269b",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG공시 의무화 ··· \"형식적인 보고와 인증 절차에 매몰 안돼\" - 그린포스트코리아",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-18T16:07:59+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "greenpostkorea.co.kr",
+          "domain": "https://www.greenpostkorea.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 33.2,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308376",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "greenpostkorea.co.kr",
+          "greenpostkorea.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-17"
+      }
+    },
+    "d13c7d70064988eb": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "d13c7d70064988eb",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 및 제3자 인증 의무화 법안: 국회 정무위원회 소위 통과와 기업의 대응 과제 - 법률신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-10",
+        "collected_at": "2026-12-18T16:07:59+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "lawtimes.co.kr",
+          "domain": "https://www.lawtimes.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 27.8,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.lawtimes.co.kr/news/articleView.html?idxno=230873",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    },
+    "4d95d90c02eee204": {
+      "held_on": "2026-12-18",
+      "item": {
+        "id": "4d95d90c02eee204",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "내년부터 매출액 상폐 기준 강화...그런데 매출액이 부풀려졌다면? - 비즈워치",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-17",
+        "collected_at": "2026-12-18T16:07:59+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "news.bizwatch.co.kr",
+          "domain": "https://news.bizwatch.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 0,
+        "final_score": 25.1,
+        "matched_keywords": [],
+        "urls": {
+          "news": "https://news.bizwatch.co.kr/article/market/2026/12/17/0008",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-18",
     "keys": [
