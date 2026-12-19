@@ -75,7 +75,8 @@
     "2026-12-18T16:08:59+09:00",
     "2026-12-18T20:40:07+09:00",
     "2026-12-19T09:56:32+09:00",
-    "2026-12-19T15:55:47+09:00"
+    "2026-12-19T15:55:47+09:00",
+    "2026-12-19T20:02:32+09:00"
   ],
   "mail_pending": {
     "0b64bb16ed30256a": {
@@ -89,7 +90,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-11-23",
-        "collected_at": "2026-12-19T15:54:45+09:00",
+        "collected_at": "2026-12-19T20:01:33+09:00",
         "effective_date": null,
         "source": {
           "name": "머니투데이",
@@ -141,7 +142,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-13",
-        "collected_at": "2026-12-19T15:54:45+09:00",
+        "collected_at": "2026-12-19T20:01:33+09:00",
         "effective_date": null,
         "source": {
           "name": "daily.hankooki.com",
@@ -240,7 +241,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-03",
-        "collected_at": "2026-12-19T15:54:45+09:00",
+        "collected_at": "2026-12-19T20:01:33+09:00",
         "effective_date": null,
         "source": {
           "name": "tfmedia.co.kr",
@@ -275,6 +276,57 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-19"
+      }
+    },
+    "38fba265ef1227a4": {
+      "held_on": "2026-12-19",
+      "item": {
+        "id": "38fba265ef1227a4",
+        "category": "esg",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "ESG 공시 유예, 준비하라는 것이지 쉬라는 게 아니다 - ESG경제",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-13",
+        "collected_at": "2026-12-19T20:01:33+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "ESG경제",
+          "domain": "https://www.esgeconomy.com",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 20,
+        "final_score": 59.6,
+        "matched_keywords": [
+          "ESG 공시"
+        ],
+        "urls": {
+          "news": "https://www.esgeconomy.com/news/articleView.html?idxno=17748",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "ESG경제",
+          "ESG경제"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-13"
       }
     }
   },
