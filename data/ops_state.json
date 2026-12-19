@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-19T11:57:26+09:00",
     "2026-11-20T11:49:29+09:00",
     "2026-11-21T11:50:02+09:00",
     "2026-11-22T10:35:59+09:00",
@@ -75,9 +74,210 @@
     "2026-12-18T10:02:26+09:00",
     "2026-12-18T16:08:59+09:00",
     "2026-12-18T20:40:07+09:00",
-    "2026-12-19T09:56:32+09:00"
+    "2026-12-19T09:56:32+09:00",
+    "2026-12-19T15:55:47+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "0b64bb16ed30256a": {
+      "held_on": "2026-12-19",
+      "item": {
+        "id": "0b64bb16ed30256a",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "\"투자자는 정보 달라는데 기업은 난색\"…ESG 공시 의무화 진통 - 머니투데이",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-23",
+        "collected_at": "2026-12-19T15:54:45+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "머니투데이",
+          "domain": "https://www.mt.co.kr",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 30,
+        "final_score": 36.5,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.mt.co.kr/stock/2026/11/23/2026112219585411228",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "머니투데이",
+          "머니투데이"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-11-27"
+      }
+    },
+    "113aef2f5cfac775": {
+      "held_on": "2026-12-19",
+      "item": {
+        "id": "113aef2f5cfac775",
+        "category": "tax",
+        "doc_type": "제·개정",
+        "stage": "확정",
+        "title": "국회 앞 집회 예고한 렌터카 업계…'지방세법 개정 시 중소업체 궤멸' - 데일리한국",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-13",
+        "collected_at": "2026-12-19T15:54:45+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "daily.hankooki.com",
+          "domain": "https://daily.hankooki.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 26.6,
+        "matched_keywords": [
+          "세법",
+          "지방세",
+          "지방세법"
+        ],
+        "urls": {
+          "news": "https://daily.hankooki.com/news/articleView.html?idxno=1434794",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-13"
+      }
+    },
+    "473b721b9a2f30ac": {
+      "held_on": "2026-12-19",
+      "item": {
+        "id": "473b721b9a2f30ac",
+        "category": "esg",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "ESG 공시 의무화를 위한 자본시장법 개정안 발의 - 법률신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-09-28",
+        "collected_at": "2026-12-19T15:54:45+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "lawtimes.co.kr",
+          "domain": "https://www.lawtimes.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.lawtimes.co.kr/news/articleView.html?idxno=226944",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-11-26"
+      }
+    },
+    "d10416f03bcf5eb7": {
+      "held_on": "2026-12-19",
+      "item": {
+        "id": "d10416f03bcf5eb7",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "회계기준위, ‘IFRS 19 자회사 공시’ 국내 도입 않기로 - 조세금융신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-03",
+        "collected_at": "2026-12-19T15:54:45+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "tfmedia.co.kr",
+          "domain": "https://www.tfmedia.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 17.6,
+        "matched_keywords": [
+          "회계기준"
+        ],
+        "urls": {
+          "news": "https://www.tfmedia.co.kr/news/article.html?no=209437",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-19"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-18",
     "keys": [
