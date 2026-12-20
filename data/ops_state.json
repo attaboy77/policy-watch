@@ -77,9 +77,112 @@
     "2026-12-19T15:55:47+09:00",
     "2026-12-19T20:02:32+09:00",
     "2026-12-20T09:03:14+09:00",
-    "2026-12-20T16:01:57+09:00"
+    "2026-12-20T16:01:57+09:00",
+    "2026-12-20T20:11:36+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "4b4b3625067e269b": {
+      "held_on": "2026-12-20",
+      "item": {
+        "id": "4b4b3625067e269b",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG공시 의무화 ··· \"형식적인 보고와 인증 절차에 매몰 안돼\" - 그린포스트코리아",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-16",
+        "collected_at": "2026-12-20T20:10:32+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "greenpostkorea.co.kr",
+          "domain": "https://www.greenpostkorea.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 31.4,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.greenpostkorea.co.kr/news/articleView.html?idxno=308376",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "greenpostkorea.co.kr",
+          "greenpostkorea.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-17"
+      }
+    },
+    "d13c7d70064988eb": {
+      "held_on": "2026-12-20",
+      "item": {
+        "id": "d13c7d70064988eb",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 및 제3자 인증 의무화 법안: 국회 정무위원회 소위 통과와 기업의 대응 과제 - 법률신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-10",
+        "collected_at": "2026-12-20T20:10:32+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "lawtimes.co.kr",
+          "domain": "https://www.lawtimes.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 26.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://www.lawtimes.co.kr/news/articleView.html?idxno=230873",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-18"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-20",
     "keys": [
