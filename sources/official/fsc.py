@@ -262,7 +262,14 @@ def fetch_notice_page(page: int, *, cutoff: date) -> tuple[list[dict], int, int,
             items.append({
                 "id": make_id_exact(url),
                 "category": category,
-                "doc_type": doc_type_of(title, source_tier=1),
+                # 2026-12-21 사용자 지시: 이 게시판(입법예고/규정변경예고)의 글은 전부 예고라
+                # 제목이 아니라 게시판으로 doc_type을 정한다. 제목으로 판정하면 "일부개정고시안
+                # 규정변경예고"가 "개정"에 걸려 "제·개정"(stage 확정)이 됐다 — 카드에 "의견 접수
+                # 기간"이 찍힌 예고가 "확정"으로 떴다. 법제처 입법예고(lawmaking)와 같은 "공개초안"
+                # (stage 의견수렴)을 쓴다. compute_stage()를 고치지 않은 이유: doc_type만 보는
+                # 함수라 출처 정보가 없고, "제·개정"을 예외 처리하면 보도자료(list)로 들어오는
+                # 확정 고시까지 건드릴 위험이 있다. 이 경로만 바꾸면 영향이 이 게시판에 갇힌다.
+                "doc_type": "공개초안",
                 "title": title,
                 "summary": [],
                 "impact": None,

@@ -162,8 +162,16 @@ class TestDecodeNoticeLines:
         meta = {"google_decode_stats": {"attempted": 29, "success": 19, "reused": 10, "unresolved": 0}}
         line = nm.decode_notice_lines(meta)[0]
         assert "전날 원문 URL 재사용 10건" in line
-        assert "새 기사 0건은 화면·메일에서 제외" in line
+        assert "빠진 기사 없음" in line  # 2026-12-21: 0건이면 빠진 게 없다는 문장
+        assert "제외" not in line and "다시 수집" not in line
         assert "리다이렉트 링크로 남아" not in line
+
+    def test_unresolved_count_says_recollected_next_run(self):
+        # 2026-12-21: N건이면 영구 손실이 아니라 다음 실행에서 다시 수집된다는 문장
+        meta = {"google_decode_stats": {"attempted": 29, "success": 15, "reused": 10, "unresolved": 4}}
+        line = nm.decode_notice_lines(meta)[0]
+        assert "새 기사 4건은 원문 주소를 못 찾아 이번엔 빠졌고, 다음 실행에서 다시 수집된다" in line
+        assert "빠진 기사 없음" not in line
 
     def test_exactly_at_threshold_returns_empty(self):
         meta = {"google_decode_stats": {"attempted": 10, "success": 7}}  # 정확히 30% 실패

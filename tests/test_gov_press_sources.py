@@ -326,3 +326,32 @@ def test_fsc_disabled_notice_is_not_requested(monkeypatch):
     items = fsc.fetch(max_pages=1)
     assert [i["title"] for i in items] == ["ESG 공시기준 로드맵 발표"]
     assert not any("po040301" in u for u in urls)
+
+
+# ── 2026-12-21: fsc notice(예고)는 stage "의견수렴", 보도자료(list) 확정 고시는 "확정" ─────
+def test_fsc_notice_stage_is_opinion_even_with_gaejeong_in_title(monkeypatch):
+    from sources._utils import finalize_item
+    notice = "<ul>" + _notice_li("｢외부감사 및 회계 등에 관한 규정 일부개정고시안｣ 규정변경예고", _recent(), 4200,
+                                 period=("2026-12-04", "2026-12-11")) + "</ul>"
+    _mock_fsc(monkeypatch, [_fsc_li("보험업 감독규정 개정", "2026-11-12", 1)], notice_html=notice)
+    [it] = fsc.fetch(max_pages=1)
+    assert it["doc_type"] == "공개초안"
+    assert finalize_item(it)["stage"] == "의견수렴"
+
+
+def test_fsc_list_confirmed_notice_stays_confirmed(monkeypatch):
+    from sources._utils import finalize_item
+    _mock_fsc(monkeypatch, [_fsc_li("「외부감사 및 회계 등에 관한 규정」 일부개정 고시", _recent(), 7)])
+    items = [i for i in fsc.fetch(max_pages=1) if fsc.part_of(i) == "list"]
+    assert len(items) == 1 and items[0]["doc_type"] == "제·개정"
+    assert finalize_item(items[0])["stage"] == "확정"
+
+
+@pytest.mark.parametrize("title", [  # 법제처 입법예고(lawmaking) 실제 제목 — 동작 그대로
+    "법인세법 시행령 일부개정령안 입법예고",
+    "부가가치세법 일부개정법률안 입법예고",
+    "지방세법 일부개정법률안 재입법예고",
+])
+def test_lawmaking_notices_still_opinion(title):
+    from sources._utils import compute_stage, doc_type_of
+    assert compute_stage(doc_type_of(title, source_tier=1)) == "의견수렴"

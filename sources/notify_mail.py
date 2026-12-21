@@ -141,8 +141,16 @@ def decode_notice_lines(meta: dict) -> list[str]:
         return []
     pct = round(fail_rate * 100)
     # 2026-11-05: 실패분은 전날 원문 URL을 재사용하거나 빠진다 — 구글 링크로 남는 건 없다.
-    detail = (f" — 전날 원문 URL 재사용 {stats.get('reused') or 0}건, "
-              f"복원 못 한 새 기사 {stats.get('unresolved') or 0}건은 화면·메일에서 제외")
+    # 2026-12-21 사용자 지시: 문구만 바꿨다(판정 기준은 그대로). 0건일 때 "0건은 … 제외"가 뭔가
+    # 빠진 것처럼 읽혔다. 빠진 기사는 data.json에 안 남아 다음 실행에서 신규로 다시 잡힌다 —
+    # 이력에서 빠졌던 15건이 전부 그 뒤 화면에 나타났다. 영구 손실이 아님을 문장에 드러낸다.
+    reused = stats.get("reused") or 0
+    unresolved = stats.get("unresolved") or 0
+    if unresolved:
+        tail = f"새 기사 {unresolved}건은 원문 주소를 못 찾아 이번엔 빠졌고, 다음 실행에서 다시 수집된다"
+    else:
+        tail = "빠진 기사 없음"
+    detail = f" — 전날 원문 URL 재사용 {reused}건, {tail}"
     return [f"구글 뉴스 URL 복원 실패율 높음: {failed}/{attempted}건 실패({pct}%){detail}"]
 
 
