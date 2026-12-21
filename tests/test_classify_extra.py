@@ -40,7 +40,7 @@ class TestTaxSubjectNames:
     @pytest.mark.parametrize("title", [
         "국제조세조정에 관한 법률 시행령",   # "…세" 뒤 정상 합성어는 통과
         "법인세회계기준 개정 안내",
-        "경기도, 지방세제 확충 토론회",
+        "취득세제 개편 토론회",  # 2026-12-21: 예시였던 "지방세제"는 "지방세" 키워드를 빼면서 의도적으로 안 걸린다
     ])
     def test_legit_compounds_after_se_still_match(self, title):
         assert U.tax_subject_name_hits(title)

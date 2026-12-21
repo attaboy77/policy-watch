@@ -38,6 +38,7 @@ from sources._utils import (
     extract_core_phrase,
     attach_related_news,
     has_regulatory_signal,
+    pass_tax_filter,
     is_corporate_pr,
     is_applicable,
     apply_applicability_gate,
@@ -1127,6 +1128,54 @@ class TestIsApplicable:
     def test_kgaap_exception_still_checks_other_smb_keywords(self):
         ok, reason = is_applicable("한국채택국제회계기준·일반기업회계기준 소상공인 설명회")
         assert (ok, reason) == (False, "excluded:smb_only")
+
+
+# ── 규제성 게이트 신호어 5개 추가 + 어절 안 오탐 차단, 세목 "지방세" 제거 (2026-12-21) ──
+class TestRegulatorySignals20261221:
+    @pytest.mark.parametrize("title", [
+        "기업 보유 토지 '공시지가' 재무제표에 공개…올해 말부터 적용",
+        "국회 본회의 통과한 게임 세액공제",
+        "ESG 공시, 10조이상 코스피 상장사 내후년부터 사업보고서 의무",
+        "연결내부회계관리제도, 2029년부터 자산 5천억 이상 상장사로 확대",
+        "전기차 세액공제 신설·종부세 공제 14억원…세제개편안 재경위 통과",
+        # 앞말이 두 글자 이상인 진짜 합성어는 통과(이력 실제 제목)
+        "용인시 건의,철도건설용역 \"영세율\" 적용개정안 국회재경위통과 - 광역행정신문",
+    ])
+    def test_new_signals_pass(self, title):
+        assert has_regulatory_signal(title) is True
+
+    @pytest.mark.parametrize("title", [
+        # 실측 오탐: 신호어 앞에 한 글자만 붙고 그 앞이 어절 경계(인적|용역, 소통|과, 전통|과)
+        "인적용역 사업소득 원천징수세율 2%로 인하",
+        "인적용역 원천징수율 1월부터 2.2%로 낮아진다",
+        "소통과 상생·협력으로  건전한 공무원 노사문화 확산",
+        "인천세무사회, ‘2026년 회직자 워크숍’성료...소통과 화합의 장 마련",
+        "한국전통문화대학교, 전통회화전공 기획전시 「Memory: 전통과 오늘이 만나는 자리」 개최",
+    ])
+    def test_embedded_false_hits_blocked(self, title):
+        assert has_regulatory_signal(title) is False
+
+    def test_existing_signal_still_counts_next_to_blocked_word(self):
+        # 차단은 새 신호어에만 걸린다 — 같은 제목의 기존 신호("인하"는 신호 아님, "개정"은 신호)는 그대로.
+        assert has_regulatory_signal("인적용역 사업소득 원천징수세율 개정") is True
+
+    def test_gyeonggi_local_tax_series_still_excluded(self):
+        # "개정안"(기존 신호)으로 #9는 통과하지만 세목 필터에서 빠진다.
+        t = "추미애 지사 제안 지방세제 개편, 6개 개정안 순차 발의"
+        assert pass_tax_filter(category="tax", layer="L3", text=t) is False
+        t = "경기도 지방세제 개편 6개 법안 발의"
+        assert pass_tax_filter(category="tax", layer="L3", text=t) is False
+        assert has_regulatory_signal(t) is False
+
+    @pytest.mark.parametrize("title", [
+        "지방세법 일부개정법률안 입법예고",
+        "지방세법 시행령 일부개정령안 입법예고",
+        "공장 재산세 감면 연장…지방세특례제한법 개정",
+        "취득세 중과 완화 검토",
+        "지방소득세 신고 기한 안내",
+    ])
+    def test_local_tax_specific_titles_still_pass_tax_filter(self, title):
+        assert pass_tax_filter(category="tax", layer="L3", text=title) is True
 
 
 # ── 개별 기업 소식 제외 (SPEC-ADDENDUM-7.md §1) ──────────────────────────────

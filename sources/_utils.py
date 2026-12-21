@@ -13,7 +13,7 @@ from ._config import (CATEGORIES, NOISE_KEYWORDS, TRUST_TIERS,
                       CORE_KEYWORD_MIN_OVERLAP, HEADLINE_STOPWORDS,
                       RELATED_NEWS_MAX, RELATED_NEWS_DAY_WINDOW, RELATED_NEWS_MIN_SIMILARITY,
                       DISCUSSION_MATERIAL_KEYWORDS, DISCUSSION_OVERRIDE_KEYWORDS,
-                      REGULATORY_SIGNALS, CORPORATE_PR_KEYWORDS, CORPORATE_PR_STRONG_SIGNALS,
+                      REGULATORY_SIGNALS, REGULATORY_SIGNALS_WORD_GUARDED, CORPORATE_PR_KEYWORDS, CORPORATE_PR_STRONG_SIGNALS,
                       APPLICABILITY, COMPANY_EVENTS, COMPANY_EVENT_STRONG_SIGNALS,
                       MANUFACTURING_ACCOUNTING_CONTEXT, EVENT_ANNOUNCEMENT_STRONG_SIGNALS,
                       FOREIGN_STANDARD_BODIES, STATISTICAL_REPORT_SIGNALS,
@@ -830,10 +830,34 @@ _SIGNAL_COMPOUND_RE = re.compile(
                           key=len, reverse=True)) + r")(서|북)")
 
 
+# 2026-12-21: 새 신호어(`REGULATORY_SIGNALS_WORD_GUARDED`: 적용·통과·의무·확대·신설)의
+# 어절 안 오탐 차단 — FILTER_RULES §7 A와 같은 종류(단어 안 일치, 공백과 무관).
+# 실측 오탐: "인적용역"(인적|용역)의 "적용", "소통과"(소통|과)·"전통과"(전통|과)의 "통과".
+# 셋 다 **신호어 바로 앞에 한글이 딱 한 글자 붙고 그 앞은 어절 경계**인 모양이다. 그 한
+# 글자가 신호어 첫 글자와 묶여 다른 두 글자 낱말(인적·소통·전통)을 이룬다. 반대로 진짜
+# 합성어는 앞말이 두 글자 이상이다(실무적용·소급적용·국회재경위통과·공시의무·대상확대).
+# 그래서 단어 목록이 아니라 이 모양(어절 첫머리 한 글자 + 신호어)으로 막는다. §7 B("한
+# 글자 조각이면 우연히 이어 붙은 것")와 같은 근거다.
+# 비용: "법적용에 관한 공청회"(이력 1건, 이미 #1 종교로 제외)도 막힌다. "미적용"·"재적용"·
+# "미통과"처럼 한 글자 접두사가 붙은 진짜 표현은 이 단어로는 못 잡는다(이력에는 없음).
+# 두 글자 신호어라 공백을 넘는 일치("인적 용역")는 §7 B가 이미 막는다 — 여기서는 붙어 있는
+# 일치만 본다.
+def _guarded_signal_hit(text: str, keyword: str) -> bool:
+    for m in re.finditer(re.escape(keyword), text):
+        i = m.start()
+        lone_lead = (i >= 1 and _HANGUL_SYLLABLE_RE.match(text[i - 1])
+                     and not (i >= 2 and _HANGUL_SYLLABLE_RE.match(text[i - 2])))
+        if not lone_lead:
+            return True
+    return False
+
+
 def has_regulatory_signal(title: str) -> bool:
     """제목에 "제도가 바뀌었다"는 신호가 있는지. L3 통과의 필요조건(§1)."""
-    t = _match_text(_SIGNAL_COMPOUND_RE.sub("", (title or "").lower()))
-    return any(t.has(k) for k in REGULATORY_SIGNALS)
+    s = _SIGNAL_COMPOUND_RE.sub("", (title or "").lower())
+    t = _match_text(s)
+    return any(_guarded_signal_hit(s, k) if k in REGULATORY_SIGNALS_WORD_GUARDED else t.has(k)
+               for k in REGULATORY_SIGNALS)
 
 
 # ── 타사 홍보성 보도 제외 (SPEC-ADDENDUM-5.md §3) ───────────────────────────
