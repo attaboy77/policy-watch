@@ -316,6 +316,24 @@ def is_event_announcement(title: str) -> bool:
 
 
 # ── 4-2) 적용 대상 판정 게이트 (SPEC-ADDENDUM-6.md §1) ──────────────────────
+# "일반기업회계기준" 제외의 예외 신호(2026-12-21). **제목에서만** 판정한다 — 본문까지
+# 보면 소상공인 기사 본문에 K-IFRS가 한 번 언급된 것만으로 통과해 버린다.
+#  (나) 제목에 "국제회계기준"(한국채택국제회계기준 포함) 또는 "K-IFRS"가 함께 있음
+#  (다) "국제·일반기업회계기준"처럼 "국제"가 열거 구분자(·ㆍ∙・, 쉼표, 및, 과, 와)를
+#       사이에 두고 "일반기업회계기준" 바로 앞에 옴. 이 축약형에는 "국제회계기준"이라는
+#       단어가 통째로 없어서 단어 목록으로는 못 잡고 열거 구조로 판정한다.
+# "연결재무제표"·"상장"·"외부감사"는 신호에 넣지 않는다 — "2026년 제10회
+# 회계기준위원회(일반기업회계기준 개정안 – 제4장 연결재무제표 등)"처럼 내용 자체가
+# 일반기업회계기준인 항목이 통과해 버린다(이 건은 계속 제외돼야 한다).
+_KIFRS_WORD_RE = re.compile(r"국제회계기준|k-?ifrs")
+_KIFRS_ENUM_RE = re.compile(r"국제\s*(?:[·ㆍ∙・,]|및|과|와)\s*일반기업회계기준")
+
+
+def _has_kifrs_companion(title: str) -> bool:
+    compact = re.sub(r"\s+", "", (title or "").lower())
+    return bool(_KIFRS_WORD_RE.search(compact) or _KIFRS_ENUM_RE.search(title or ""))
+
+
 def is_applicable(title: str, body: str = "") -> tuple[bool, str | None]:
     """이 규제가 우리 조직(비금융 일반 제조법인)에 적용되는지 판정.
 
@@ -338,6 +356,12 @@ def is_applicable(title: str, body: str = "") -> tuple[bool, str | None]:
             # 지표 개혁(모든 업종의 변동금리 금융상품·헤지회계에 영향)이라
             # 제외하면 안 된다(실측: 이 가드 없이는 오탐 제외됨).
             if k == "제1104호" and "이자율지표" in title:
+                continue
+            # 2026-12-21 사용자 지시: "일반기업회계기준"은 K-IFRS와 함께 공표·보도된
+            # 기사("한국채택국제회계기준과 일반기업회계기준 개정 공표" 등)까지 통째로
+            # 빼버렸다(EXCLUDED_LOG 실측 오제외 4건). **제목**에 K-IFRS 동반 신호가
+            # 있으면 이 키워드로는 제외하지 않는다 — 다른 제외 키워드는 계속 본다.
+            if k == "일반기업회계기준" and _has_kifrs_companion(title):
                 continue
             return False, f"excluded:{scope}"
 

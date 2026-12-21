@@ -1096,6 +1096,38 @@ class TestIsApplicable:
         assert ok is True
         assert reason is None
 
+    # ── "일반기업회계기준" + K-IFRS 동반 공표 예외 (2026-12-21 사용자 지시) ─────
+    # 제목은 source_cache.json/EXCLUDED_LOG 이력의 실제 제목 그대로.
+    @pytest.mark.parametrize("title", [
+        "한국채택국제회계기준과 일반기업회계기준 개정 공표",
+        "한국회계기준원, 한국채택국제회계기준 및 일반기업회계기준 개정 - 조세플러스",
+        "일반기업회계기준 및 한국채택국제회계기준 제•개정(금융위, 증선위) - Crowe",
+        "회계기준원, 국제·일반기업회계기준 개정…내년부터 시행 - 팝콘뉴스",
+        "회계기준원, 국제·일반기업회계기준 개정…내년부터 시행",
+    ])
+    def test_kgaap_with_kifrs_in_title_passes(self, title):
+        assert is_applicable(title) == (True, None)
+
+    @pytest.mark.parametrize("title", [
+        # 경계 사례: 내용 자체가 일반기업회계기준 — "연결재무제표"는 신호가 아니다.
+        "2026년 제10회 회계기준위원회(일반기업회계기준 개정안 – 제4장 연결재무제표 등)",
+        "소상공인 카드매출 세액공제 1년 연장",
+        "윤영석, 부가세 간이과세 기준 2억원 상향 추진",
+        # 개인사업자: 이력에 실제 제외 제목이 없어 대표 문구로 대신한다.
+        "개인사업자 부가세 확정신고 기한 안내",
+    ])
+    def test_smb_only_still_excluded(self, title):
+        assert is_applicable(title) == (False, "excluded:smb_only")
+
+    def test_kgaap_exception_reads_title_only(self):
+        body = "한국채택국제회계기준 적용 기업과의 차이도 함께 설명했다."
+        assert is_applicable("소상공인 부가세 간이과세", body) == (False, "excluded:smb_only")
+        assert is_applicable("일반기업회계기준 개정", body) == (False, "excluded:smb_only")
+
+    def test_kgaap_exception_still_checks_other_smb_keywords(self):
+        ok, reason = is_applicable("한국채택국제회계기준·일반기업회계기준 소상공인 설명회")
+        assert (ok, reason) == (False, "excluded:smb_only")
+
 
 # ── 개별 기업 소식 제외 (SPEC-ADDENDUM-7.md §1) ──────────────────────────────
 class TestIsCompanyEvent:
