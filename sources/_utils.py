@@ -13,7 +13,7 @@ from ._config import (CATEGORIES, NOISE_KEYWORDS, TRUST_TIERS,
                       CORE_KEYWORD_MIN_OVERLAP, HEADLINE_STOPWORDS,
                       RELATED_NEWS_MAX, RELATED_NEWS_DAY_WINDOW, RELATED_NEWS_MIN_SIMILARITY,
                       DISCUSSION_MATERIAL_KEYWORDS, DISCUSSION_OVERRIDE_KEYWORDS,
-                      REGULATORY_SIGNALS, REGULATORY_SIGNALS_WORD_GUARDED, CORPORATE_PR_KEYWORDS, CORPORATE_PR_STRONG_SIGNALS,
+                      REGULATORY_SIGNALS, REGULATORY_SIGNALS_WORD_GUARDED, ORG_BODY_WORDS, ORG_BODY_VERBS, ORG_STAFFING_EXCEPTIONS, CORPORATE_PR_KEYWORDS, CORPORATE_PR_STRONG_SIGNALS,
                       APPLICABILITY, COMPANY_EVENTS, COMPANY_EVENT_STRONG_SIGNALS,
                       MANUFACTURING_ACCOUNTING_CONTEXT, EVENT_ANNOUNCEMENT_STRONG_SIGNALS,
                       FOREIGN_STANDARD_BODIES, STATISTICAL_REPORT_SIGNALS,
@@ -1378,6 +1378,48 @@ def apply_corporate_pr_filter(items: list[dict]) -> tuple[list[dict], list[dict]
             kept.append(it)
         else:
             excluded.append(dict(it, excluded_reason="excluded:corporate_pr"))
+    return kept, excluded
+
+
+# ── 기관 내부 조직·인력 소식 제외 (2026-12-21 사용자 지시, `_config.ORG_BODY_WORDS` 주석) ──
+# "증원"은 **어절 첫머리에서만** 인정한다. 실측 오탐 "윤리준법경영인증원"(…인증원 = 기관명)은
+# 신호어 앞말이 길어서("…경영인") 오늘 만든 `_guarded_signal_hit()`(앞에 한글이 딱 한 글자만
+# 붙은 모양)으로는 안 막힌다. "정원"도 같은 이유로 "총공사예정원가"(예정|원가)를 못 막아
+# 아예 뺐다. 근거는 같다 — 앞 낱말의 끝 글자와 이어 붙어 생긴 일치다. 이력에서 진짜
+# 사용("200명 증원", "특사경 증원폭")은 모두 어절 첫머리였다. 놓치는 것: "대폭증원"처럼
+# 붙여 쓴 표기(이력에는 없음).
+_ORG_STAFFING_RES = [
+    re.compile(r"(?<![가-힣])증원"),                                          # (가)
+    re.compile(r"전담\s*인력"),                                               # (가)
+    re.compile(r"인력\s*(?:배분|충원|확충|확대)"),                             # (가)
+    re.compile(r"\d[\d,]*\s*[인명](?:\s*안팎)?\s*(?:으로|로|까지)\s*확대"),       # (다)
+    re.compile(r"\d\s*국\s*체제"),                                            # (라)
+]
+
+
+def is_org_staffing_news(title: str) -> bool:
+    """기관 내부 조직·인력 소식인지(정원·전담인력·위원회 확대·국 체제 등). 제목만 본다.
+    "감리 주기"·"주기 단축"(`ORG_STAFFING_EXCEPTIONS`)이 있으면 통과."""
+    t = title or ""
+    m = _match_text(t)
+    if any(m.has(k) for k in ORG_STAFFING_EXCEPTIONS):
+        return False
+    if any(rx.search(t) for rx in _ORG_STAFFING_RES):
+        return True
+    return any(m.has(b) for b in ORG_BODY_WORDS) and any(m.has(v) for v in ORG_BODY_VERBS)  # (나)
+
+
+def apply_org_staffing_filter(items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """#16(홍보성) 바로 뒤. 면제는 #16과 같은 `_l3_gate_exempt()`(L1/L2 공식 소스, tier 1 뉴스).
+    기관이 스스로 낸 공식 자료는 조직 개편 공지라도 수집 단계(행사·인사 공지 필터)가 따로
+    다루고, 이 필터가 겨냥한 것은 언론이 다룬 기관 편제 기사라서 #9~#16 언론 필터와 같은
+    기준으로 맞췄다."""
+    kept, excluded = [], []
+    for it in items:
+        if _l3_gate_exempt(it) or not is_org_staffing_news(it.get("title", "")):
+            kept.append(it)
+        else:
+            excluded.append(dict(it, excluded_reason="excluded:org_staffing"))
     return kept, excluded
 
 

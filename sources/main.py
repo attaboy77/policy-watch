@@ -23,7 +23,7 @@ from .current_standards import build_current_standards
 from ._utils import (apply_applicability_gate, apply_blog_community_filter,
                      apply_category_caps_with_excluded,
                      apply_company_event_filter_with_excluded, apply_company_self_activity_filter,
-                     apply_corporate_pr_filter, apply_excluded_ids_filter,
+                     apply_corporate_pr_filter, apply_excluded_ids_filter, apply_org_staffing_filter,
                      apply_internal_activity_filter,
                      apply_foreign_news_filter, apply_foreign_tax_filter, apply_other_industry_tax_filter, apply_industry_tax_program_filter, apply_local_gov_petition_filter, apply_news_age_limit,
                      apply_non_target_tax_subject_filter, apply_opinion_piece_filter, apply_reader_content_filter,
@@ -429,6 +429,11 @@ def build_data_json(items: list[dict], prior_news_urls: dict[str, str] | None = 
     deduped, excluded = apply_corporate_pr_filter(deduped)  # ADDENDUM-5 §3
     _record_excluded(excluded)
     _log_stage("§3 홍보성 제외 후", deduped, n)
+    # 2026-12-21: 기관 내부 조직·인력 소식(정원 증원·위원회 확대·N국 체제) — #16 바로 뒤.
+    n = len(deduped)
+    deduped, excluded = apply_org_staffing_filter(deduped)
+    _record_excluded(excluded)
+    _log_stage("기관 조직·인력 소식 제외 후", deduped, n)
     n = len(deduped)
     capped, excluded = apply_category_caps_with_excluded(deduped)
     _record_excluded(excluded)

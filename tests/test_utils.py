@@ -39,6 +39,8 @@ from sources._utils import (
     attach_related_news,
     has_regulatory_signal,
     pass_tax_filter,
+    is_org_staffing_news,
+    apply_org_staffing_filter,
     is_corporate_pr,
     is_applicable,
     apply_applicability_gate,
@@ -2199,3 +2201,45 @@ class TestReaderContent:
         assert len(kept) == 2
         assert excluded[0]["excluded_reason"] == "excluded:reader_content"
         assert excluded[0]["excluded_note"] == "edu"
+
+
+# ── 기관 내부 조직·인력 소식 제외 (2026-12-21 사용자 지시) ───────────────────────
+class TestOrgStaffingNews:
+    @pytest.mark.parametrize("title", [
+        "한국회계기준원, 투자자 전문위원회 확대",
+        "회계기준원, 투자자 전문위원회 12인으로 확대…첫 회의 개최",
+        "금감원, 정원 200명 증원 추진…IT검사국 추가·민생특사경 신설",
+        "금감원, 디지털보안국·민생특사경준비단 신설…회계감리 3국 체제로 확대",
+        "금감원, 특사경 확대 앞두고 인력 배분 고심",
+        # 화면에 떴던 제목(08-31~09-01) — 자문위원 위촉도 조직 소식(사용자 결정)
+        "회계기준원, 지속가능성기준 자문위원 10명 위촉…공시 이행지원 강화 - 한경매거진&북",
+        # 이 필터에서 빠지는 것이 맞다(사용자 결정): "회계감리 3국 체제로 확대"와 구조로 가를 수
+        # 없는 감리 조직 확대이고, 제목 하나에 맞춘 예외어("감리부서")는 두지 않는다. 실제로는
+        # 수집 단계(`collect:no_category`)에서 이미 빠져 이 필터까지 오지 않았다.
+        "금감원, 내년부터 감리부서 2→4개…전담 인력도 90명까지 확대",
+    ])
+    def test_org_staffing_excluded(self, title):
+        assert is_org_staffing_news(title) is True
+
+    def test_audit_cycle_exception_passes(self):
+        # 안전장치: 감리 주기 단축은 상장사 피감 확률에 직접 영향 — 조직 모양이 있어도 통과
+        assert is_org_staffing_news(
+            "금감원, 회계감리 전담인력 150명 안팎으로 확대...“감리 주기 본격 단축”") is False
+
+    @pytest.mark.parametrize("title", [
+        "총공사예정원가 추정 오류에 따른 매출액 과대계상 (FSS/2612-02)",  # "정원" 어절 안
+        "한국ESG교육원·윤리준법경영인증원, ESG 공시 의무화 대비 ‘ISO/UNDP 53001’ 무료 웨비나 8일 개최",  # "증원" 어절 안
+        "[국회입법] 박정의원 등 11인, 부가가치세법 일부개정법률안 발의",
+        "주주 300인 미만 외감법인, 사업보고서 제출의무 면제",
+    ])
+    def test_not_org_staffing(self, title):
+        assert is_org_staffing_news(title) is False
+
+    def test_exempt_like_corporate_pr_filter(self):
+        t = "한국회계기준원, 투자자 전문위원회 확대"
+        official = {"title": t, "layer": "L1", "source": {"tier": 1}}
+        tier1_news = {"title": t, "layer": "L3", "source": {"tier": 1}}
+        news = {"title": t, "layer": "L3", "source": {"tier": 4}}
+        kept, excluded = apply_org_staffing_filter([official, tier1_news, news])
+        assert kept == [official, tier1_news]
+        assert [e["excluded_reason"] for e in excluded] == ["excluded:org_staffing"]
