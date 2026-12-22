@@ -19,7 +19,7 @@ from ._config import (CATEGORIES, NOISE_KEYWORDS, TRUST_TIERS,
                       FOREIGN_STANDARD_BODIES, STATISTICAL_REPORT_SIGNALS,
                       LOCAL_GOV_NAMES, FOREIGN_NEWS_SIGNALS, FOREIGN_NEWS_DOMAINS, GENERIC_USE_CCTLDS,
                       NON_TARGET_TAX_SUBJECTS, OPINION_PREFIX_KEYWORDS,
-                      FOREIGN_TAX_COUNTRIES, FOREIGN_TAX_BILATERAL_PREFIXES,
+                      FOREIGN_TAX_COUNTRIES, FOREIGN_TAX_BILATERAL_PREFIXES, FOREIGN_SUBJECT_COUNTRIES,
                       OTHER_INDUSTRY_TAX_INDUSTRIES, OTHER_INDUSTRY_TAX_MEASURES,
                       OTHER_INDUSTRY_TAX_GENERAL_MEASURES, OUR_INDUSTRY_KEYWORDS, INDUSTRY_TAX_PROGRAMS,
                       STANDARD_SETTER_GOVERNANCE, STANDING_DOC, STANDING_DOC_FRESH_DAYS,
@@ -1496,13 +1496,31 @@ def is_foreign_news_only(title: str, domain: str | None = None) -> bool:
     IASB/ISSB를 doc_type="해외기준"으로 유지·분류하기로 이미 결정했고
     (`is_foreign_standard()` 참고), 여기서 완전 제외하면 그 결정과 충돌한다.
     실측: "서클 CEO 美 디지털자산 회계기준 개정"(국내 도입 언급 없음).
+
+    2026-12-22: 주체 자리가 `FOREIGN_SUBJECT_COUNTRIES` 국가("스위스 의회, …")여도 해외로 본다
+    (`is_foreign_subject()`). FOREIGN_NEWS_SIGNALS는 지금처럼 제목 어디든 본다. 국내 도입 맥락
+    예외는 둘 다 똑같이 적용한다.
     """
     if _is_foreign_news_domain(domain):
         return True
     t = _match_text(title)
-    if not any(t.has(k) for k in FOREIGN_NEWS_SIGNALS):
+    if not (any(t.has(k) for k in FOREIGN_NEWS_SIGNALS) or is_foreign_subject(title)):
         return False
     return not any(t.has(k) for k in APPLICABILITY["foreign_exception_context"])
+
+
+_FOREIGN_SUBJECT_SET = frozenset(FOREIGN_SUBJECT_COUNTRIES)
+
+
+def is_foreign_subject(title: str) -> bool:
+    """2026-12-22: "주체, …" 제목의 주체 첫 낱말이 `FOREIGN_SUBJECT_COUNTRIES`와 정확히 일치하면 True.
+
+    주체 자리에서만 본다(`_config.FOREIGN_SUBJECT_COUNTRIES` 주석 — 제목 어디든 보면 "日은 …
+    내놨다"·"대중국"·"中企"·"아시아경제"가 걸린다). 주체가 없는 제목은 국가명으로 시작해도 False.
+    양자 조세조약 예외는 필요 없다 — "한-독일"·"한·독일"은 주체 정규식이 "-"·"·"를 받지 않아
+    주체 첫 낱말이 될 수 없다."""
+    subject = extract_actor_subject(title)
+    return bool(subject) and subject.split()[0] in _FOREIGN_SUBJECT_SET
 
 
 def is_foreign_tax_news(category: str, title: str) -> bool:
@@ -1719,7 +1737,7 @@ def is_public_or_non_entity_subject(subject: str) -> bool:
 
 _ABBREV_ANY_LEN_RE = re.compile(SELF_ACTIVITY_ABBREV_ANY_LEN_RE)
 _POLITICAL_BLOC_RE = re.compile(SELF_ACTIVITY_POLITICAL_BLOC_RE)
-_COUNTRY_NAMES = frozenset(FOREIGN_TAX_COUNTRIES) | frozenset(FOREIGN_NEWS_SIGNALS)
+_COUNTRY_NAMES = frozenset(FOREIGN_TAX_COUNTRIES) | frozenset(FOREIGN_NEWS_SIGNALS) | _FOREIGN_SUBJECT_SET
 
 
 def _subject_is_not_company(title: str, subject: str) -> str | None:
