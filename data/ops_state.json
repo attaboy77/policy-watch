@@ -80,9 +80,246 @@
     "2026-12-21T09:47:13+09:00",
     "2026-12-21T16:49:30+09:00",
     "2026-12-21T22:33:40+09:00",
-    "2026-12-22T11:55:41+09:00"
+    "2026-12-22T11:55:41+09:00",
+    "2026-12-22T16:57:10+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "2e9d686f76ffa0dd": {
+      "held_on": "2026-12-22",
+      "item": {
+        "id": "2e9d686f76ffa0dd",
+        "category": "kifrs",
+        "doc_type": "해설·교육자료",
+        "stage": "참고",
+        "title": "K-IFRS 제1118호 시행에 대비하여 실무 적용지원 자료와 주석공시 사례를 안내합니다.",
+        "summary": [
+          "첨부파일 4건"
+        ],
+        "impact": null,
+        "published_at": "2026-12-22",
+        "collected_at": "2026-12-22T16:53:44+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "금융감독원",
+          "domain": "fss.or.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 50,
+        "final_score": 85.0,
+        "matched_keywords": [
+          "K-IFRS",
+          "주석 공시",
+          "주석 공시"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250613&menuNo=200218"
+        },
+        "law_meta": null,
+        "attachments": [
+          {
+            "name": "261222_(보도자료) K-IFRS 제1118호 시행에 대비하여 실무 적용지원 자료와 주석공시 사례를 안내합니다.hwp",
+            "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0a9d235140e040b2b7c9202f5d47ee9f&fileSn=1&bbsId="
+          },
+          {
+            "name": "261222_(보도자료) K-IFRS 제1118호 시행에 대비하여 실무 적용지원 자료와 주석공시 사례를 안내합니다.pdf",
+            "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0a9d235140e040b2b7c9202f5d47ee9f&fileSn=2&bbsId="
+          },
+          {
+            "name": "261222_(별첨1) K-IFRS 제1118호 적용지원을 위한 실무 참고자료 - 정착지원 TF 논의결과.hwpx",
+            "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0a9d235140e040b2b7c9202f5d47ee9f&fileSn=3&bbsId="
+          },
+          {
+            "name": "261222_(별첨2) 영업손익 등의 차이조정에 관한 주석공시 모범사례.hwpx",
+            "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0a9d235140e040b2b7c9202f5d47ee9f&fileSn=4&bbsId="
+          }
+        ],
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [
+          {
+            "title": "K-IFRS 제1118호 시행 대비 실무 적용지원 자료와 주석공시 사례 안내 - Daily NTN",
+            "source": "일간NTN",
+            "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5URTJQTFVnb3RjX2dDb2hCbTRVeFJMQVJhMVA1T2RndlJEbFRhenF1bmhDdGhoM2doNGtjRElkS1h3bnBwbTEtbjl0eHZJcVltcHRsR29UUmd5d2lnbnlLVHUtSENEY3lCc2c?oc=5",
+            "published_at": "2026-12-22"
+          }
+        ],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-22"
+      }
+    },
+    "abda4bf6f69f3d91": {
+      "held_on": "2026-12-22",
+      "item": {
+        "id": "abda4bf6f69f3d91",
+        "category": "tax",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "2026년 불성실 기부금수령단체, 조세포탈범, 해외금융계좌 신고의무 위반자 및 세금계산서 발급의무 등 위반자 명단 공개",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-22",
+        "collected_at": "2026-12-22T16:54:34+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "국세청",
+          "domain": "korea.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 20,
+        "final_score": 76.0,
+        "matched_keywords": [
+          "세금계산서"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794937&pageIndex=3&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=&period="
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-22"
+      }
+    },
+    "2e68264ef63fad8d": {
+      "held_on": "2026-12-22",
+      "item": {
+        "id": "2e68264ef63fad8d",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "새 회계기준 K-IFRS 1118호 시행…1분기부터 영업손익 차이 공시 - 머니투데이",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-22",
+        "collected_at": "2026-12-22T16:56:13+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "머니투데이",
+          "domain": "https://www.mt.co.kr",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 40,
+        "final_score": 54.5,
+        "matched_keywords": [
+          "K-IFRS",
+          "회계기준"
+        ],
+        "urls": {
+          "news": "https://www.mt.co.kr/stock/2026/12/22/2026122211325164250",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 5,
+        "duplicate_sources": [
+          "머니투데이",
+          "biz.chosun.com",
+          "news1.kr",
+          "yna.co.kr",
+          "seoulfn.com",
+          "joongangenews.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-22"
+      }
+    },
+    "d790d7cef56ef550": {
+      "held_on": "2026-12-22",
+      "item": {
+        "id": "d790d7cef56ef550",
+        "category": "tax",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "용인시 건의 철도건설용역에 따른 부가세 세법 개정안, 국회 상임위 통과 - 인천일보",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-02",
+        "collected_at": "2026-12-22T16:56:13+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "incheonilbo.com",
+          "domain": "https://www.incheonilbo.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "세법",
+          "개정안",
+          "부가세"
+        ],
+        "urls": {
+          "news": "https://www.incheonilbo.com/news/articleView.html?idxno=1338345",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 3,
+        "duplicate_sources": [
+          "incheonilbo.com",
+          "m-i.kr",
+          "dongbangilbo.co.kr",
+          "journal25.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-22"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-20",
     "keys": [
