@@ -81,7 +81,8 @@
     "2026-12-21T16:49:30+09:00",
     "2026-12-21T22:33:40+09:00",
     "2026-12-22T11:55:41+09:00",
-    "2026-12-22T16:57:10+09:00"
+    "2026-12-22T16:57:10+09:00",
+    "2026-12-22T22:01:24+09:00"
   ],
   "mail_pending": {
     "2e9d686f76ffa0dd": {
@@ -97,7 +98,7 @@
         ],
         "impact": null,
         "published_at": "2026-12-22",
-        "collected_at": "2026-12-22T16:53:44+09:00",
+        "collected_at": "2026-12-22T21:58:45+09:00",
         "effective_date": null,
         "source": {
           "name": "금융감독원",
@@ -219,7 +220,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-22",
-        "collected_at": "2026-12-22T16:56:13+09:00",
+        "collected_at": "2026-12-22T22:00:28+09:00",
         "effective_date": null,
         "source": {
           "name": "머니투데이",
@@ -242,10 +243,11 @@
         "attachments": null,
         "is_static": false,
         "date_estimated": false,
-        "duplicate_count": 5,
+        "duplicate_count": 6,
         "duplicate_sources": [
           "머니투데이",
           "biz.chosun.com",
+          "ezyeconomy.com",
           "news1.kr",
           "yna.co.kr",
           "seoulfn.com",
@@ -275,7 +277,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-02",
-        "collected_at": "2026-12-22T16:56:13+09:00",
+        "collected_at": "2026-12-22T22:00:28+09:00",
         "effective_date": null,
         "source": {
           "name": "incheonilbo.com",
@@ -318,10 +320,109 @@
         "hidden_reason": null,
         "first_seen_at": "2026-12-22"
       }
+    },
+    "975da35062a3db83": {
+      "held_on": "2026-12-22",
+      "item": {
+        "id": "975da35062a3db83",
+        "category": "tax",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "2026년 불성실 기부금수령단체, 조세포탈범, 해외금융계좌 신고의무 위반자 및 세금계산서 발급의무 등 위반자 명단 공개",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-22",
+        "collected_at": "2026-12-22T21:59:24+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "국세청",
+          "domain": "korea.kr",
+          "tier": 1,
+          "type": "official"
+        },
+        "trust_score": 100,
+        "keyword_score": 20,
+        "final_score": 76.0,
+        "matched_keywords": [
+          "세금계산서"
+        ],
+        "urls": {
+          "news": null,
+          "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794937&pageIndex=4&repCodeType=&repCode=&startDate=2025-12-22&endDate=2026-12-22&srchWord=&period="
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-22"
+      }
+    },
+    "7597ec89f9a04c03": {
+      "held_on": "2026-12-22",
+      "item": {
+        "id": "7597ec89f9a04c03",
+        "category": "tax",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "법인 비사업용 토지 양도 추가과세 10%→20%…2028년부터 적용 > 법인세 - 조세일보",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-30",
+        "collected_at": "2026-12-22T22:00:28+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "조세일보",
+          "domain": "https://www.joseilbo.com",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 20,
+        "final_score": 50.0,
+        "matched_keywords": [
+          "법인세"
+        ],
+        "urls": {
+          "news": "https://www.joseilbo.com/taxguide/contents/bbs/board.php?bo_table=corporate_tax&wr_id=1281&sca=2026%EB%85%84+%EC%84%B8%EB%B2%95%EA%B0%9C%EC%A0%95",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "조세일보",
+          "sejungilbo.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-21"
+      }
     }
   },
   "ops_alert_sent": {
-    "date": "2026-12-20",
+    "date": "2026-12-22",
     "keys": [
       "decode"
     ]
