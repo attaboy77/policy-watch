@@ -83,7 +83,8 @@
     "2026-12-22T16:57:10+09:00",
     "2026-12-22T22:01:24+09:00",
     "2026-12-23T10:48:54+09:00",
-    "2026-12-23T16:47:47+09:00"
+    "2026-12-23T16:47:47+09:00",
+    "2026-12-23T21:43:20+09:00"
   ],
   "mail_pending": {
     "aaf66acb1f66d249": {
@@ -97,7 +98,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-23",
-        "collected_at": "2026-12-23T16:47:11+09:00",
+        "collected_at": "2026-12-23T21:42:45+09:00",
         "effective_date": null,
         "source": {
           "name": "조세일보",
@@ -150,7 +151,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-23",
-        "collected_at": "2026-12-23T16:46:50+09:00",
+        "collected_at": "2026-12-23T21:42:24+09:00",
         "effective_date": null,
         "source": {
           "name": "조세일보",
@@ -200,7 +201,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-23",
-        "collected_at": "2026-12-23T16:46:50+09:00",
+        "collected_at": "2026-12-23T21:42:24+09:00",
         "effective_date": null,
         "source": {
           "name": "서울경제",
@@ -222,10 +223,11 @@
         "attachments": null,
         "is_static": false,
         "date_estimated": false,
-        "duplicate_count": 1,
+        "duplicate_count": 2,
         "duplicate_sources": [
           "서울경제",
-          "insjournal.co.kr"
+          "insjournal.co.kr",
+          "asiae.co.kr"
         ],
         "related_news": [],
         "is_meeting_schedule": false,
@@ -338,6 +340,200 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-16"
+      }
+    },
+    "39a6f5a4f0715fbd": {
+      "held_on": "2026-12-23",
+      "item": {
+        "id": "39a6f5a4f0715fbd",
+        "category": "icfr",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "금감원, \"내부회계관리제도 운영 의무 기업 적용\"...자진 정정 시 제재 ...",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-23",
+        "collected_at": "2026-12-23T21:42:45+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "joongangenews.com",
+          "domain": "https://www.joongangenews.com/news/articleView.html?idxno=573181",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 40,
+        "final_score": 38.0,
+        "matched_keywords": [
+          "내부회계관리제도",
+          "내부회계관리"
+        ],
+        "urls": {
+          "news": "https://www.joongangenews.com/news/articleView.html?idxno=573181",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-23"
+      }
+    },
+    "68258ad968f923ec": {
+      "held_on": "2026-12-23",
+      "item": {
+        "id": "68258ad968f923ec",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "금감원 “올해 결산부터 자금부정통제 의무공시 전면 확대” - 매일일보",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-23",
+        "collected_at": "2026-12-23T21:42:24+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "m-i.kr",
+          "domain": "https://www.m-i.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 0,
+        "final_score": 26.0,
+        "matched_keywords": [],
+        "urls": {
+          "news": "https://www.m-i.kr/news/articleView.html?idxno=2034717",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 2,
+        "duplicate_sources": [
+          "m-i.kr",
+          "newswhoplus.com",
+          "seoulfn.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-23"
+      }
+    },
+    "84ebc6a9fd94db67": {
+      "held_on": "2026-12-23",
+      "item": {
+        "id": "84ebc6a9fd94db67",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "금감원, 2026년 결산·외부감사 유의사항 안내 - 미디어펜",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-23",
+        "collected_at": "2026-12-23T21:42:24+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "mediapen.com",
+          "domain": "https://www.mediapen.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 0,
+        "final_score": 26.0,
+        "matched_keywords": [],
+        "urls": {
+          "news": "https://www.mediapen.com/news/view/1146788",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "mediapen.com",
+          "etoday.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-23"
+      }
+    },
+    "e6aa5741ec402f90": {
+      "held_on": "2026-12-23",
+      "item": {
+        "id": "e6aa5741ec402f90",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "금감원, \"내부회계관리제도 운영 의무 기업 적용\"...자진 정정 시 제재 완화 - 중앙이코노미뉴스",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-23",
+        "collected_at": "2026-12-23T21:42:24+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "joongangenews.com",
+          "domain": "https://www.joongangenews.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 0,
+        "final_score": 26.0,
+        "matched_keywords": [],
+        "urls": {
+          "news": "https://www.joongangenews.com/news/articleView.html?idxno=573181",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-23"
       }
     }
   },
