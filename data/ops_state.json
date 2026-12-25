@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-25T13:37:01+09:00",
     "2026-11-26T12:48:11+09:00",
     "2026-11-27T12:49:52+09:00",
     "2026-11-27T14:43:20+09:00",
@@ -86,9 +85,107 @@
     "2026-12-24T10:54:22+09:00",
     "2026-12-24T16:52:18+09:00",
     "2026-12-24T21:49:42+09:00",
-    "2026-12-25T10:47:42+09:00"
+    "2026-12-25T10:47:42+09:00",
+    "2026-12-25T17:03:27+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "a34ca745213415cd": {
+      "held_on": "2026-12-25",
+      "item": {
+        "id": "a34ca745213415cd",
+        "category": "esg",
+        "doc_type": "보도자료",
+        "stage": "참고",
+        "title": "\"ESG 공시 강화에 중견기업·협력사 부담 가중…대응 격차 우려\" - ESG경제",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-10-21",
+        "collected_at": "2026-12-25T17:02:27+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "ESG경제",
+          "domain": "https://www.esgeconomy.com",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 20,
+        "final_score": 50.0,
+        "matched_keywords": [
+          "ESG 공시"
+        ],
+        "urls": {
+          "news": "https://www.esgeconomy.com/news/articleView.html?idxno=17072",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-10-23"
+      }
+    },
+    "a49be85a17a69568": {
+      "held_on": "2026-12-25",
+      "item": {
+        "id": "a49be85a17a69568",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "새 회계기준 도입 코앞인데...미리 설명한 기업은 없었다 - 마켓인",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-17",
+        "collected_at": "2026-12-25T17:02:27+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "이데일리",
+          "domain": "https://marketin.edaily.co.kr",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 20,
+        "final_score": 41.3,
+        "matched_keywords": [
+          "회계기준"
+        ],
+        "urls": {
+          "news": "https://marketin.edaily.co.kr/News/ReadE?newsId=01144726645679832",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-25"
+      }
+    }
+  },
   "ops_alert_sent": {
     "date": "2026-12-23",
     "keys": [
