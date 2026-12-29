@@ -75,6 +75,7 @@ from email.utils import formataddr
 from . import _sent_log, _source_health, assembly, policy_briefing
 from ._config import CATEGORIES, MAIL_MAX_ITEMS, SOURCE_LABELS
 from ._utils import feed_hidden_reason
+from .official import fss
 
 _KST = timezone(timedelta(hours=9))
 DEFAULT_DASHBOARD_URL = "https://attaboy77.github.io/policy-watch/"
@@ -199,6 +200,26 @@ def find_new_items(prev_items: list[dict], current_items: list[dict],
     prev_ids = {it.get("id") for it in prev_items}
     excluded_ids = prev_ids | (sent_ids or set())
     return [it for it in current_items if it.get("id") not in excluded_ids]
+
+
+def seed_fss_aux(ops_state: dict, current_items: list[dict], meta: dict, today) -> set[str]:
+    """2026-12-29: 금감원 보조 분류(`fss.aux_category`)를 넣은 뒤 첫 실행에서, 이미 게시돼 있던 자료를
+    메일 없이 넘긴다. 넘긴 id 집합을 돌려준다(신규 판정에서 뺀다).
+
+    첫 실행에 있던 id를 ops_state["fss_aux_seed"]에 적고 done으로 닫는다. 그 뒤 처음 보는 id는 평소처럼
+    메일로 나간다. 메일에 실린 적이 없으므로 sent_log에는 쓰지 않는다. 첫 실행에서 보도자료 게시판을
+    못 읽었으면 닫지 않고 다음 실행으로 미룬다(안 그러면 복구된 날 한꺼번에 나간다)."""
+    seed = ops_state.setdefault("fss_aux_seed", {"done": None, "ids": []})
+    if not seed["done"]:
+        aux = [it for it in current_items if fss.is_aux_item(it)]
+        seed["ids"] = sorted(set(seed["ids"]) | {it["id"] for it in aux})
+        failed = {f.get("name") for f in meta.get("sources_failed") or []}
+        press_read = ("fss" in (meta.get("sources_ok") or []) and "fss_press" not in failed)
+        # 옛 캐시에는 보조 분류 자료가 없다 — 하나라도 있으면 게시판을 실제로 읽은 것이다.
+        if press_read or any(fss.part_of(it) == "press" for it in aux):
+            seed["done"] = today.isoformat()
+            print(f"[notify_mail] 금감원 보조 분류 첫 실행 — 이미 게시된 {len(seed['ids'])}건은 메일 없이 화면에만 둡니다.")
+    return set(seed["ids"])
 
 
 _HIDDEN_REASON_LABELS = {"static": "상설 자료", "foreign": "해외기준", "meeting": "위원회 회의 예정"}
@@ -813,11 +834,13 @@ def _run() -> None:
 
     # 2026-12-03: 하루 한 통. 강제 발송(테스트)은 이 규칙을 건너뛴다.
     hold_reason = None if forced else mail_hold_reason(now, ops_state, sent_log)
+    silent_ids = seed_fss_aux(ops_state, current_items, current_meta, now.date())
     try:
         sent_count = _send_new_items_mail(
             current_items=current_items, prev_path=prev_path, sent_log=sent_log, sent_log_path=sent_log_path,
             forced=forced, recipients=recipients, gmail_user=gmail_user, gmail_password=gmail_password,
-            dashboard_url=dashboard_url, ops_state=ops_state, hold_reason=hold_reason, today=now.date())
+            dashboard_url=dashboard_url, ops_state=ops_state, hold_reason=hold_reason, today=now.date(),
+            silent_ids=silent_ids)
     except Exception as exc:  # noqa: BLE001 - 신규 메일이 실패해도 운영 알림은 보낸다
         print(f"[notify_mail] 신규 항목 메일 발송 실패: {exc}")
         sent_count = 0
@@ -858,15 +881,17 @@ def _run() -> None:
 def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, sent_log: dict,
                          sent_log_path: str, forced: bool, recipients: list[str], gmail_user: str,
                          gmail_password: str, dashboard_url: str, ops_state: dict | None = None,
-                         hold_reason: str | None = None, today=None) -> int:
+                         hold_reason: str | None = None, today=None,
+                         silent_ids: set[str] | None = None) -> int:
     """신규 항목 메일(MAIL_TO 전원). 메일에 실린 항목 수를 돌려준다(안 보냈으면 0).
 
     2026-12-03: `hold_reason`이 있으면 보내지 않고 후보를 ops_state["mail_pending"]에 쌓아 둔다
     (sent_log는 안 쓴다). 보내는 실행은 보류분까지 합쳐 한 통으로 보낸다."""
     ops_state = {} if ops_state is None else ops_state
     today = today or _now_kst().date()
+    skip_ids = set(sent_log) | (silent_ids or set())  # 보낸 것 + 메일 없이 넘긴 것(seed_fss_aux)
     if prev_path and os.path.exists(prev_path):
-        new_items = find_new_items(load_items(prev_path), current_items, sent_ids=set(sent_log))
+        new_items = find_new_items(load_items(prev_path), current_items, sent_ids=skip_ids)
     else:
         print("[notify_mail] 이전 data.json 백업이 없어 신규 판정을 못 합니다"
               + ("(강제 발송이라 신규 0건으로 진행)" if forced else " — 보류분만 봅니다."))
@@ -883,7 +908,7 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
 
     # 2026-12-03: 보류분과 합친다. 보류 실행이면 여기서 끝 — 발송도 sent_log 기록도 없다.
     # 언론 발행일 필터는 보내는 실행에서 적용한다(그날 기준 어제·오늘).
-    new_items = merge_pending(ops_state, new_items, current_items, set(sent_log), today)
+    new_items = merge_pending(ops_state, new_items, current_items, skip_ids, today)
     if hold_reason:
         print(f"[notify_mail] 메일 보류({hold_reason}) — 신규 후보 {len(new_items)}건은 다음 발송 때 함께 보냅니다.")
         return 0

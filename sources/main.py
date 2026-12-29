@@ -525,6 +525,11 @@ def stamp_first_seen(items: list[dict], today: str, path: str = _first_seen.PATH
         print(f"  ⚠ {path} 없음/읽기 실패 — 처음 수집일을 발행일로 초기화")
         for it in items:
             store[it["id"]] = {"first": (it.get("published_at") or today)[:10], "last": today}
+    # 2026-12-29: 금감원 보조 분류로 살린 자료는 게시일을 처음 수집일로 둔다 — 안 그러면 몇 달 전 자료가
+    # 규칙을 넣은 날 "오늘 처음 본 것"으로 최근 정책동향에 올라온다.
+    for it in items:
+        if it["id"] not in store and fss.is_aux_item(it):
+            store[it["id"]] = {"first": (it.get("published_at") or today)[:10], "last": today}
     _first_seen.update(store, [it["id"] for it in items], today)
     for it in items:
         it["first_seen_at"] = _first_seen.first_of(store, it["id"])
