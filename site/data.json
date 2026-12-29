@@ -1,13 +1,13 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "generated_at": "2026-12-29T13:02:35+09:00",
+    "generated_at": "2026-12-29T14:31:48+09:00",
     "window_days": 90,
-    "total_items": 231,
+    "total_items": 247,
     "counts_by_category": {
-      "kifrs": 148,
-      "tax": 36,
-      "icfr": 22,
+      "kifrs": 161,
+      "tax": 37,
+      "icfr": 24,
       "esg": 25
     },
     "sources_ok": [
@@ -15,6 +15,7 @@
       "fss",
       "moef",
       "nts",
+      "fsc",
       "policy_briefing",
       "law_api",
       "lawmaking",
@@ -22,20 +23,11 @@
       "google_news",
       "naver_news"
     ],
-    "sources_failed": [
-      {
-        "name": "fsc",
-        "reason": "list: 보도자료 목록 행 0개 — 전 페이지 실패 또는 페이지 구조 변경·차단 의심 (page=1: 525 Server Error: <none> for url: https://policy-proxy.epsillon.workers.dev/?url=https%3A%2F%2Fwww.fsc.go.kr%2Fno010101%3FcurPage%3D1) / notice: 입법예고 목록 행 0개 — 전 페이지 실패 또는 페이지 구조 변경·차단 의심 (page=1: HTTPSConnectionPool(host='policy-proxy.epsillon.workers.dev', port=443): Read timed out. (read timeout=10))",
-        "consecutive_failures": 1,
-        "failing_since": "2026-12-29",
-        "used_fallback": true,
-        "fallback_count": 1
-      }
-    ],
+    "sources_failed": [],
     "google_decode_stats": {
-      "attempted": 26,
+      "attempted": 27,
       "success": 17,
-      "reused": 9,
+      "reused": 10,
       "unresolved": 0
     }
   },
@@ -73,11 +65,12 @@
       "stage": "참고",
       "title": "K-IFRS 제1118호 시행에 대비하여 실무 적용지원 자료와 주석공시 사례를 안내합니다.",
       "summary": [
-        "첨부파일 4건"
+        "’27.1.1. 이후 시작 회계연도부터 시행되는 제1118호의 실무 참고자료와 주석공시 모범사례를 공개했다.",
+        "종전 기준 영업손익과의 차이 조정내역은 중간재무보고에서도 주석으로 공시해야 한다."
       ],
-      "impact": null,
+      "impact": "’27년 1분기 요약중간재무제표부터 공시 대상이므로 직전 비교기간의 재작성 금액과 조정내역을 준비한다.",
       "published_at": "2026-12-22",
-      "collected_at": "2026-12-29T12:59:19+09:00",
+      "collected_at": "2026-12-29T14:28:47+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -129,7 +122,7 @@
         }
       ],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -151,7 +144,7 @@
       ],
       "impact": "해당 적음: 1119호는 비상장 종속기업 선택기준(미도입 제안), 1028호는 투자기구 경유 관계기업 투자 대상",
       "published_at": "2026-11-06",
-      "collected_at": "2026-12-29T12:58:23+09:00",
+      "collected_at": "2026-12-29T14:27:55+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -202,7 +195,7 @@
       ],
       "impact": null,
       "published_at": "2018-11-14",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2020-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -258,7 +251,7 @@
       ],
       "impact": "2026.12.29부터 적용. 세무팀 사전 검토 필요.",
       "published_at": "2026-12-29",
-      "collected_at": "2026-12-29T13:00:53+09:00",
+      "collected_at": "2026-12-29T14:30:05+09:00",
       "effective_date": "2026-12-29",
       "source": {
         "name": "재정경제부",
@@ -314,7 +307,7 @@
       ],
       "impact": "연결 실체인 당사는 평가범위에 포함할 종속회사 선정 시 이 가이드라인 기준 확인 필요",
       "published_at": "2024-06-05",
-      "collected_at": "2026-12-29T12:58:58+09:00",
+      "collected_at": "2026-12-29T14:28:28+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -354,15 +347,18 @@
       "first_seen_at": "2024-06-05"
     },
     {
-      "id": "3baec89837a7cf21",
+      "id": "b0d989cf9dbc53eb",
       "category": "tax",
       "doc_type": "보도자료",
       "stage": "참고",
       "title": "외국인 근로자 연말정산, 미리 알고 제대로 준비하세요!",
-      "summary": [],
-      "impact": null,
+      "summary": [
+        "외국인 근로자의 ’26년 귀속 연말정산은 내국인과 일정·절차가 같으며, 외국인 대상 공제·감면을 안내한다.",
+        "19% 단일세율은 국내 최초 근로일이 속하는 과세연도부터 20년간 선택할 수 있으나 공제·감면은 못 받는다."
+      ],
+      "impact": "간소화 자료 일괄제공을 이용하려면 외국인 근로자를 포함한 명단을 ’27.1.14.까지 홈택스에 등록해야 한다.",
       "published_at": "2026-12-28",
-      "collected_at": "2026-12-29T13:00:26+09:00",
+      "collected_at": "2026-12-29T14:29:48+09:00",
       "effective_date": null,
       "source": {
         "name": "국세청",
@@ -378,7 +374,7 @@
       ],
       "urls": {
         "news": null,
-        "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795569&pageIndex=6&repCodeType=&repCode=&startDate=2025-12-29&endDate=2026-12-29&srchWord=&period="
+        "official": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795569"
       },
       "law_meta": null,
       "attachments": null,
@@ -388,7 +384,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -396,7 +392,7 @@
       "disclosed_at": null,
       "attachment_text": null,
       "hidden_reason": null,
-      "first_seen_at": "2026-12-29"
+      "first_seen_at": "2026-12-28"
     },
     {
       "id": "d637f7e9f0b4de1f",
@@ -404,10 +400,13 @@
       "doc_type": "제·개정",
       "stage": "확정",
       "title": "한국채택국제회계기준과 일반기업회계기준 개정 공표",
-      "summary": [],
-      "impact": null,
+      "summary": [
+        "K-IFRS 제1021호 ‘환율변동효과’와 제1028호 ‘관계기업과 공동기업에 대한 투자’ 개정을 공표했다(2026.12.2.).",
+        "제1021호는 초인플레이션 표시통화로의 환산, 제1028호는 공정가치선택권 적용 대상을 다룬다."
+      ],
+      "impact": "2027.1.1. 시행이며, 초인플레이션 통화로 표시하거나 자산 투자가 주된 사업인 종속기업이 있는지 확인한다.",
       "published_at": "2026-12-02",
-      "collected_at": "2026-12-29T12:58:08+09:00",
+      "collected_at": "2026-12-29T14:27:40+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -436,7 +435,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -458,7 +457,7 @@
       ],
       "impact": "2026.01.01 시행 임박 — 금융상품·연결재무제표 공시 관련 조항 세부 확인 필요",
       "published_at": "2024-11-22",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2026-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -512,7 +511,7 @@
       ],
       "impact": null,
       "published_at": "2026-02-27",
-      "collected_at": "2026-12-29T13:00:42+09:00",
+      "collected_at": "2026-12-29T14:29:57+09:00",
       "effective_date": "2026-02-27",
       "source": {
         "name": "재정경제부",
@@ -567,7 +566,7 @@
       ],
       "impact": null,
       "published_at": "2026-03-20",
-      "collected_at": "2026-12-29T13:00:42+09:00",
+      "collected_at": "2026-12-29T14:29:57+09:00",
       "effective_date": "2026-03-20",
       "source": {
         "name": "재정경제부",
@@ -623,7 +622,7 @@
       ],
       "impact": null,
       "published_at": "2016-05-27",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2017-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -678,7 +677,7 @@
       ],
       "impact": "2027.1.1 이후 개시 연도 적용 전 연결·별도 주석에 영향평가와 성과측정치 해당 여부 기재 준비",
       "published_at": "2026-04-15",
-      "collected_at": "2026-12-29T12:59:24+09:00",
+      "collected_at": "2026-12-29T14:28:51+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -705,7 +704,7 @@
           "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=095ac021ffb44e66a66efee071ae08d6&fileSn=1&bbsId="
         }
       ],
-      "is_static": false,
+      "is_static": true,
       "date_estimated": false,
       "duplicate_count": 0,
       "duplicate_sources": [],
@@ -718,7 +717,7 @@
       "replied_at": null,
       "disclosed_at": null,
       "attachment_text": null,
-      "hidden_reason": null,
+      "hidden_reason": "static",
       "first_seen_at": "2026-11-15"
     },
     {
@@ -732,7 +731,7 @@
       ],
       "impact": null,
       "published_at": "2018-01-16",
-      "collected_at": "2026-12-29T12:59:24+09:00",
+      "collected_at": "2026-12-29T14:28:51+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -759,7 +758,7 @@
           "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=4599040792d278ced1e9a4835ed22a70&fileSn=1&bbsId="
         }
       ],
-      "is_static": false,
+      "is_static": true,
       "date_estimated": false,
       "duplicate_count": 0,
       "duplicate_sources": [],
@@ -772,7 +771,7 @@
       "replied_at": null,
       "disclosed_at": null,
       "attachment_text": null,
-      "hidden_reason": null,
+      "hidden_reason": "static",
       "first_seen_at": "2026-11-15"
     },
     {
@@ -784,7 +783,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2021-10-01",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -828,10 +827,13 @@
       "doc_type": "보도자료",
       "stage": "참고",
       "title": "지속가능성 공시기준 수정목록 26-1 발표",
-      "summary": [],
-      "impact": null,
+      "summary": [
+        "한국 지속가능성 공시기준 제1호·제2호의 용어, 오·탈자, 번역 오류를 고친 목록을 냈다(2026.12.17. 발표).",
+        "제2호 문단 21⑶의 ‘지속가능성 관련 위험’을 ‘기후 관련 위험’으로 바로잡은 것 등이다."
+      ],
+      "impact": "위원회 의결이 필요 없는 문구 수정이라 새로 준비할 공시는 없고, 기준서 인용 문구만 확인하면 된다.",
       "published_at": "2026-12-18",
-      "collected_at": "2026-12-29T12:58:04+09:00",
+      "collected_at": "2026-12-29T14:27:36+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -858,7 +860,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -880,7 +882,7 @@
       ],
       "impact": null,
       "published_at": "2023-12-22",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2026-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -934,7 +936,7 @@
       ],
       "impact": null,
       "published_at": "2020-09-11",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2022-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -987,7 +989,7 @@
       ],
       "impact": null,
       "published_at": "2018-04-27",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -1040,7 +1042,7 @@
       ],
       "impact": null,
       "published_at": "2015-02-27",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2016-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -1093,7 +1095,7 @@
       ],
       "impact": "해외 자회사 거래가 있다면 경정청구 서류 강화분 확인, 필라2는 연결매출 7.5억유로 이상 그룹 대상이라 해당 여부 별도 확인 필요",
       "published_at": "2025-12-23",
-      "collected_at": "2026-12-29T13:00:42+09:00",
+      "collected_at": "2026-12-29T14:29:57+09:00",
       "effective_date": "2026-01-02",
       "source": {
         "name": "재정경제부",
@@ -1148,7 +1150,7 @@
       ],
       "impact": "'25년부터 지침이 아닌 공식 기준으로 의무화됐으므로 최신 FAQ 기준 평가·보고 실무 재점검 필요",
       "published_at": "2025-12-23",
-      "collected_at": "2026-12-29T12:58:38+09:00",
+      "collected_at": "2026-12-29T14:28:09+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -1197,7 +1199,7 @@
       ],
       "impact": "자금부정 통제 공시 유예가 2025사업연도로 종료 — 2026사업연도부터 당사도 관련 공시 준비 필요",
       "published_at": "2025-01-02",
-      "collected_at": "2026-12-29T12:58:48+09:00",
+      "collected_at": "2026-12-29T14:28:19+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "금융감독원",
@@ -1246,7 +1248,7 @@
       ],
       "impact": null,
       "published_at": "2024-06-05",
-      "collected_at": "2026-12-29T12:59:03+09:00",
+      "collected_at": "2026-12-29T14:28:32+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "금융감독원",
@@ -1292,7 +1294,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2021-10-01",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1338,7 +1340,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2021-05-11",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1384,7 +1386,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2021-05-11",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1430,7 +1432,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2022-02-07",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1476,7 +1478,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2022-02-07",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1522,7 +1524,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2021-10-01",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1568,7 +1570,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2021-10-01",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -1617,7 +1619,7 @@
       ],
       "impact": "'26년 운영실태보고서에 자금부정통제 기재(점검자 분리·연말 근접 점검). 연결 내부회계는 '29년부터 적용",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:19+09:00",
+      "collected_at": "2026-12-29T14:28:47+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -1672,7 +1674,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-17",
-      "collected_at": "2026-12-29T12:58:19+09:00",
+      "collected_at": "2026-12-29T14:27:51+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -1709,6 +1711,61 @@
       "first_seen_at": "2026-12-11"
     },
     {
+      "id": "5809f909cf12ad62",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "2026년 결산 및 외부감사 관련 유의사항 안내",
+      "summary": [
+        "2026년 결산을 앞두고 감사前 재무제표 제출, 내부회계, 오류 정정 등 유의사항 6가지를 안내한다.",
+        "’26년부터 내부회계 운영의무가 있는 모든 회사가 자금부정통제를 공시하며, 중점심사 회계이슈는 4가지다."
+      ],
+      "impact": "감사前 재무제표를 별도는 정기주총 6주 전, 연결은 4주 전까지 내고 자금부정통제 공시를 누락하지 않아야 한다.",
+      "published_at": "2026-12-23",
+      "collected_at": "2026-12-29T14:28:47+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 0,
+      "final_score": 64.6,
+      "matched_keywords": [],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250629&menuNo=200218"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "261223_(보도자료) 2026년 결산 및 외부감사 관련 유의사항 안내.hwpx",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=628ef3d7400b4f52b964b9ab3989b5a5&fileSn=1&bbsId="
+        },
+        {
+          "name": "261223_(보도자료) 2026년 결산 및 외부감사 관련 유의사항 안내.pdf",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=628ef3d7400b4f52b964b9ab3989b5a5&fileSn=2&bbsId="
+        }
+      ],
+      "is_static": false,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": true,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": null,
+      "first_seen_at": "2026-12-23"
+    },
+    {
       "id": "4cff491f5d129dee",
       "category": "kifrs",
       "doc_type": "해설·교육자료",
@@ -1720,7 +1777,7 @@
       ],
       "impact": "상장협·코스닥협·한공회 홈페이지나 ifrsteam@fss.or.kr로 회차별 사전신청, 회차당 약 350석 선착순, 신청기한 미기재",
       "published_at": "2026-11-30",
-      "collected_at": "2026-12-29T12:59:19+09:00",
+      "collected_at": "2026-12-29T14:28:47+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -1767,18 +1824,548 @@
       "first_seen_at": "2026-11-30"
     },
     {
+      "id": "41b34e8358dfd04e",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "건설회사의 건설계약 관련 우발부채 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2023-12-28",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=132630&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "건설회사의 건설계약 관련 우발부채 주석공시 모범사례.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=e8223177e37141b18789c70de7013935&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2023-12-28"
+    },
+    {
+      "id": "6b143eadabc9994d",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "가상자산 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2023-12-26",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=132533&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "가상자산관련 주석공시 모범사례.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=cdbf578d1db54b60a0e92390664f6252&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2023-12-26"
+    },
+    {
+      "id": "b5f5652a4e577dfd",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "전기오류수정 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2023-12-26",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=132530&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "231130 (보도자료) 석간_전기오류수정 관련 주석공시 모범사례.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=61d169033ce24806a6b124461ba1d1c3&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2023-12-26"
+    },
+    {
+      "id": "5fee2a1be268a403",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "온실가스 배출권과 배출부채 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2021-05-27",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36150&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "[2021-1] 온실가스 배출권과 배출부채 관련 주석공시 모범사례(게시용)_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=da469b5a3c828d222c259402977d79c1&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2021-05-27"
+    },
+    {
+      "id": "53889686690a5b6a",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "개발비 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2018-02-02",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36149&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "[2018-2] 개발비 주석공시 모범사례_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=9b2c7a489174b28d431c0a3a12e76000&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2018-02-02"
+    },
+    {
+      "id": "80ccea93c1235821",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "금융상품(제1109호), 수익(제1115호) 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2017-01-04",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36147&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "F_161223 K-IFRS 제1109호 및 제1115호 주석공시 모범사례 마련_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=9109630a83b67012a2da81a717c78d41&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2017-01-04"
+    },
+    {
+      "id": "71a0684545fd66c2",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "금융자산 양도 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2016-03-25",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36146&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "151223_금융자산 양도 관련 주석공시 모범사례 마련F_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=22368d33153e06d0014789246aa917b3&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2016-03-25"
+    },
+    {
+      "id": "544d4b78b99ff998",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "공정가치 측정 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2014-10-02",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36145&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "140530_조간_공정가치_주석공시_모범사례_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=2130ca15e090d458d62b4893ac7e3155&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2014-10-02"
+    },
+    {
+      "id": "99a6ccb6edb72db2",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "타 기업에 대한 지분의 공시 관련 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2014-10-02",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36144&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "131230_석간_타_기업에_대한_지분의_공시_관련_주석공시_모범사례_마련_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=40592076223ddacb8aaa297bd96cb29d&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2014-10-02"
+    },
+    {
+      "id": "34804e79172cfb68",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "특수관계자거래 주석공시 모범사례",
+      "summary": [
+        "첨부파일 1건"
+      ],
+      "impact": null,
+      "published_at": "2014-10-02",
+      "collected_at": "2026-12-29T14:28:51+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 30,
+      "final_score": 64.0,
+      "matched_keywords": [
+        "주석 공시",
+        "주석 공시"
+      ],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000128/view.do?nttId=36143&menuNo=200435"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "131111_조간_특수관계자거래_주석_공시_모범사례_마련_.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200435&atchFileId=668b73e707eb45dd818e5873971995e3&fileSn=1&bbsId="
+        }
+      ],
+      "is_static": true,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": "static",
+      "first_seen_at": "2014-10-02"
+    },
+    {
       "id": "3ce9e4221acc5edc",
       "category": "kifrs",
       "doc_type": "공개초안",
       "stage": "의견수렴",
       "title": "｢외부감사 및 회계 등에 관한 규정 일부개정고시안｣ 규정변경예고",
       "summary": [
-        "의견 접수기간 2026.12.04~2026.12.11",
-        "첨부파일 10건"
+        "회계·감사 지배구조 우수기업 평가의 감사위원 분리선출 만점 기준을 2인 이상에서 3인 이상으로 바꾸는 안이다.",
+        "상법 개정에 따른 분리선출 의무 확대를 반영한 것으로, 평가항목별 배점도 조정한다."
       ],
-      "impact": null,
+      "impact": "우수기업 평가로 감사인 지정 유예를 받으려는 회사만 해당하며, 확정 시 고시한 날부터 시행한다.",
       "published_at": "2026-12-04",
-      "collected_at": "2026-12-28T23:50:35+09:00",
+      "collected_at": "2026-12-29T14:29:13+09:00",
       "effective_date": null,
       "source": {
         "name": "금융위원회",
@@ -1846,7 +2433,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -1868,7 +2455,7 @@
       ],
       "impact": "일반 제조법인도 세율 인상 대상 — 2026.07.01 개시 사업연도부터 법인세 부담 증가 반영 필요",
       "published_at": "2025-12-23",
-      "collected_at": "2026-12-29T13:00:44+09:00",
+      "collected_at": "2026-12-29T14:29:59+09:00",
       "effective_date": "2026-07-01",
       "source": {
         "name": "재정경제부",
@@ -1925,7 +2512,7 @@
       ],
       "impact": "2026.12.03부터 적용. 원 법령 개정에 따른 후속 개정 — 세법 내용 변경 여부 확인 필요",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T13:00:46+09:00",
+      "collected_at": "2026-12-29T14:30:01+09:00",
       "effective_date": "2026-12-03",
       "source": {
         "name": "재정경제부",
@@ -1982,7 +2569,7 @@
       ],
       "impact": "당사는 비중소기업이라 스마트공장·리츠 조항은 대체로 무관 — 온누리상품권 기업업무추진비 지출 시엔 손금 처리 기준 변경 확인 필요",
       "published_at": "2026-07-01",
-      "collected_at": "2026-12-29T13:00:46+09:00",
+      "collected_at": "2026-12-29T14:30:01+09:00",
       "effective_date": "2026-07-01",
       "source": {
         "name": "재정경제부",
@@ -2036,7 +2623,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2025-10-01",
-      "collected_at": "2026-12-29T13:00:50+09:00",
+      "collected_at": "2026-12-29T14:30:03+09:00",
       "effective_date": "2026-01-02",
       "source": {
         "name": "재정경제부",
@@ -2091,7 +2678,7 @@
       ],
       "impact": null,
       "published_at": "2026-02-27",
-      "collected_at": "2026-12-29T13:00:50+09:00",
+      "collected_at": "2026-12-29T14:30:03+09:00",
       "effective_date": "2026-04-01",
       "source": {
         "name": "재정경제부",
@@ -2147,7 +2734,7 @@
       ],
       "impact": null,
       "published_at": "2026-03-20",
-      "collected_at": "2026-12-29T13:00:50+09:00",
+      "collected_at": "2026-12-29T14:30:03+09:00",
       "effective_date": "2026-04-01",
       "source": {
         "name": "재정경제부",
@@ -2205,7 +2792,7 @@
       ],
       "impact": "2026.12.03부터 적용. 원 법령 개정에 따른 후속 개정 — 세법 내용 변경 여부 확인 필요",
       "published_at": "2026-12-02",
-      "collected_at": "2026-12-29T13:00:56+09:00",
+      "collected_at": "2026-12-29T14:30:08+09:00",
       "effective_date": "2026-12-03",
       "source": {
         "name": "재정경제부,행정안전부",
@@ -2260,7 +2847,7 @@
       ],
       "impact": null,
       "published_at": "2026-08-31",
-      "collected_at": "2026-12-29T13:00:56+09:00",
+      "collected_at": "2026-12-29T14:30:08+09:00",
       "effective_date": "2026-09-18",
       "source": {
         "name": "재정경제부,행정안전부",
@@ -2315,7 +2902,7 @@
       ],
       "impact": "의무 시행일은 관련 법령에서 정함(원문 미기재). 공표일 속한 회계연도부터 자발 적용 가능",
       "published_at": "2026-02-26",
-      "collected_at": "2026-12-29T12:58:33+09:00",
+      "collected_at": "2026-12-29T14:28:03+09:00",
       "effective_date": "2028-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2381,7 +2968,7 @@
       ],
       "impact": "의무 시행일은 관련 법령에서 정함(원문 미기재). 최초 적용 후 3년간 스코프 3 공시 유예 가능",
       "published_at": "2026-02-26",
-      "collected_at": "2026-12-29T12:58:35+09:00",
+      "collected_at": "2026-12-29T14:28:05+09:00",
       "effective_date": "2028-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2444,7 +3031,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-14",
-      "collected_at": "2026-12-29T12:58:06+09:00",
+      "collected_at": "2026-12-29T14:27:38+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -2492,7 +3079,7 @@
       ],
       "impact": "해외 종속·관계기업과의 그룹내 대여금 외환차이 표시범주에 대한 회계정책 선택·문서화 필요",
       "published_at": "2026-09-30",
-      "collected_at": "2026-12-29T12:58:16+09:00",
+      "collected_at": "2026-12-29T14:27:48+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -2540,7 +3127,7 @@
       ],
       "impact": "2027년 시행 전 손익계산서 신규 구분표시 및 주석 병기 준비 필요, 조기적용 여부 확인 필요",
       "published_at": "2025-11-21",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2027-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2597,7 +3184,7 @@
       ],
       "impact": null,
       "published_at": "2023-10-13",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2650,7 +3237,7 @@
       ],
       "impact": "차입약정(코베넌트)이 있는 대출이 있다면 비유동부채 분류·상환위험 주석공시 기준 매 보고기간 재확인 필요",
       "published_at": "2023-03-17",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2703,7 +3290,7 @@
       ],
       "impact": null,
       "published_at": "2022-12-02",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2023-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2756,7 +3343,7 @@
       ],
       "impact": null,
       "published_at": "2021-09-10",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2023-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2809,7 +3396,7 @@
       ],
       "impact": null,
       "published_at": "2020-10-16",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2023-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2862,7 +3449,7 @@
       ],
       "impact": null,
       "published_at": "2020-04-24",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2022-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2914,7 +3501,7 @@
       ],
       "impact": null,
       "published_at": "2019-04-19",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2020-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -2967,7 +3554,7 @@
       ],
       "impact": null,
       "published_at": "2015-05-26",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2016-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -3024,7 +3611,7 @@
       ],
       "impact": null,
       "published_at": "2015-05-08",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2016-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -3097,7 +3684,7 @@
       ],
       "impact": null,
       "published_at": "2015-02-06",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2016-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -3150,7 +3737,7 @@
       ],
       "impact": "'27년 1분기 재무제표부터 적용. 소급 재작성할 비교정보를 실데이터로 미리 산출·검증하고 '26년 주석에 영향 공시",
       "published_at": "2026-10-13",
-      "collected_at": "2026-12-29T12:59:19+09:00",
+      "collected_at": "2026-12-29T14:28:47+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -3214,7 +3801,7 @@
       ],
       "impact": "전환사채 등을 발행한 경우만 해당. 풋옵션 행사가격과 자본요소 분리 전 상각후원가를 비교",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -3267,7 +3854,7 @@
       ],
       "impact": "관계기업 순자산 변동은 사유별로 나눠 OCI 변동분만 반영하고 분·반기에도 같은 처리를 할 것",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -3320,7 +3907,7 @@
       ],
       "impact": "2026.1.1 이후 개시 사업연도부터 법인세율 1%p 인상 — 중간예납·이연법인세 세율 반영 확인 필요",
       "published_at": "2026-04-15",
-      "collected_at": "2026-12-29T12:59:40+09:00",
+      "collected_at": "2026-12-29T14:29:06+09:00",
       "effective_date": null,
       "source": {
         "name": "국세청",
@@ -3368,7 +3955,7 @@
       ],
       "impact": null,
       "published_at": "2025-04-14",
-      "collected_at": "2026-12-29T12:59:40+09:00",
+      "collected_at": "2026-12-29T14:29:06+09:00",
       "effective_date": null,
       "source": {
         "name": "국세청",
@@ -3416,7 +4003,7 @@
       ],
       "impact": "법인세와는 무관하나 원천징수의무자로서 출산·육아 비과세 급여 한도 등 급여 실무 반영 필요",
       "published_at": "2025-12-23",
-      "collected_at": "2026-12-29T13:00:52+09:00",
+      "collected_at": "2026-12-29T14:30:04+09:00",
       "effective_date": "2026-07-01",
       "source": {
         "name": "재정경제부",
@@ -3470,7 +4057,7 @@
       ],
       "impact": "퇴직소득 원천징수의무자로서 정산 서식 변경 확인 필요(경미)",
       "published_at": "2026-05-22",
-      "collected_at": "2026-12-29T13:00:53+09:00",
+      "collected_at": "2026-12-29T14:30:05+09:00",
       "effective_date": "2026-07-01",
       "source": {
         "name": "재정경제부",
@@ -3526,7 +4113,7 @@
       ],
       "impact": "법인지방소득세율 인상 대상 — 법인세율 인상분과 함께 2026.01.01부터 세부담 증가 반영 필요",
       "published_at": "2025-12-31",
-      "collected_at": "2026-12-29T13:00:58+09:00",
+      "collected_at": "2026-12-29T14:30:09+09:00",
       "effective_date": "2026-07-01",
       "source": {
         "name": "행정안전부",
@@ -3582,7 +4169,7 @@
       ],
       "impact": "2026.12.03부터 적용. 원 법령 개정에 따른 후속 개정 — 세법 내용 변경 여부 확인 필요",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T13:00:59+09:00",
+      "collected_at": "2026-12-29T14:30:10+09:00",
       "effective_date": "2026-12-03",
       "source": {
         "name": "행정안전부",
@@ -3638,7 +4225,7 @@
       ],
       "impact": "영향 불분명 — 사업장에 태양에너지 설비가 있을 때만 2026.7.1 이후 사업소분 연면적 산정에 반영",
       "published_at": "2026-06-15",
-      "collected_at": "2026-12-29T13:00:59+09:00",
+      "collected_at": "2026-12-29T14:30:10+09:00",
       "effective_date": "2026-07-01",
       "source": {
         "name": "행정안전부",
@@ -3691,7 +4278,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-06-02",
-      "collected_at": "2026-12-29T13:01:01+09:00",
+      "collected_at": "2026-12-29T14:30:13+09:00",
       "effective_date": "2026-06-02",
       "source": {
         "name": "행정안전부",
@@ -3745,7 +4332,7 @@
       ],
       "impact": "영향 불분명 — 직원 노조비 세액공제가 있으면 연말정산 시 요건 완화분 반영 여부만 확인",
       "published_at": "2026-11-03",
-      "collected_at": "2026-12-29T13:01:12+09:00",
+      "collected_at": "2026-12-29T14:30:25+09:00",
       "effective_date": null,
       "source": {
         "name": "재정경제부",
@@ -3796,7 +4383,7 @@
       ],
       "impact": "확정 시 2027.1.1부터 주민세 사업소분 납부 방식 변경 — 사업장 부속토지 별도합산 해당 여부도 점검",
       "published_at": "2026-11-05",
-      "collected_at": "2026-12-29T13:01:24+09:00",
+      "collected_at": "2026-12-29T14:30:35+09:00",
       "effective_date": null,
       "source": {
         "name": "행정안전부",
@@ -3847,7 +4434,7 @@
       ],
       "impact": "확정 시 2027.1.1부터 주민세 종업원분 신고서 서식 변경 — 신고 시 과세제외급여액 작성 반영",
       "published_at": "2026-11-05",
-      "collected_at": "2026-12-29T13:01:24+09:00",
+      "collected_at": "2026-12-29T14:30:35+09:00",
       "effective_date": null,
       "source": {
         "name": "행정안전부",
@@ -3896,7 +4483,7 @@
       ],
       "impact": null,
       "published_at": "2026-11-25",
-      "collected_at": "2026-12-29T12:59:19+09:00",
+      "collected_at": "2026-12-29T14:28:47+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -3950,7 +4537,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-11-19",
-      "collected_at": "2026-12-29T12:58:21+09:00",
+      "collected_at": "2026-12-29T14:27:53+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -3998,7 +4585,7 @@
       ],
       "impact": null,
       "published_at": "2026-10-22",
-      "collected_at": "2026-12-29T12:58:28+09:00",
+      "collected_at": "2026-12-29T14:27:59+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4040,10 +4627,13 @@
       "doc_type": "공개초안",
       "stage": "의견수렴",
       "title": "자연 관련 공시 실무서 공개초안에 대한 검토의견 조회",
-      "summary": [],
-      "impact": null,
+      "summary": [
+        "IFRS재단이 2026.10.22. 발표한 「자연 관련 공시」 실무서 공개초안에 대해 회계기준원이 의견을 받는다.",
+        "제출기한은 회계기준원 2027년 1월 15일, IFRS재단 직접 제출(영문) 2027년 2월 19일이다."
+      ],
+      "impact": "아직 초안이고 확정돼도 자율 적용하는 실무서로 제안돼 당장 의무는 없으며, 의견이 있으면 기한 내 제출한다.",
       "published_at": "2026-12-18",
-      "collected_at": "2026-12-29T12:58:02+09:00",
+      "collected_at": "2026-12-29T14:27:34+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4067,7 +4657,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -4076,6 +4666,61 @@
       "attachment_text": null,
       "hidden_reason": null,
       "first_seen_at": "2026-12-18"
+    },
+    {
+      "id": "bfd4847a2eac96b5",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "반복되는 매출 부풀리기, 주의가 필요합니다",
+      "summary": [
+        "금감원이 매출 관련 회계부정이 이어지자 주요 감리 지적사례 4건과 유의사항을 안내했다.",
+        "미판매 제품의 판매 위장, 계약금액·진행률 조작, 실질 없는 거래 개입, 매출 차감항목 누락이다."
+      ],
+      "impact": "매출할인·판매장려금의 매출 차감과 귀속기간, 연말 신규거래처 매출과 회사가 보관 중인 재고를 점검한다.",
+      "published_at": "2026-12-16",
+      "collected_at": "2026-12-29T14:28:47+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 0,
+      "final_score": 58.3,
+      "matched_keywords": [],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250522&menuNo=200218"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "261216_(보도자료) 반복되는 매출 부풀리기, 주의가 필요합니다.hwpx",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=371c9646bc9d40ffb3b0f4e787d4de85&fileSn=1&bbsId="
+        },
+        {
+          "name": "261216_(보도자료) 반복되는 매출 부풀리기, 주의가 필요합니다.pdf",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=371c9646bc9d40ffb3b0f4e787d4de85&fileSn=2&bbsId="
+        }
+      ],
+      "is_static": false,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": true,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": null,
+      "first_seen_at": "2026-12-16"
     },
     {
       "id": "6b21dc9517e82d99",
@@ -4089,7 +4734,7 @@
       ],
       "impact": "펌뱅킹·전자어음 등으로 매입채무를 결제하고 있다면 결제 인식 시점 재점검 필요 — 2026 회계연도부터 적용 준비",
       "published_at": "2024-11-22",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2026-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -4142,7 +4787,7 @@
       ],
       "impact": "기준서에 명시 규정이 없는 비경상적 거래를 회계처리할 때 참조하는 상위 개념체계가 바뀌었으므로, 그런 판단이 필요할 때 새 개념체계 기준으로 재검토",
       "published_at": "2018-12-21",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2020-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -4195,7 +4840,7 @@
       ],
       "impact": null,
       "published_at": "2018-10-16",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -4248,7 +4893,7 @@
       ],
       "impact": "확정급여형(DB) 퇴직연금을 운영 중이면 조기퇴직·희망퇴직 프로그램 등 제도 변경 시 재측정 손익 인식 시점·방법을 이 기준으로 재점검",
       "published_at": "2018-05-25",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -4301,7 +4946,7 @@
       ],
       "impact": null,
       "published_at": "2026-03-17",
-      "collected_at": "2026-12-29T13:00:55+09:00",
+      "collected_at": "2026-12-29T14:30:07+09:00",
       "effective_date": "2026-09-18",
       "source": {
         "name": "재정경제부,행정안전부",
@@ -4352,7 +4997,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-29",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -4397,7 +5042,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2018-06-01",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -4442,7 +5087,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2012-12-01",
-      "collected_at": "2026-12-29T12:59:11+09:00",
+      "collected_at": "2026-12-29T14:28:40+09:00",
       "effective_date": null,
       "source": {
         "name": "내부회계관리제도운영위원회",
@@ -4487,7 +5132,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-14",
-      "collected_at": "2026-12-29T12:58:09+09:00",
+      "collected_at": "2026-12-29T14:27:41+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4533,7 +5178,7 @@
       ],
       "impact": "종속기업 자금보충약정이 있으면 별도 재무제표 범주 점검. 사용제한 예치금 이자 범주는 IFRIC 의견조회 대기로 논의 중",
       "published_at": "2026-11-16",
-      "collected_at": "2026-12-29T12:58:11+09:00",
+      "collected_at": "2026-12-29T14:27:43+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4579,7 +5224,7 @@
       ],
       "impact": "자산 취득 외화미지급금(이자 없음) 환차이는 취득 거래 범주로 분류 검토. 유형자산 부동산 일부 임대수익은 전체 자산으로 판단(다수)",
       "published_at": "2026-10-16",
-      "collected_at": "2026-12-29T12:58:12+09:00",
+      "collected_at": "2026-12-29T14:27:45+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4625,7 +5270,7 @@
       ],
       "impact": "예상거래 환헤지 파생상품은 발생가능성 요건 없이 B72 적용 가능(다수)하나 위험관리 실질 입증 문서 정비 필요",
       "published_at": "2026-08-18",
-      "collected_at": "2026-12-29T12:58:14+09:00",
+      "collected_at": "2026-12-29T14:27:46+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4671,7 +5316,7 @@
       ],
       "impact": "협력사 대여금 이자는 투자 범주로 검토. 수출채권 할인 차입금을 위험회피 지정하면 할인료 범주는 재무 다수이나 논의 중",
       "published_at": "2026-07-16",
-      "collected_at": "2026-12-29T12:58:16+09:00",
+      "collected_at": "2026-12-29T14:27:48+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4717,7 +5362,7 @@
       ],
       "impact": "생산설비 일시 임대수익은 영업 범주로 검토. 영업 관련 대여금의 문단 53⑶ 판단은 IFRIC·IASB 동향 보며 재논의(논의 중)",
       "published_at": "2026-06-16",
-      "collected_at": "2026-12-29T12:58:16+09:00",
+      "collected_at": "2026-12-29T14:27:48+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4763,7 +5408,7 @@
       ],
       "impact": "의무적용 시 '27년 1분기 중간재무제표부터 적용. 임차보증금 이자는 영업 다수, 외화미지급금 환차이는 결론 없이 재논의",
       "published_at": "2026-05-15",
-      "collected_at": "2026-12-29T12:58:16+09:00",
+      "collected_at": "2026-12-29T14:27:48+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4809,7 +5454,7 @@
       ],
       "impact": null,
       "published_at": "2026-09-30",
-      "collected_at": "2026-12-29T12:58:16+09:00",
+      "collected_at": "2026-12-29T14:27:48+09:00",
       "effective_date": null,
       "source": {
         "name": "한국회계기준원",
@@ -4850,12 +5495,12 @@
       "stage": "확정",
       "title": "2026년 제1028호 관계기업 및 공동기업에 대한 투자 (제1028호 관계기업과 공동기업에 대한 투자)",
       "summary": [
-        "첨부파일 1건",
-        "시행일 2027.01.01"
+        "지분법 대신 공정가치선택권을 쓸 수 있는 기업에 자산 투자가 주된 사업활동인 기업이 포함됨을 명확히 했다.",
+        "제1118호를 적용할 때 함께 적용하며(2027.1.1. 시행), 조기 적용할 수 있다."
       ],
-      "impact": "2027.01.01부터 적용. 회계팀 사전 검토 필요.",
+      "impact": "제조가 주된 사업인 회사는 대상이 아니나, 투자가 주된 사업인 종속기업의 지분은 연결에서도 선택할 수 있다.",
       "published_at": "2026-11-06",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2027-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -4884,7 +5529,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -4906,7 +5551,7 @@
       ],
       "impact": "2026 회계연도(12월 결산)부터 적용 — 결산 전 개정내용 상세 검토 필요",
       "published_at": "2026-09-04",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2026-12-31",
       "source": {
         "name": "한국회계기준원",
@@ -4952,12 +5597,12 @@
       "stage": "확정",
       "title": "2026년 제1021호 환율변동효과 (제1021호 환율변동효과, 제1029호 초인플레이션 경제에서의 재무보고)",
       "summary": [
-        "첨부파일 1건",
-        "시행일 2027.01.01"
+        "기능통화가 초인플레이션 통화가 아니면, 초인플레이션 표시통화로 환산할 때 모든 금액에 마감환율을 쓴다.",
+        "2027.1.1. 이후 시작 회계연도부터 적용(조기 적용 가능)하며, 제1029호는 관련 참조 문단을 고쳤다."
       ],
-      "impact": "2027.01.01부터 적용. 회계팀 사전 검토 필요.",
+      "impact": "초인플레이션 통화로 재무제표를 표시하는 기업에 대한 개정이라, 원화로 표시하는 재무제표에는 영향이 없다.",
       "published_at": "2026-05-08",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2027-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -4986,7 +5631,7 @@
       "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
-      "ai_generated": false,
+      "ai_generated": true,
       "revision_reason": null,
       "is_roadmap_estimate": false,
       "effective_date_note": null,
@@ -5008,7 +5653,7 @@
       ],
       "impact": "RE100 이행 등으로 재생에너지 PPA를 체결·검토 중이라면 해당 계약이 파생상품 평가 대상인지 판단 기준이 바뀌므로 계약조건 재검토 필요",
       "published_at": "2025-10-17",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2026-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5059,7 +5704,7 @@
       ],
       "impact": "매입채무 조기지급을 위해 금융회사가 개입하는 공급망금융(역팩토링) 약정을 이용 중이면 관련 금액·조건을 주석에 추가 공시해야 함",
       "published_at": "2023-10-27",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5110,7 +5755,7 @@
       ],
       "impact": "LG화학 등 소속 기업집단이 필라2 글로벌최저한세 적용대상(연결매출 7.5억유로 이상)이면, 당사도 연결정보 취합을 위한 익스포저·법인세비용 구분자료 준비 필요",
       "published_at": "2023-09-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2023-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5161,7 +5806,7 @@
       ],
       "impact": "필라2 적용대상 기업집단 소속이면, 관련 이연법인세를 인식하지 않는 이 예외규정의 적용 여부와 공시 문구를 재무제표에 반영해야 함",
       "published_at": "2023-09-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2023-12-13",
       "source": {
         "name": "한국회계기준원",
@@ -5212,7 +5857,7 @@
       ],
       "impact": "공장·설비를 매각 후 재리스(sale-and-leaseback)하는 거래를 검토·보유 중이면 변동리스료 조건의 회계처리 방식을 재점검 필요",
       "published_at": "2023-05-12",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5263,7 +5908,7 @@
       ],
       "impact": "제조설비 리스 계약이나 공장부지 복구충당부채를 계상하고 있다면, 관련 이연법인세자산·부채를 새로 인식해야 하는지 재점검 필요",
       "published_at": "2021-10-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2023-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5314,7 +5959,7 @@
       ],
       "impact": "재고자산 진부화충당금, 대손충당금 등 추정치를 매기 재산정할 때 '회계정책 변경'이 아닌 '추정치 변경'으로 구분해 주석에 표기해야 함",
       "published_at": "2021-09-10",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2026-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5365,7 +6010,7 @@
       ],
       "impact": null,
       "published_at": "2021-04-01",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2021-04-01",
       "source": {
         "name": "한국회계기준원",
@@ -5416,7 +6061,7 @@
       ],
       "impact": null,
       "published_at": "2020-12-18",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2021-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5467,7 +6112,7 @@
       ],
       "impact": "M&A나 사업양수도를 검토 중이면 인수자산·부채 인식기준이 새 개념체계를 따르게 됨을 반영 필요(진행 중인 거래가 없으면 해당사항 없음)",
       "published_at": "2020-09-25",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2022-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5518,7 +6163,7 @@
       ],
       "impact": "신규 생산설비 시운전 단계에서 생산된 제품(시생산 농약·비료 등)을 판매하는 경우, 매각대금을 설비 취득원가에서 차감하지 말고 당기손익으로 처리해야 함",
       "published_at": "2020-09-25",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2022-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5569,7 +6214,7 @@
       ],
       "impact": "수주·장기공급계약 중 손실이 예상되는 계약이 있다면, 충당부채 산정 시 포함할 원가 범위(증분원가뿐 아니라 배분원가도 포함)를 재점검 필요",
       "published_at": "2020-09-25",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2022-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5620,7 +6265,7 @@
       ],
       "impact": null,
       "published_at": "2020-05-29",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2020-06-01",
       "source": {
         "name": "한국회계기준원",
@@ -5671,7 +6316,7 @@
       ],
       "impact": null,
       "published_at": "2019-12-20",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2020-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5722,7 +6367,7 @@
       ],
       "impact": "타사 지분·사업부 인수(M&A)를 추진할 경우 영업권 인식 여부를 좌우하는 사업결합 판단기준이 바뀌었으므로 인수 검토 시 반영 필요(진행 거래 없으면 해당사항 없음)",
       "published_at": "2019-04-19",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2020-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5773,7 +6418,7 @@
       ],
       "impact": null,
       "published_at": "2018-02-28",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5824,7 +6469,7 @@
       ],
       "impact": "관계기업·공동기업에 지분법 비적용 우선주·장기대여금 형태로 투자 중이면 손상평가를 제1109호 기대신용손실모형으로 전환해야 하는지 점검(해당 투자 없으면 해당사항 없음)",
       "published_at": "2018-01-26",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5875,7 +6520,7 @@
       ],
       "impact": "이전가격·손금인정 여부 등 세무상 다툼 소지가 있는 처리가 있다면, 관련 불확실한 법인세 부채·자산 인식 시 이 해석서 기준으로 판단해야 함",
       "published_at": "2017-12-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5926,7 +6571,7 @@
       ],
       "impact": "이미 2019년부터 시행되어 현재 재무제표에 반영 완료된 사항 — 신규 대규모 운용리스(공장·설비 임차 등) 체결 시에만 최초 인식 기준을 계속 참고",
       "published_at": "2017-05-22",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2019-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -5977,7 +6622,7 @@
       ],
       "impact": null,
       "published_at": "2017-04-21",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2018-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6028,7 +6673,7 @@
       ],
       "impact": "원자재 선수입 대금을 선지급하거나 수출대금을 선수령하는 거래가 있다면 취득원가·수익 인식 시 적용할 환율 기준일을 재확인 필요",
       "published_at": "2017-02-24",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2018-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6079,7 +6724,7 @@
       ],
       "impact": "임직원에게 스톡옵션 등 주식기준보상을 부여하고 있다면 결제방식 변경이나 순액결제 조건의 분류 기준을 재확인 필요(제도가 없으면 해당사항 없음)",
       "published_at": "2016-11-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2018-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6130,7 +6775,7 @@
       ],
       "impact": "작물보호제·종자 관련 기술이전·품목허가 라이선스가 결합된 판매계약이 있다면 수행의무 구분과 수익인식 시점을 이 기준으로 재점검 필요",
       "published_at": "2016-11-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2018-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6181,7 +6826,7 @@
       ],
       "impact": "FVOCI로 분류한 채권 등 채무상품에서 평가손실이 발생했다면 관련 이연법인세자산 인식 여부를 재점검(해당 금융상품이 없으면 해당사항 없음)",
       "published_at": "2016-11-15",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2017-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6232,7 +6877,7 @@
       ],
       "impact": "이미 2018년부터 시행되어 현재 수익인식 회계처리에 반영 완료된 사항 — 번들판매·리베이트·반품권 등 신규 판매계약 유형 도입 시에만 5단계모형 적용을 재점검",
       "published_at": "2015-11-06",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2018-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6283,7 +6928,7 @@
       ],
       "impact": "이미 2018년부터 시행되어 현재 재무제표에 반영 완료된 사항 — 매출채권 대손충당금을 기대신용손실모형으로 산정하고 있는지만 주기적으로 재확인",
       "published_at": "2015-09-25",
-      "collected_at": "2026-12-29T12:58:30+09:00",
+      "collected_at": "2026-12-29T14:28:01+09:00",
       "effective_date": "2018-01-01",
       "source": {
         "name": "한국회계기준원",
@@ -6323,6 +6968,65 @@
       "first_seen_at": "2026-08-31"
     },
     {
+      "id": "7be766c194fb56b1",
+      "category": "kifrs",
+      "doc_type": "보도자료",
+      "stage": "참고",
+      "title": "2026년 상반기 회계심사, 감리 주요 지적사례(11건)를 공개합니다",
+      "summary": [
+        "금감원이 2026년 상반기 회계심사·감리 주요 지적사례 11건을 공개했다(’11년 이후 총 213건).",
+        "매출·매출원가 3건, 기타자산·부채 3건, 투자주식 2건, 주석 미기재 등 2건, 재고·유형자산 1건이다."
+      ],
+      "impact": "결산 때 재고수불부와 판매 수량이 맞는지, 별도재무제표의 종속기업투자주식에 손상징후가 있는지 점검한다.",
+      "published_at": "2026-12-02",
+      "collected_at": "2026-12-29T14:28:47+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 0,
+      "final_score": 55.0,
+      "matched_keywords": [],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250284&menuNo=200218"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "261202_(보도자료) 2026년 상반기 회계심사, 감리 주요 지적사례(11건)를 공개합니다.hwpx",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0f9836c098864e318ed67f42ea85f650&fileSn=1&bbsId="
+        },
+        {
+          "name": "261202_(보도자료) 2026년 상반기 회계심사, 감리 주요 지적사례(11건)를 공개합니다.pdf",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0f9836c098864e318ed67f42ea85f650&fileSn=2&bbsId="
+        },
+        {
+          "name": "261202_(별첨) 2026년 상반기 회계심사, 감리 주요 지적사례.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=0f9836c098864e318ed67f42ea85f650&fileSn=3&bbsId="
+        }
+      ],
+      "is_static": false,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": true,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": null,
+      "first_seen_at": "2026-12-02"
+    },
+    {
       "id": "eef3cf1dd552abd4",
       "category": "kifrs",
       "doc_type": "결정례·판례",
@@ -6334,7 +7038,7 @@
       ],
       "impact": "대주주가 무상으로 자산을 넘기거나 채무를 면제하는 거래가 있을 때만 해당. 손익 아닌 자본 처리",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6385,7 +7089,7 @@
       ],
       "impact": "차입·사채 계약서의 담보 조항을 뽑아 담보로 제공한 예금·증권 등 금융자산을 주석과 대조",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6436,7 +7140,7 @@
       ],
       "impact": "결손이 난 해엔 이연법인세자산 근거인 가산할 차이의 소멸 시기(토지는 매각 때)까지 확인",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6487,7 +7191,7 @@
       ],
       "impact": "종속기업 차입에 어음·보증을 제공했으면 채권·채무가 아니라 보증으로 보고 주석 공시를 검토",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6538,7 +7242,7 @@
       ],
       "impact": "우선주·비지배 주주가 있는 종속기업 손상평가는 보유 지분 몫만 회수가능액으로, 평가보고서 검토",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6589,7 +7293,7 @@
       ],
       "impact": "연결에서 종속기업 영업권을 손상하거나 가치평가를 했으면 별도 투자주식 손상에도 같은 결과를 반영",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6640,7 +7344,7 @@
       ],
       "impact": "시행·시공을 한 연결실체가 함께 하는 구조가 아니라 해당 적음. 연결 내부 미실현손익 제거는 공통",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6691,7 +7395,7 @@
       ],
       "impact": "기간에 걸쳐 인식하는 공사계약이 없어 해당 적음. 장기공급계약을 맺으면 예정원가 구성을 점검",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6742,7 +7446,7 @@
       ],
       "impact": "상품·직송 매출은 계약서 문구가 아니라 재고위험·가격결정권·인수증으로 본인 여부를 판단",
       "published_at": "2026-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6793,7 +7497,7 @@
       ],
       "impact": "종속·관계회사와 주고받은 담보·보증은 받은 쪽 내역까지 특수관계자 주석에 기재",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6844,7 +7548,7 @@
       ],
       "impact": "종속회사 자금조달 때 지배회사가 맺는 투자자 약정(매수청구 등)은 우발부채 주석 검토",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6895,7 +7599,7 @@
       ],
       "impact": "지분 인수로 종속기업을 편입할 때만 해당. PPA 무형자산은 100% 측정 후 비지배지분 배분",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6946,7 +7650,7 @@
       ],
       "impact": "전환사채 등 복합금융상품을 발행할 때만 해당. 발행이 없으면 당사 결산과 무관",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -6997,7 +7701,7 @@
       ],
       "impact": "관계사 선급금·대여금처럼 사업 근거가 약한 거액 자금은 회수가능액 손상 검토 대상",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7048,7 +7752,7 @@
       ],
       "impact": "관계·공동기업 재무제표는 오류 수정·재작성 여부를 확인한 뒤 지분법에 사용해야 함",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7099,7 +7803,7 @@
       ],
       "impact": "관계기업이 있는 상태에서 회계정책을 바꾸면 지분법의 정책 차이 조정 방식도 함께 재검토",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7150,7 +7854,7 @@
       ],
       "impact": "고객이 지정한 원재료를 사서 가공 납품하는 거래가 있으면 사급재 통제 여부·순액 인식 점검",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7201,7 +7905,7 @@
       ],
       "impact": "진행기준 도급 매출이 없으면 해당 적음. 원가가 오른 장기공급계약은 손실부담계약 여부 검토",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7252,7 +7956,7 @@
       ],
       "impact": "상품·직송 판매처럼 타사 재화가 끼는 거래는 고객 이전 전 통제 여부로 총액·순액 판단 필요",
       "published_at": "2026-06-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7303,7 +8007,7 @@
       ],
       "impact": "사채 재매입·종속회사 사채 발행 등 비경상 자금거래가 있을 때만 해당. 대금 납입 실질 확인",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7354,7 +8058,7 @@
       ],
       "impact": "신규 품목 개발비 자산화는 6요건 증빙과 연구·개발단계 구분, 판관비 제외 여부를 확인",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7405,7 +8109,7 @@
       ],
       "impact": "영업손실이 이어지는 현금창출단위는 손상검사 시 유지·교체 자본적지출을 현실적으로 반영",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7456,7 +8160,7 @@
       ],
       "impact": "체화재고만이 아니라 전체 재고를 항목별로 NRV 평가. 신규 외주공정 원가는 항목별로 배부",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7507,7 +8211,7 @@
       ],
       "impact": "외주가공처에 원부자재를 지급하는 경우 출고·투입 기록과 타처보관 재고 외부조회를 대조",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7558,7 +8262,7 @@
       ],
       "impact": "관계기업과 내부거래가 있거나 우선주가 있으면 미실현손익 제거·지분율 산정 기준을 재점검",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7609,7 +8313,7 @@
       ],
       "impact": "지분 20% 전후이거나 임원을 겸직하는 피투자회사가 있으면 관계기업 분류를 실질로 판단",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7660,7 +8364,7 @@
       ],
       "impact": "종속회사 재무제표를 그대로 합치지 말고 주요 회계처리를 연결 전에 검토. 라이선스 계약도 해당",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7711,7 +8415,7 @@
       ],
       "impact": "새로 시작한 상품 매출·직송 거래는 인수자 확인 등 인도 증빙으로 수익 인식 시점을 확인",
       "published_at": "2025-12-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7762,7 +8466,7 @@
       ],
       "impact": "차입·사채 관련 담보로 제공한 주식·부동산은 계약서·이사회 의사록과 대조해 주석에 기재",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7813,7 +8517,7 @@
       ],
       "impact": "특수관계자가 관련된 사업에 제공한 확약·보증은 우발부채뿐 아니라 특수관계자 주석에도 기재",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7864,7 +8568,7 @@
       ],
       "impact": "전환사채 등을 발행한 경우만 해당. 조기상환청구일 기준으로 유동성 분류·파생상품 분리",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7915,7 +8619,7 @@
       ],
       "impact": "장부가 0인 출자지분·주식도 보유 목록으로 관리하며 결산마다 공정가치를 확인",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -7966,7 +8670,7 @@
       ],
       "impact": "종속회사 비지배주주와 지분 매수 약정(풋옵션)이 있을 때만 해당. 유예해도 부채 인식",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8017,7 +8721,7 @@
       ],
       "impact": "종속기업 등 특수관계자 매출채권도 연체기간·재무상태로 기대신용손실을 똑같이 설정",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8068,7 +8772,7 @@
       ],
       "impact": "공장부지·창고 임차계약 갱신 때 연장선택권 조항과 행사 유인을 다시 평가해 리스기간 반영",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8119,7 +8823,7 @@
       ],
       "impact": "지분 인수 계약에 붙은 콜·풋옵션 약정이 있을 때만 해당. 부속 옵션계약을 반드시 검토",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8170,7 +8874,7 @@
       ],
       "impact": "정상 영업과 무관한 선급금·대여금·에스크로 예치금은 실물·직접조회로 실재성 확인",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8221,7 +8925,7 @@
       ],
       "impact": "별도재무제표의 종속·관계기업 주식도 자본잠식 등 손상징후가 있으면 회수가능액 산정",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8272,7 +8976,7 @@
       ],
       "impact": "제품과 서비스를 묶어 할인 판매하면 할인액을 수행의무별 개별판매가격 비율로 배분",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8323,7 +9027,7 @@
       ],
       "impact": "종속회사 대신 원료를 사서 넘기는 등 대납·재청구 구조는 본인·대리인 판단 후 순액 검토",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8374,7 +9078,7 @@
       ],
       "impact": "검수·설치 완료 시점에 매출을 잡는 거래는 고객 측 검수 증빙의 실재성을 확인",
       "published_at": "2025-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8425,7 +9129,7 @@
       ],
       "impact": "임원·대주주가 지배하는 다른 회사(해외·비영리 포함)를 특수관계자 목록에 넣고 거래 공시",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8476,7 +9180,7 @@
       ],
       "impact": "보유 비상장주식에 최근 증자·지분거래가 있으면 그 가격을 공정가치 근거로 먼저 검토",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8527,7 +9231,7 @@
       ],
       "impact": "자금·회계 업무 분리, 전표 승인, 통장 잔액과 차입금 잔액 대사, 휴면 거래처 채권 점검",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8578,7 +9282,7 @@
       ],
       "impact": "임원과 맺은 퇴직금 포기·변경 약정은 효력 증빙을 갖추고 의무 존재 여부로 부채 판단",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8629,7 +9333,7 @@
       ],
       "impact": "실사 재고 차이는 바로 손익 반영. 재고에서 유형자산으로 대체할 때는 사유와 증빙 확인",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8680,7 +9384,7 @@
       ],
       "impact": "관계기업 지분을 현금 외 대가(사채 전환 등)로 추가 취득할 때만 해당. 대가 공정가치로 측정",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8731,7 +9435,7 @@
       ],
       "impact": "별도재무제표에 지분법을 쓰는 경우만 해당. 원가법을 쓰면 이 쟁점은 생기지 않음",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8782,7 +9486,7 @@
       ],
       "impact": "청산 결의·매출 중단된 종속회사는 별도 투자주식과 연결 영업권 모두 손상검사 필요",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8833,7 +9537,7 @@
       ],
       "impact": "자본잠식 종속회사에 추가 출자하면 출자분도 손상검사 대상. 출자자금 흐름의 실질 확인",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8884,7 +9588,7 @@
       ],
       "impact": "대리점·협력업체 경유 매출은 최종 수요처 공급 증빙을 확인. 고객 요청 상품 조달은 순액 검토",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8935,7 +9639,7 @@
       ],
       "impact": "같은 해외 거래처와 수출·원재료 수입이 맞물리면 물량·대금 흐름을 끝까지 대사해 실재성 확인",
       "published_at": "2024-09-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -8986,7 +9690,7 @@
       ],
       "impact": "연결 주석에는 종속기업이 특수관계자와 한 거래·받은 보증과 증자 참여까지 포함",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9037,7 +9741,7 @@
       ],
       "impact": "펀드·조합 출자금은 대개 원리금 조건 미충족이라 FVPL. 보유 금융자산 분류를 결산마다 확인",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9088,7 +9792,7 @@
       ],
       "impact": "업종 특례(창업투자회사)라 그대로는 무관. 다만 평가이익의 세무상 과세 여부 확인은 공통",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9139,7 +9843,7 @@
       ],
       "impact": "타사 기술의 독점 사용권(전용실시권·라이선스) 대가는 개별 취득 무형자산인지 검토",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9190,7 +9894,7 @@
       ],
       "impact": "외주가공처·하청사에 지급한 선급금·외주가공비와 건설중인자산은 실물·진행 증빙으로 확인",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9241,7 +9945,7 @@
       ],
       "impact": "계열사 관련 옵션·사채 매입은 행사조건·실물 이체·이자 수령을 확인. 해당 거래가 없으면 무관",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9292,7 +9996,7 @@
       ],
       "impact": "공급업체에서 받는 리베이트·수수료가 매입할인 성격이면 재고 원가에서 빼고 판매분만 원가 반영",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9343,7 +10047,7 @@
       ],
       "impact": "ERP 임시·가상 창고 재고를 주기적으로 정리하고 실사 명세와 전체 수불부를 대사",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9394,7 +10098,7 @@
       ],
       "impact": "설비 판매에 설치가 붙어 인수 조건이 설치 완료라면 계약을 나눠도 설치 완료 시점에 인식",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9445,7 +10149,7 @@
       ],
       "impact": "수출 조건(선적·도착·검수)별로 통제 이전 시점을 나눠 수익 인식. 검수 조건 계약은 검수 시점",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9496,7 +10200,7 @@
       ],
       "impact": "기존 사업과 무관한 신규 사업 매출이 갑자기 생기면 실물·자금 흐름을 증빙으로 확인",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9547,7 +10251,7 @@
       ],
       "impact": "대리점·도매상 판매장려금·리베이트는 거래 시점에 변동대가로 추정해 매출에서 차감",
       "published_at": "2024-05-01",
-      "collected_at": "2026-12-29T12:59:30+09:00",
+      "collected_at": "2026-12-29T14:28:57+09:00",
       "effective_date": null,
       "source": {
         "name": "금융감독원",
@@ -9598,7 +10302,7 @@
       ],
       "impact": "내부회계관리제도 대상 상장법인으로서 자금부정 통제활동 공시 서식 반영 여부 확인 필요",
       "published_at": "2024-11-04",
-      "collected_at": "2026-12-29T12:58:53+09:00",
+      "collected_at": "2026-12-29T14:28:23+09:00",
       "effective_date": "2024-01-01",
       "source": {
         "name": "금융감독원",
@@ -9633,6 +10337,116 @@
       "first_seen_at": "2024-11-04"
     },
     {
+      "id": "49fab518f2ca53b5",
+      "category": "icfr",
+      "doc_type": "감사·검토기준",
+      "stage": "확정",
+      "title": "2027년 외부감사인 선임시 유의사항 안내",
+      "summary": [
+        "12월 결산회사의 2027년 외부감사인 선임기한과 절차를 안내하며, 위반하면 감사인이 지정될 수 있다.",
+        "기한은 감사위원회 의무설치 회사 ’26.12.31., 그 외 ’27.2.14.(영업일 2.15.), 초도감사 ’27.4.30.이다."
+      ],
+      "impact": "상장사는 같은 등록 회계법인을 연속 3개 사업연도 선임하며, 감사위원회가 없으면 선임위원회 승인이 필요하다.",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-29T14:28:47+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 0,
+      "final_score": 55.0,
+      "matched_keywords": [],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250449&menuNo=200218"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "261209_(보도자료) 2027년 외부감사인 선임시 유의사항 안내.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=8c66d05645734896b68f276569f1aedd&fileSn=1&bbsId="
+        },
+        {
+          "name": "261209_(보도자료) 2027년 외부감사인 선임시 유의사항 안내.pdf",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=8c66d05645734896b68f276569f1aedd&fileSn=2&bbsId="
+        }
+      ],
+      "is_static": false,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": true,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": null,
+      "first_seen_at": "2026-12-10"
+    },
+    {
+      "id": "5a9c93e92e2ed15a",
+      "category": "icfr",
+      "doc_type": "감사·검토기준",
+      "stage": "확정",
+      "title": "2027 사업연도 주기적 지정 등 감사인 지정결과 사전통지 실시",
+      "summary": [
+        "금감원이 2027 사업연도 감사인 지정 대상 1,193사(주기적 404사, 직권 789사)에 사전통지했다.",
+        "의견은 사전통지 수령 후 2주 이내에 내고, 본통지는 ’26.11.12.에 할 예정이다."
+      ],
+      "impact": "지정 통지를 받은 회사만 해당하며, 받았다면 본통지 수령 후 2주 이내에 감사계약을 체결해야 한다.",
+      "published_at": "2026-10-19",
+      "collected_at": "2026-12-29T14:28:47+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "금융감독원",
+        "domain": "fss.or.kr",
+        "tier": 1,
+        "type": "official"
+      },
+      "trust_score": 100,
+      "keyword_score": 0,
+      "final_score": 55.0,
+      "matched_keywords": [],
+      "urls": {
+        "news": null,
+        "official": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=242077&menuNo=200218"
+      },
+      "law_meta": null,
+      "attachments": [
+        {
+          "name": "261016_(보도자료) 2027 사업연도 주기적 지정 등 감사인 지정결과 사전통지 실시.hwp",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=6e4f90c6d7c64d918c11f06367fde94a&fileSn=1&bbsId="
+        },
+        {
+          "name": "261016_(보도자료) 2027 사업연도 주기적 지정 등 감사인 지정결과 사전통지 실시.pdf",
+          "url": "https://www.fss.or.kr/fss/cmmn/file/fileDown.do?menuNo=200218&atchFileId=6e4f90c6d7c64d918c11f06367fde94a&fileSn=2&bbsId="
+        }
+      ],
+      "is_static": false,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": true,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": null,
+      "first_seen_at": "2026-10-19"
+    },
+    {
       "id": "05d2e8c8744dd588",
       "category": "kifrs",
       "doc_type": "질의회신",
@@ -9641,7 +10455,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-18",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "일간NTN",
@@ -9688,7 +10502,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-24",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "한국세정신문",
@@ -9737,7 +10551,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-23",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "조세일보",
@@ -9787,7 +10601,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-18",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "ESG경제",
@@ -9833,7 +10647,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-08",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "임팩트온",
@@ -9882,7 +10696,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-10",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "일간NTN",
@@ -9934,7 +10748,7 @@
       ],
       "impact": "확정 전이고 당사는 1차 대상이 아님. 모회사 연결 공시용 데이터 제공과 종속회사 범위 기준 확인 필요",
       "published_at": "2026-12-08",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "임팩트온",
@@ -9984,7 +10798,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-11-11",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "임팩트온",
@@ -10030,7 +10844,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-13",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "ESG경제",
@@ -10075,7 +10889,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-10-13",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "CPA뉴스",
@@ -10120,7 +10934,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-10-21",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "ESG경제",
@@ -10165,7 +10979,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-07",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "ESG경제",
@@ -10210,7 +11024,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-22",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "머니투데이",
@@ -10260,7 +11074,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-23",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "서울경제",
@@ -10308,7 +11122,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-17",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "이데일리",
@@ -10353,7 +11167,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-11-30",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "매일경제",
@@ -10405,7 +11219,7 @@
       ],
       "impact": "확정 시 모회사가 1차 대상이면 2027 회계연도분부터 당사가 연결 공시용 ESG 데이터를 제공해야 함",
       "published_at": "2026-12-08",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "한국경제",
@@ -10454,7 +11268,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-10-13",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "매일경제",
@@ -10502,7 +11316,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-03",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "joseplus.com",
@@ -10550,7 +11364,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-24",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "hansbiz.co.kr",
@@ -10596,7 +11410,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-18",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "tfmedia.co.kr",
@@ -10643,7 +11457,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-11-30",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "이데일리",
@@ -10695,7 +11509,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-02",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "popcornnews.net",
@@ -10742,7 +11556,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-10-15",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "asiae.co.kr",
@@ -10789,7 +11603,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-19",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "edata.ekn.kr",
@@ -10838,7 +11652,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-18",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "news1.kr",
@@ -10862,11 +11676,8 @@
       "attachments": null,
       "is_static": false,
       "date_estimated": false,
-      "duplicate_count": 1,
-      "duplicate_sources": [
-        "news1.kr",
-        "cstimes.com"
-      ],
+      "duplicate_count": 0,
+      "duplicate_sources": [],
       "related_news": [],
       "is_meeting_schedule": false,
       "ai_generated": false,
@@ -10888,7 +11699,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-14",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "tfmedia.co.kr",
@@ -10935,7 +11746,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-17",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "lawissue.co.kr",
@@ -10982,7 +11793,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-16",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "greenpostkorea.co.kr",
@@ -11028,7 +11839,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-15",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "4th.kr",
@@ -11077,7 +11888,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-15",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "enewstoday.co.kr",
@@ -11123,7 +11934,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-23",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "yna.co.kr",
@@ -11166,7 +11977,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-11-25",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "crowe.com",
@@ -11212,7 +12023,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-10-19",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "futurechosun.com",
@@ -11258,7 +12069,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-02",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "incheonilbo.com",
@@ -11310,7 +12121,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-08",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "weekly.hankooki.com",
@@ -11349,6 +12160,54 @@
       "first_seen_at": "2026-12-09"
     },
     {
+      "id": "86d8b8c756d2dd5d",
+      "category": "tax",
+      "doc_type": "공개초안",
+      "stage": "의견수렴",
+      "title": "렌터카업계, 장기렌터자동차세·취득세 인상 지방세법 개정안 반대 - 컨슈머타임스",
+      "summary": [],
+      "impact": null,
+      "published_at": "2026-12-08",
+      "collected_at": "2026-12-29T14:30:47+09:00",
+      "effective_date": null,
+      "source": {
+        "name": "cstimes.com",
+        "domain": "https://www.cstimes.com",
+        "tier": 5,
+        "type": "news"
+      },
+      "trust_score": 20,
+      "keyword_score": 30,
+      "final_score": 20.0,
+      "matched_keywords": [
+        "세법",
+        "개정안",
+        "취득세",
+        "지방세법"
+      ],
+      "urls": {
+        "news": "https://www.cstimes.com/news/articleView.html?idxno=730970",
+        "official": null
+      },
+      "law_meta": null,
+      "attachments": null,
+      "is_static": false,
+      "date_estimated": false,
+      "duplicate_count": 0,
+      "duplicate_sources": [],
+      "related_news": [],
+      "is_meeting_schedule": false,
+      "ai_generated": false,
+      "revision_reason": null,
+      "is_roadmap_estimate": false,
+      "effective_date_note": null,
+      "replied_at": null,
+      "disclosed_at": null,
+      "attachment_text": null,
+      "hidden_reason": null,
+      "first_seen_at": "2026-12-08"
+    },
+    {
       "id": "a7152d3fae3903e1",
       "category": "esg",
       "doc_type": "기사",
@@ -11360,7 +12219,7 @@
       ],
       "impact": "소위 단계라 미확정. 당사는 1차 대상이 아니나 모회사 연결 공시에 들어갈 데이터 제공을 준비해야 함",
       "published_at": "2026-12-07",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "edata.ekn.kr",
@@ -11406,7 +12265,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-12-13",
-      "collected_at": "2026-12-29T13:01:37+09:00",
+      "collected_at": "2026-12-29T14:30:47+09:00",
       "effective_date": null,
       "source": {
         "name": "daily.hankooki.com",
@@ -11452,7 +12311,7 @@
       "summary": [],
       "impact": null,
       "published_at": "2026-11-09",
-      "collected_at": "2026-12-29T13:02:02+09:00",
+      "collected_at": "2026-12-29T14:31:10+09:00",
       "effective_date": null,
       "source": {
         "name": "tfmedia.co.kr",
@@ -11500,7 +12359,7 @@
       ],
       "impact": null,
       "published_at": "2026-12-22",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -11558,7 +12417,7 @@
       ],
       "impact": null,
       "published_at": "2026-12-22",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -11616,7 +12475,7 @@
       ],
       "impact": null,
       "published_at": "2026-12-22",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -11673,7 +12532,7 @@
       ],
       "impact": null,
       "published_at": "2026-12-22",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -11729,7 +12588,7 @@
       ],
       "impact": null,
       "published_at": "2026-03-30",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -11783,7 +12642,7 @@
       ],
       "impact": null,
       "published_at": "2026-04-08",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -11837,7 +12696,7 @@
       ],
       "impact": null,
       "published_at": "2026-08-04",
-      "collected_at": "2026-12-29T13:01:27+09:00",
+      "collected_at": "2026-12-29T14:30:38+09:00",
       "effective_date": null,
       "source": {
         "name": "국회 의안정보시스템",
@@ -13379,7 +14238,7 @@
       "effective_date": "2027-01-01",
       "status": "upcoming",
       "importance": "medium",
-      "description": "2027.01.01부터 적용. 회계팀 사전 검토 필요.",
+      "description": "제조가 주된 사업인 회사는 대상이 아니나, 투자가 주된 사업인 종속기업의 지분은 연결에서도 선택할 수 있다.",
       "source": {
         "name": "한국회계기준원",
         "domain": "kasb.or.kr",
@@ -13400,7 +14259,7 @@
       "effective_date": "2027-01-01",
       "status": "upcoming",
       "importance": "medium",
-      "description": "2027.01.01부터 적용. 회계팀 사전 검토 필요.",
+      "description": "초인플레이션 통화로 재무제표를 표시하는 기업에 대한 개정이라, 원화로 표시하는 재무제표에는 영향이 없다.",
       "source": {
         "name": "한국회계기준원",
         "domain": "kasb.or.kr",
