@@ -91,7 +91,8 @@
     "2026-12-28T23:53:41+09:00",
     "2026-12-29T13:02:35+09:00",
     "2026-12-29T14:31:48+09:00",
-    "2026-12-29T17:51:05+09:00"
+    "2026-12-29T17:51:05+09:00",
+    "2026-12-29T23:00:02+09:00"
   ],
   "mail_pending": {
     "1acb0f7a855c9744": {
@@ -105,7 +106,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-11-29",
-        "collected_at": "2026-12-29T17:50:10+09:00",
+        "collected_at": "2026-12-29T22:59:04+09:00",
         "effective_date": null,
         "source": {
           "name": "etnews.com",
@@ -143,6 +144,102 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-29"
+      }
+    },
+    "d10416f03bcf5eb7": {
+      "held_on": "2026-12-29",
+      "item": {
+        "id": "d10416f03bcf5eb7",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "회계기준위, ‘IFRS 19 자회사 공시’ 국내 도입 않기로 - 조세금융신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-03",
+        "collected_at": "2026-12-29T22:59:04+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "tfmedia.co.kr",
+          "domain": "https://www.tfmedia.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 17.0,
+        "matched_keywords": [
+          "회계기준"
+        ],
+        "urls": {
+          "news": "https://www.tfmedia.co.kr/news/article.html?no=209437",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-19"
+      }
+    },
+    "489b2ba74b9b8d66": {
+      "held_on": "2026-12-29",
+      "item": {
+        "id": "489b2ba74b9b8d66",
+        "category": "kifrs",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "2027 K-IFRS 제 1118호 시행, 준비상황을 점검하세요 - Crowe",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-26",
+        "collected_at": "2026-12-29T22:59:04+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "crowe.com",
+          "domain": "https://www.crowe.com",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 17.0,
+        "matched_keywords": [
+          "K-IFRS"
+        ],
+        "urls": {
+          "news": "https://www.crowe.com/kr/news/news20261126_kr",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-11-30"
       }
     }
   },
