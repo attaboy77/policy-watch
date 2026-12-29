@@ -72,7 +72,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.utils import formataddr
 
-from . import _sent_log, _source_health, assembly
+from . import _sent_log, _source_health, assembly, policy_briefing
 from ._config import CATEGORIES, MAIL_MAX_ITEMS, SOURCE_LABELS
 from ._utils import feed_hidden_reason
 
@@ -97,12 +97,13 @@ def _now_kst_date_iso() -> str:
 def load_items(path: str | None) -> list[dict]:
     """path가 없거나 못 읽으면 빈 리스트. 신규 판정에서 "이전이 통째로 없음"과
     "이전엔 0건이었음"을 구분해야 하므로, 호출부(main)가 파일 존재 여부를
-    먼저 확인하고 이 함수는 안전한 로딩만 담당한다."""
+    먼저 확인하고 이 함수는 안전한 로딩만 담당한다.
+    2026-12-29: 옛 주소로 저장된 정책브리핑 항목은 새 id로 바꿔 읽는다(직전 data.json과 비교되게)."""
     if not path or not os.path.exists(path):
         return []
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f).get("items", [])
+            return [policy_briefing.relink_item(it) for it in json.load(f).get("items", [])]
     except (OSError, json.JSONDecodeError) as exc:
         print(f"[notify_mail] {path} 읽기 실패: {exc}")
         return []
@@ -531,6 +532,22 @@ def mail_hold_reason(now: datetime, ops_state: dict, sent_log: dict[str, str]) -
     return None
 
 
+def relink_pending(ops_state: dict) -> None:
+    """2026-12-29: 보류분의 정책브리핑 항목을 새 id로 바꾼다(제자리 수정). 같은 자료가 옛 id 여러 개로
+    쌓여 있으면 한 건으로 모으고 먼저 보류한 것(held_on)을 남긴다."""
+    out: dict[str, dict] = {}
+    for item_id, entry in (ops_state.get("mail_pending") or {}).items():
+        item = (entry or {}).get("item")
+        if item:
+            relinked = policy_briefing.relink_item(item)
+            if relinked is not item:
+                item_id, entry = relinked["id"], {**entry, "item": relinked}
+        other = out.get(item_id)
+        if other is None or (entry.get("held_on") or "") < (other.get("held_on") or ""):
+            out[item_id] = entry
+    ops_state["mail_pending"] = out
+
+
 def merge_pending(ops_state: dict, new_items: list[dict], current_items: list[dict],
                   sent_ids: set[str], today) -> list[dict]:
     """보류분 + 이번 신규를 id 기준으로 합친다(보류분 먼저). 현재 data.json에 같은 id가 있으면 그 최신본을
@@ -571,6 +588,23 @@ def drop_already_mailed_news(news: list[dict], sent_keys: dict[str, dict], today
         if it.get("id") and it.get("title"):
             batch[it["id"]] = {"date": today.isoformat(), "domain": _sent_log.article_domain(it),
                                "title": it["title"]}
+    return kept, dropped
+
+
+def drop_same_official(items: list[dict]) -> tuple[list[dict], list[tuple[dict, dict]]]:
+    """2026-12-29: 메일 한 통 안에서 출처·제목·발행일이 모두 같은 공식 자료는 앞의 1건만 남긴다(id가
+    또 갈라졌을 때의 안전장치). 발행일이 다르면 별개다("소득세법 시행령"처럼 제목이 같은 다른 개정).
+    셋 중 하나라도 비어 있으면 같다고 보지 않는다. (남긴 항목, [(뺀 항목, 남긴 항목)])."""
+    first: dict[tuple, dict] = {}
+    kept, dropped = [], []
+    for it in items:
+        key = ((it.get("source") or {}).get("name"), " ".join((it.get("title") or "").split()),
+               (it.get("published_at") or "")[:10])
+        if all(key) and key in first:
+            dropped.append((it, first[key]))
+            continue
+        first[key] = it
+        kept.append(it)
     return kept, dropped
 
 
@@ -759,13 +793,20 @@ def _run() -> None:
     # 한다("매일 수집 결과와 무관하게 계속 쌓이게"라는 요구사항의 반대편:
     # 안 쌓이는 부분인 90일 정리도 매일 반영).
     sent_log = _sent_log.prune(_sent_log.load(sent_log_path))
+    ops_state_path = os.environ.get("OPS_STATE_PATH", OPS_STATE_PATH)
+    ops_state = load_ops_state(ops_state_path)
+    # 2026-12-29: 정책브리핑 id가 newsId 기준으로 바뀌었다 — 보류분과 발송 이력의 옛 id를 새 id로 잇는다.
+    relink_pending(ops_state)
+    linked = policy_briefing.link_sent_log(
+        sent_log, current_items + [e["item"] for e in ops_state["mail_pending"].values() if (e or {}).get("item")],
+        _now_kst().date())
+    if linked:
+        print(f"[notify_mail] 정책브리핑 옛 id로 이미 보낸 자료 {linked}건의 새 id를 발송 이력에 이었습니다.")
     _sent_log.save(sent_log, sent_log_path)
 
     # 2026-11-24: 운영 상태(수집 실행 이력·조용함 알림 발송 기록). 이번 실행을 먼저 기록한다.
     current_meta = load_meta(current_path)
     prev_meta = load_meta(prev_path) if prev_path else {}
-    ops_state_path = os.environ.get("OPS_STATE_PATH", OPS_STATE_PATH)
-    ops_state = load_ops_state(ops_state_path)
     prev_run_iso = prev_meta.get("generated_at") or ((ops_state.get("runs") or [None])[-1])
     now = _now_kst()
     record_run(ops_state, current_meta.get("generated_at") or now.isoformat(timespec="seconds"), now)
@@ -850,6 +891,12 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
     new_official = [it for it in new_items if is_official(it)]
     new_news = [it for it in new_items if not is_official(it)]
 
+    # 2026-12-29: 출처·제목·발행일이 모두 같은 공식 자료는 한 통에 1건만.
+    new_official, dup_official = drop_same_official(new_official)
+    for it, rep in dup_official:
+        print(f"[notify_mail] 같은 공식 자료라 메일에서 1건만: {it.get('title')!r} "
+              f"(id {it.get('id')} = {rep.get('id')})")
+
     # 2026-09-10: 언론(L3)만 발행일 어제·오늘 필터 — 공식(L1/L2)은 면제.
     # site/data.json(대시보드)엔 이미 반영돼 있으므로 여기서 빼도 대시보드는
     # 그대로다 — 메일 본문에서만 뺀다.
@@ -906,6 +953,11 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
     sent_now = [it.get("id") for it in new_official + new_news if it.get("id")]
     if sent_now:
         _sent_log.record(sent_log, sent_now, _now_kst_date_iso())
+        # 2026-12-29: 같은 자료라 뺀 공식 항목도, 대표가 실제로 실렸으면 보낸 것으로 남긴다 —
+        # 안 그러면 목록에서 빠졌다 돌아올 때 같은 자료가 다시 나간다.
+        shown = {id(it) for it in new_official}
+        _sent_log.record(sent_log, [it.get("id") for it, rep in dup_official if id(rep) in shown],
+                         _now_kst_date_iso())
         _sent_log.save(sent_log, sent_log_path)
         # 2026-12-09: 실제로 실린 언론 기사의 (등록도메인, 제목)도 남긴다 — 다음 실행의 중복 비교용.
         _sent_log.record_keys(sent_keys, new_news, _now_kst_date_iso())

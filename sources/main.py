@@ -183,6 +183,9 @@ def collect_all() -> tuple[list[dict], list[str], list[dict]]:
     sources_ok: list[str] = []
     sources_failed: list[dict] = []
     cache = _source_health.load_cache()
+    # 2026-12-29: 정책브리핑이 실패해 옛 캐시를 쓰더라도 새 id로 나가게 한다.
+    if cache.get("policy_briefing"):
+        cache["policy_briefing"] = [policy_briefing.relink_item(it) for it in cache["policy_briefing"]]
     health = _source_health.load_health()
     now_iso = _now_kst_iso()
 
@@ -514,6 +517,8 @@ def stamp_first_seen(items: list[dict], today: str, path: str = _first_seen.PATH
     `first_seen_at`을 채운다(최근 정책동향이 공식 자료를 max(발행일, 처음 수집일)로 고름).
     소스 실패로 전일 캐시를 쓴 항목도 id가 같아 처음 수집일이 유지된다."""
     store = _first_seen.load(path)
+    today_date = datetime.strptime(today, "%Y-%m-%d").date()
+    policy_briefing.link_first_seen(store, items, today_date)  # 2026-12-29: 옛 id의 처음 수집일을 잇는다
     if not store:
         # 파일이 없거나 깨졌으면 전부 "오늘 처음 본 것"이 돼 최근 정책동향이 옛 자료로 찬다 —
         # 처음 수집일을 모르는 걸로 보고 발행일로 시작한다(초기값 채울 때와 같은 원칙).
@@ -523,7 +528,7 @@ def stamp_first_seen(items: list[dict], today: str, path: str = _first_seen.PATH
     _first_seen.update(store, [it["id"] for it in items], today)
     for it in items:
         it["first_seen_at"] = _first_seen.first_of(store, it["id"])
-    _first_seen.save(_first_seen.prune(store, datetime.strptime(today, "%Y-%m-%d").date()), path)
+    _first_seen.save(_first_seen.prune(store, today_date), path)
 
 
 def main() -> None:

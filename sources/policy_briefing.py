@@ -28,6 +28,7 @@ docs/SOURCE_PROBE.md §D3 "통합 수집기 특이사항" 기반. SPEC-ADDENDUM.
 from __future__ import annotations
 
 from datetime import date, datetime, timezone, timedelta
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
@@ -41,6 +42,93 @@ LIST_URL = f"{BASE}/briefing/pressReleaseList.do"
 
 TARGET_DEPTS = {"국세청", "금융위원회"}  # 확정 범위 — 위 모듈 docstring 참고
 _KST = timezone(timedelta(hours=9))
+
+
+# ── 주소·id 정규화 (2026-12-29) ────────────────────────────────────────────
+# 목록의 링크에는 그때의 목록 상태(pageIndex·startDate·endDate…)가 붙어 있다. 새 글이 올라와 다음
+# 페이지로 밀리거나 날짜가 바뀌면 같은 자료(newsId 동일)의 주소가 달라져 id도 달라졌고, 메일이
+# 거듭 나갔다. 자료를 가리키는 건 newsId뿐이라 그것만 남긴다.
+
+def canonical_url(url: str) -> str:
+    """newsId만 남긴 주소. newsId가 없으면 받은 그대로."""
+    parts = urlsplit(url or "")
+    news_id = parse_qs(parts.query).get("newsId")
+    if not news_id:
+        return url
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode({"newsId": news_id[0]}), ""))
+
+
+def relink_item(item: dict) -> dict:
+    """옛 주소로 저장된 정책브리핑 항목(직전 data.json·source_cache·mail_pending)을 새 주소·새 id로
+    바꾼 사본. 이 소스가 만든 항목이 아니거나 이미 새 id면 받은 그대로."""
+    urls = item.get("urls") or {}
+    url = urls.get("official") or ""
+    if urlsplit(url).hostname != "www.korea.kr" or item.get("id") != make_id_exact(url):
+        return item
+    new_url = canonical_url(url)
+    if new_url == url:
+        return item
+    return {**item, "id": make_id_exact(new_url), "urls": {**urls, "official": new_url}}
+
+
+# 옛 주소는 아래 형식 하나뿐이었다(EXCLUDED_LOG 이력의 19,671개 전부 일치, docs/REPORT.md 2026-12-29).
+# sent_log·first_seen에는 id만 있고 주소가 없으므로, newsId로 옛 id 후보를 다시 계산해 찾는다.
+# 옛 id는 sent_log 90일·first_seen 120일 뒤 정리되므로 2027년 5월부터는 legacy_* / link_*를 지워도 된다.
+_LEGACY_QUERY = ("newsId={news_id}&pageIndex={page}&repCodeType=&repCode="
+                 "&startDate={start}&endDate={end}&srchWord=&period=")
+_LEGACY_PAGES = range(1, 11)   # fetch(max_pages=10)
+_LEGACY_LOOKBACK_DAYS = 130    # first_seen 보존 120일 + 여유
+
+
+def legacy_ids(item: dict, today: date) -> set[str]:
+    """`item`(새 id)이 예전에 가졌을 수 있는 id 전부. 정책브리핑 항목이 아니면 빈 집합."""
+    url = (item.get("urls") or {}).get("official") or ""
+    parts = urlsplit(url)
+    news_id = parse_qs(parts.query).get("newsId")
+    if parts.hostname != "www.korea.kr" or not news_id or item.get("id") != make_id_exact(url):
+        return set()
+    first = today - timedelta(days=_LEGACY_LOOKBACK_DAYS)
+    try:  # 발행 전날보다 이른 조회일은 있을 수 없다
+        first = max(first, _parse_iso_date((item.get("published_at") or "")[:10]) - timedelta(days=1))
+    except ValueError:
+        pass
+    out = set()
+    for n in range((today - first).days + 1):
+        end = first + timedelta(days=n)
+        try:
+            start = end.replace(year=end.year - 1)
+        except ValueError:  # 2월 29일
+            continue
+        for page in _LEGACY_PAGES:
+            query = _LEGACY_QUERY.format(news_id=news_id[0], page=page, start=start, end=end)
+            out.add(make_id_exact(urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))))
+    return out
+
+
+def link_sent_log(sent_log: dict[str, str], items: list[dict], today: date) -> int:
+    """옛 id로 이미 보낸 자료의 새 id를 sent_log에 옛 발송일 그대로 더한다(제자리 수정). 더한 건수."""
+    added = 0
+    for it in items:
+        if it.get("id") in sent_log:
+            continue
+        dates = [sent_log[i] for i in legacy_ids(it, today) if i in sent_log]
+        if dates:
+            sent_log[it["id"]] = max(dates)
+            added += 1
+    return added
+
+
+def link_first_seen(store: dict[str, dict], items: list[dict], today: date) -> int:
+    """옛 id들의 처음 수집일 중 가장 이른 날을 새 id로 잇는다(제자리 수정). 이은 건수."""
+    added = 0
+    for it in items:
+        if it.get("id") in store:
+            continue
+        old = [store[i] for i in legacy_ids(it, today) if i in store]
+        if old:
+            store[it["id"]] = {"first": min(e["first"] for e in old), "last": max(e["last"] for e in old)}
+            added += 1
+    return added
 
 
 def probe() -> dict:
@@ -79,7 +167,7 @@ def _build_item(*, category: str, dept: str, title: str, lead: str, url: str,
     if category != "tax":  # 세법은 법제처(D4) 단일 소스 — 그 외 카테고리는 본문에서 시도
         effective_date = extract_effective_date(lead)
     return {
-        "id": make_id_exact(url),  # pressReleaseView.do?newsId=처럼 쿼리가 식별자
+        "id": make_id_exact(url),  # url은 canonical_url()을 거쳐 newsId만 남은 주소
         "category": category,
         "doc_type": doc_type,
         "title": title,
@@ -128,7 +216,7 @@ def fetch_page(page_index: int) -> list[dict]:
         if not title or title in ("선택한 항목", "보도자료"):
             continue
         href = a.get("href", "")
-        url = href if href.startswith("http") else f"{BASE}{href}"
+        url = canonical_url(href if href.startswith("http") else f"{BASE}{href}")
         log_source = f"정책브리핑({dept})"
         if dept not in TARGET_DEPTS:
             _excluded_log.skip(source=log_source, reason="collect:out_of_scope", title=title, url=url)
