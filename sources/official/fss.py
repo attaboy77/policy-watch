@@ -29,9 +29,10 @@ from datetime import date, datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 from .. import _excluded_log, _http, _gap_log
-from .._config import COLLECT_WINDOW_DAYS, DISABLED_SOURCES
+from .._config import (COLLECT_WINDOW_DAYS, DISABLED_SOURCES, FSS_AUX_EXCLUDE, FSS_AUX_RULES,
+                       STANDING_DOC_FRESH_DAYS)
 from .._source_health import PartialFetch
-from .._utils import (classify, doc_type_of, extract_effective_date, extract_title_revision_date,
+from .._utils import (_match_text, classify, doc_type_of, extract_effective_date, extract_title_revision_date,
                       is_event_announcement, keyword_score, matched_keywords, make_id_exact,
                       final_score, pass_tax_filter, recency_score, has_fiscal_year_override)
 
@@ -249,6 +250,24 @@ def _row_attachments(row) -> list[dict] | None:
     return out or None
 
 
+def aux_category(title: str) -> str | None:
+    """2026-12-29: `classify()`가 None인 금감원 게시판 제목의 보조 분류(`FSS_AUX_RULES`).
+    classify()가 이미 분류하는 제목은 항상 None — 기존 분류를 바꾸지 않는다."""
+    if classify(title) is not None:
+        return None
+    t = _match_text(title)
+    if any(t.has(k) for k in FSS_AUX_EXCLUDE):
+        return None
+    return next((cat for words, cat in FSS_AUX_RULES if all(t.has(w) for w in words)), None)
+
+
+def is_aux_item(item: dict) -> bool:
+    """보조 분류로 들어온 press·notes 항목인지(메일 첫 실행 무발송·처음 수집일 처리용)."""
+    url = (item.get("urls") or {}).get("official") or ""
+    return (url.startswith(FSS_BASE) and part_of(item) in ("press", "notes")
+            and aux_category(item.get("title") or "") is not None)
+
+
 _NTT_ID_RE = re.compile(r"nttId=(\d+)")
 
 
@@ -259,6 +278,8 @@ def _fetch_board(part: str, list_url: str, params: dict, *, page_unit: int,
     목록 행을 하나도 못 읽으면 예외 — 관련 행이 없어 0건인 건 정상이다.
 
     필터는 fsc 보도자료와 같은 기존 파이프라인 그대로: 행사 공지 → classify() → 세목 필터.
+    2026-12-29: classify()가 None이면 `aux_category()`(금감원 전용)로 한 번 더 본다. notes는 게시한 지
+    STANDING_DOC_FRESH_DAYS일이 지나면 상설 자료(is_static) — 메일·최근 정책동향에서 빠진다.
     """
     items: list[dict] = []
     page_errors: list[str] = []
@@ -295,7 +316,7 @@ def _fetch_board(part: str, list_url: str, params: dict, *, page_unit: int,
                     _excluded_log.skip(source="금융감독원", reason="collect:event_announcement",
                                        title=title, url=url)
                     continue
-                category = classify(title)
+                category = classify(title) or aux_category(title)
                 if category is None:
                     _excluded_log.skip(source="금융감독원", reason="collect:no_category", title=title, url=url)
                     continue
@@ -306,6 +327,8 @@ def _fetch_board(part: str, list_url: str, params: dict, *, page_unit: int,
                 item = _build_item(title=title, url=url, published_at=pub_date.isoformat(),
                                    doc_type=doc_type_of(title, source_tier=1), domain="fss.or.kr",
                                    source_name="금융감독원", category=category,
+                                   is_static=(part == "notes" and (datetime.now(_KST).date() - pub_date).days
+                                              > STANDING_DOC_FRESH_DAYS),
                                    effective_date=extract_effective_date(title) if category != "tax" else None)
                 item["attachments"] = _row_attachments(row)
                 items.append(item)
