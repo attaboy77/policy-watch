@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-11-30T17:33:41+09:00",
     "2026-12-01T16:57:11+09:00",
     "2026-12-01T19:13:21+09:00",
     "2026-12-02T17:06:34+09:00",
@@ -93,7 +92,8 @@
     "2026-12-29T17:51:05+09:00",
     "2026-12-29T23:00:02+09:00",
     "2026-12-30T11:14:57+09:00",
-    "2026-12-30T17:30:43+09:00"
+    "2026-12-30T17:30:43+09:00",
+    "2026-12-30T22:12:15+09:00"
   ],
   "mail_pending": {
     "ba1926b445bdf45d": {
@@ -107,7 +107,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-30",
-        "collected_at": "2026-12-30T17:27:16+09:00",
+        "collected_at": "2026-12-30T22:07:55+09:00",
         "effective_date": null,
         "source": {
           "name": "한국회계기준원",
@@ -155,7 +155,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-30",
-        "collected_at": "2026-12-30T17:29:49+09:00",
+        "collected_at": "2026-12-30T22:11:16+09:00",
         "effective_date": null,
         "source": {
           "name": "CPA뉴스",
@@ -201,7 +201,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-10-21",
-        "collected_at": "2026-12-30T17:29:49+09:00",
+        "collected_at": "2026-12-30T22:11:16+09:00",
         "effective_date": null,
         "source": {
           "name": "ESG경제",
@@ -394,6 +394,110 @@
         "attachment_text": null,
         "hidden_reason": null,
         "first_seen_at": "2026-12-30"
+      }
+    },
+    "8117f639dbea1667": {
+      "held_on": "2026-12-30",
+      "item": {
+        "id": "8117f639dbea1667",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화법 국회 첫 문턱 넘어…인증기관 등록제 도입 - 한경매거진",
+        "summary": [
+          "ESG 공시 의무화 자본시장법 개정안이 정무위 소위 의결. 전체회의·법사위·본회의 남음",
+          "2027 회계연도 ESG 정보를 2028년 3월 사업보고서에 기재. 인증은 2030년 10조·2031년 5조"
+        ],
+        "impact": "확정 시 모회사가 1차 대상이면 2027 회계연도분부터 당사가 연결 공시용 ESG 데이터를 제공해야 함",
+        "published_at": "2026-12-08",
+        "collected_at": "2026-12-30T22:11:16+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "한국경제",
+          "domain": "https://magazine.hankyung.com",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 30,
+        "final_score": 36.5,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://magazine.hankyung.com/business/article/202612086730b",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "한국경제",
+          "sdgnews.net"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": true,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-08"
+      }
+    },
+    "940ba764b46b95b7": {
+      "held_on": "2026-12-30",
+      "item": {
+        "id": "940ba764b46b95b7",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "ESG 공시 의무화 코앞으로…기업별 데이터 관리 ‘제각각’ - 기후에너지데이터뱅크",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-11-23",
+        "collected_at": "2026-12-30T22:11:16+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "edata.ekn.kr",
+          "domain": "https://edata.ekn.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 30,
+        "final_score": 20.0,
+        "matched_keywords": [
+          "ESG 공시",
+          "의무화"
+        ],
+        "urls": {
+          "news": "https://edata.ekn.kr/article/view/ekn202611230012",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-02"
       }
     }
   },
