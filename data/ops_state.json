@@ -92,157 +92,10 @@
     "2026-12-29T13:02:35+09:00",
     "2026-12-29T14:31:48+09:00",
     "2026-12-29T17:51:05+09:00",
-    "2026-12-29T23:00:02+09:00"
+    "2026-12-29T23:00:02+09:00",
+    "2026-12-30T11:14:57+09:00"
   ],
-  "mail_pending": {
-    "1acb0f7a855c9744": {
-      "held_on": "2026-12-29",
-      "item": {
-        "id": "1acb0f7a855c9744",
-        "category": "kifrs",
-        "doc_type": "해설·교육자료",
-        "stage": "참고",
-        "title": "금감원, 2027년 새 회계기준 시행 앞두고 설명회 - 전자신문",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-11-29",
-        "collected_at": "2026-12-29T22:59:04+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "etnews.com",
-          "domain": "https://www.etnews.com",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 17.0,
-        "matched_keywords": [
-          "회계기준"
-        ],
-        "urls": {
-          "news": "https://www.etnews.com/20261129000078",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 1,
-        "duplicate_sources": [
-          "etnews.com",
-          "econovill.com"
-        ],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-12-29"
-      }
-    },
-    "d10416f03bcf5eb7": {
-      "held_on": "2026-12-29",
-      "item": {
-        "id": "d10416f03bcf5eb7",
-        "category": "kifrs",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "회계기준위, ‘IFRS 19 자회사 공시’ 국내 도입 않기로 - 조세금융신문",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-12-03",
-        "collected_at": "2026-12-29T22:59:04+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "tfmedia.co.kr",
-          "domain": "https://www.tfmedia.co.kr",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 17.0,
-        "matched_keywords": [
-          "회계기준"
-        ],
-        "urls": {
-          "news": "https://www.tfmedia.co.kr/news/article.html?no=209437",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-12-19"
-      }
-    },
-    "489b2ba74b9b8d66": {
-      "held_on": "2026-12-29",
-      "item": {
-        "id": "489b2ba74b9b8d66",
-        "category": "kifrs",
-        "doc_type": "기사",
-        "stage": "참고",
-        "title": "2027 K-IFRS 제 1118호 시행, 준비상황을 점검하세요 - Crowe",
-        "summary": [],
-        "impact": null,
-        "published_at": "2026-11-26",
-        "collected_at": "2026-12-29T22:59:04+09:00",
-        "effective_date": null,
-        "source": {
-          "name": "crowe.com",
-          "domain": "https://www.crowe.com",
-          "tier": 5,
-          "type": "news"
-        },
-        "trust_score": 20,
-        "keyword_score": 20,
-        "final_score": 17.0,
-        "matched_keywords": [
-          "K-IFRS"
-        ],
-        "urls": {
-          "news": "https://www.crowe.com/kr/news/news20261126_kr",
-          "official": null
-        },
-        "law_meta": null,
-        "attachments": null,
-        "is_static": false,
-        "date_estimated": false,
-        "duplicate_count": 0,
-        "duplicate_sources": [],
-        "related_news": [],
-        "is_meeting_schedule": false,
-        "ai_generated": false,
-        "revision_reason": null,
-        "is_roadmap_estimate": false,
-        "effective_date_note": null,
-        "replied_at": null,
-        "disclosed_at": null,
-        "attachment_text": null,
-        "hidden_reason": null,
-        "first_seen_at": "2026-11-30"
-      }
-    }
-  },
+  "mail_pending": {},
   "ops_alert_sent": {
     "date": "2026-12-29",
     "keys": [
@@ -250,7 +103,7 @@
       "금융위원회 수집 실패로 전일 데이터 사용"
     ]
   },
-  "last_mail_date": "2026-12-29",
+  "last_mail_date": "2026-12-30",
   "bills_watch_alert_for": "국회 관심 의안 목록을 갱신할 때입니다 (추적 중 3건, 마지막 단계 변화 2026-08-04)",
   "quiet_alert_for": "2026-12-25",
   "fss_aux_seed": {
