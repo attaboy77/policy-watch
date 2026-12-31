@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-12-01T19:13:21+09:00",
     "2026-12-02T17:06:34+09:00",
     "2026-12-03T02:03:27+09:00",
     "2026-12-03T08:20:59+09:00",
@@ -94,7 +93,8 @@
     "2026-12-30T17:30:43+09:00",
     "2026-12-30T22:12:15+09:00",
     "2026-12-31T10:59:02+09:00",
-    "2026-12-31T17:34:12+09:00"
+    "2026-12-31T17:34:12+09:00",
+    "2026-12-31T22:32:48+09:00"
   ],
   "mail_pending": {
     "7606f62f4f4b53de": {
@@ -108,7 +108,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-31",
-        "collected_at": "2026-12-31T17:33:16+09:00",
+        "collected_at": "2026-12-31T22:31:49+09:00",
         "effective_date": null,
         "source": {
           "name": "일간NTN",
@@ -161,7 +161,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-31",
-        "collected_at": "2026-12-31T17:33:36+09:00",
+        "collected_at": "2026-12-31T22:32:12+09:00",
         "effective_date": null,
         "source": {
           "name": "news1.kr",
@@ -213,7 +213,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-31",
-        "collected_at": "2026-12-31T17:33:36+09:00",
+        "collected_at": "2026-12-31T22:32:12+09:00",
         "effective_date": null,
         "source": {
           "name": "tfmedia.co.kr",
@@ -261,7 +261,7 @@
         "summary": [],
         "impact": null,
         "published_at": "2026-12-31",
-        "collected_at": "2026-12-31T17:33:36+09:00",
+        "collected_at": "2026-12-31T22:32:12+09:00",
         "effective_date": null,
         "source": {
           "name": "ngonews.kr",
@@ -297,11 +297,120 @@
         "hidden_reason": null,
         "first_seen_at": "2026-12-31"
       }
+    },
+    "15a88293f8d80ee8": {
+      "held_on": "2026-12-31",
+      "item": {
+        "id": "15a88293f8d80ee8",
+        "category": "tax",
+        "doc_type": "공개초안",
+        "stage": "의견수렴",
+        "title": "'일몰 위기' 지방세기본법·지방세법 개정안…국회 본회의 통과 - 머니투데이",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-31",
+        "collected_at": "2026-12-31T22:31:49+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "머니투데이",
+          "domain": "https://www.mt.co.kr",
+          "tier": 4,
+          "type": "news"
+        },
+        "trust_score": 50,
+        "keyword_score": 30,
+        "final_score": 51.5,
+        "matched_keywords": [
+          "세법",
+          "개정안",
+          "지방세법"
+        ],
+        "urls": {
+          "news": "https://www.mt.co.kr/politics/2026/12/31/2026123119564886235",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 6,
+        "duplicate_sources": [
+          "머니투데이",
+          "news.kbs.co.kr",
+          "g-enews.com",
+          "yna.co.kr",
+          "yna.co.kr",
+          "wolyo.co.kr",
+          "specialtimes.co.kr"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-31"
+      }
+    },
+    "fd86d76bd0ae8eb7": {
+      "held_on": "2026-12-31",
+      "item": {
+        "id": "fd86d76bd0ae8eb7",
+        "category": "kifrs",
+        "doc_type": "질의회신",
+        "stage": "참고",
+        "title": "주식 샀는데 회계상으로는 대여금…회계기준원, PRS회계처리 등 질의회신 6건 공개 - 조세금융신문",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-31",
+        "collected_at": "2026-12-31T22:31:49+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "tfmedia.co.kr",
+          "domain": "https://tfmedia.co.kr",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 60,
+        "final_score": 44.0,
+        "matched_keywords": [
+          "회계기준원",
+          "회계기준",
+          "회계처리"
+        ],
+        "urls": {
+          "news": "https://tfmedia.co.kr/mobile/article.html?no=210257",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-31"
+      }
     }
   },
   "ops_alert_sent": {
     "date": "2026-12-31",
     "keys": [
+      "k-icfr.org(내부회계 모범규준) 수집 실패로 전일 데이터 사용",
       "회계기준원(KASB) 수집 실패로 전일 데이터 사용"
     ]
   },
