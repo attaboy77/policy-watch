@@ -1,6 +1,5 @@
 {
   "runs": [
-    "2026-12-01T16:57:11+09:00",
     "2026-12-01T19:13:21+09:00",
     "2026-12-02T17:06:34+09:00",
     "2026-12-03T02:03:27+09:00",
@@ -94,14 +93,216 @@
     "2026-12-30T11:14:57+09:00",
     "2026-12-30T17:30:43+09:00",
     "2026-12-30T22:12:15+09:00",
-    "2026-12-31T10:59:02+09:00"
+    "2026-12-31T10:59:02+09:00",
+    "2026-12-31T17:34:12+09:00"
   ],
-  "mail_pending": {},
+  "mail_pending": {
+    "7606f62f4f4b53de": {
+      "held_on": "2026-12-31",
+      "item": {
+        "id": "7606f62f4f4b53de",
+        "category": "kifrs",
+        "doc_type": "질의회신",
+        "stage": "참고",
+        "title": "회계기준원, 손상차손 환입·전환사채 소멸 등 주요 회계처리 질의회신 공개 - Daily NTN",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-31",
+        "collected_at": "2026-12-31T17:33:16+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "일간NTN",
+          "domain": "https://www.intn.co.kr",
+          "tier": 2,
+          "type": "news"
+        },
+        "trust_score": 80,
+        "keyword_score": 60,
+        "final_score": 77.0,
+        "matched_keywords": [
+          "회계기준원",
+          "회계기준",
+          "회계처리"
+        ],
+        "urls": {
+          "news": "https://www.intn.co.kr/news/articleView.html?idxno=3001378",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 1,
+        "duplicate_sources": [
+          "일간NTN",
+          "일간NTN"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-31"
+      }
+    },
+    "c6417aafc64e7521": {
+      "held_on": "2026-12-31",
+      "item": {
+        "id": "c6417aafc64e7521",
+        "category": "tax",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "농업법인 과세특례 상시화·석유류 면세 3년 연장…내년 시행",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-31",
+        "collected_at": "2026-12-31T17:33:36+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "news1.kr",
+          "domain": "https://www.news1.kr/economy/trend/6403859",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 32.0,
+        "matched_keywords": [
+          "면세"
+        ],
+        "urls": {
+          "news": "https://www.news1.kr/economy/trend/6403859",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 2,
+        "duplicate_sources": [
+          "news1.kr",
+          "이데일리",
+          "newsis.com"
+        ],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-31"
+      }
+    },
+    "afdbfdb41404acd2": {
+      "held_on": "2026-12-31",
+      "item": {
+        "id": "afdbfdb41404acd2",
+        "category": "tax",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "‘취득세 5% 공제법’은 통과됐지만…정작 ‘취득세 성실신고확인제’...",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-31",
+        "collected_at": "2026-12-31T17:33:36+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "tfmedia.co.kr",
+          "domain": "https://www.tfmedia.co.kr/news/article.html?no=210246",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 32.0,
+        "matched_keywords": [
+          "취득세"
+        ],
+        "urls": {
+          "news": "https://www.tfmedia.co.kr/news/article.html?no=210246",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-31"
+      }
+    },
+    "59fc4959743d5868": {
+      "held_on": "2026-12-31",
+      "item": {
+        "id": "59fc4959743d5868",
+        "category": "esg",
+        "doc_type": "기사",
+        "stage": "참고",
+        "title": "'기업 재무만 보는 ESG 공시 한계'… 인권위, 인권·노동 의무공시 촉구",
+        "summary": [],
+        "impact": null,
+        "published_at": "2026-12-31",
+        "collected_at": "2026-12-31T17:33:36+09:00",
+        "effective_date": null,
+        "source": {
+          "name": "ngonews.kr",
+          "domain": "https://www.ngonews.kr/news/articleView.html?idxno=247649",
+          "tier": 5,
+          "type": "news"
+        },
+        "trust_score": 20,
+        "keyword_score": 20,
+        "final_score": 32.0,
+        "matched_keywords": [
+          "ESG 공시"
+        ],
+        "urls": {
+          "news": "https://www.ngonews.kr/news/articleView.html?idxno=247649",
+          "official": null
+        },
+        "law_meta": null,
+        "attachments": null,
+        "is_static": false,
+        "date_estimated": false,
+        "duplicate_count": 0,
+        "duplicate_sources": [],
+        "related_news": [],
+        "is_meeting_schedule": false,
+        "ai_generated": false,
+        "revision_reason": null,
+        "is_roadmap_estimate": false,
+        "effective_date_note": null,
+        "replied_at": null,
+        "disclosed_at": null,
+        "attachment_text": null,
+        "hidden_reason": null,
+        "first_seen_at": "2026-12-31"
+      }
+    }
+  },
   "ops_alert_sent": {
-    "date": "2026-12-29",
+    "date": "2026-12-31",
     "keys": [
-      "decode",
-      "금융위원회 수집 실패로 전일 데이터 사용"
+      "회계기준원(KASB) 수집 실패로 전일 데이터 사용"
     ]
   },
   "last_mail_date": "2026-12-31",
