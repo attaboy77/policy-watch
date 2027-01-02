@@ -159,6 +159,16 @@ def decode_notice_lines(meta: dict) -> list[str]:
 FAILING_SINCE_UNKNOWN = " (연속 실패 — 시작일 기록 없음)"
 
 
+_BLANKED_FIELD_LABELS = {"summary": "요약", "impact": "실무영향"}
+
+
+def blanked_notice_lines(meta: dict) -> list[str]:
+    """2027-01-02: 스키마에 안 맞아 비운 칸(meta.blanked_fields, `_schema.blank_invalid_text`)을 한 줄씩."""
+    return [f"{_BLANKED_FIELD_LABELS.get(b.get('field'), b.get('field'))} 칸을 비움 — "
+            f"「{b.get('title')}」: {b.get('reason')}"
+            for b in meta.get("blanked_fields") or []]
+
+
 def failing_days(failing_since: str | None, today) -> int | None:
     """실패 시작 날짜부터 오늘까지 며칠째인지(같은 날이면 1). 날짜가 없거나 깨졌으면 None."""
     start = _parse_date_str(failing_since)
@@ -851,6 +861,7 @@ def _run() -> None:
     #  - 소스 실패·부분 실패·구글 URL 복원 경고(전엔 신규 메일 하단에만 붙어 조용한 날엔 안 나갔다)
     warn_lines = [line for line in [run_gap_line(prev_run_iso, current_meta.get("generated_at"))] if line]
     warn_lines += fallback_notice_lines(current_meta) + decode_notice_lines(current_meta)
+    warn_lines += blanked_notice_lines(current_meta)  # 2027-01-02
     warn_lines += bills_watch_alert_lines(current_items, ops_state, now.date())  # 2026-12-11
     last_mail = last_mail_date(sent_log)
     today = now.date()

@@ -305,6 +305,20 @@ DATA_SCHEMA = {
                 "sources_failed": {"type": "array", "items": {"type": "object"}},
                 # 2026-09-08: 구글 뉴스 리다이렉트 URL → 원문 URL 디코딩 성공/시도
                 # 건수(옵션 필드 — google_news에서 시도한 게 있을 때만 채워짐).
+                # 2027-01-02: 스키마에 안 맞아 비운 요약·영향 칸(blank_invalid_text()). [점검] 메일이 읽는다.
+                "blanked_fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["id", "title", "field", "reason"],
+                        "properties": {
+                            "id": {"type": "string"},
+                            "title": {"type": "string"},
+                            "field": {"enum": ["summary", "impact"]},
+                            "reason": {"type": "string"},
+                        },
+                    },
+                },
                 "google_decode_stats": {
                     "type": "object",
                     "properties": {
@@ -335,6 +349,45 @@ DATA_SCHEMA = {
         "current_standards": _CURRENT_STANDARDS_SCHEMA,
     },
 }
+
+
+# 항목의 부가 설명 칸과 비웠을 때의 값 — 이 칸이 어긋나면 칸만 비우고 수집을 계속한다.
+_BLANKABLE = {"summary": list, "impact": lambda: None}
+
+
+def _short_reason(error) -> str:
+    """jsonschema 메시지는 값 전체를 담아 길다 — 로그·메일용으로 짧게."""
+    if error.validator == "maxItems":
+        return f"{len(error.instance)}줄(최대 {error.validator_value}줄)"
+    if error.validator == "type":
+        where = f"{error.path[-1] + 1}번째 줄 " if isinstance(error.path[-1], int) else ""
+        return f"{where}형식 오류({type(error.instance).__name__})"
+    return f"{error.validator} 규칙 위반"
+
+
+def blank_invalid_text(items: list[dict]) -> list[dict]:
+    """2027-01-02 사용자 지시: summary·impact가 스키마에 어긋난 항목은 그 칸만 비운다(items를 직접 고침).
+    비운 칸을 [{id, title, field, reason}]로 돌려준다. 다른 칸의 오류나 칸 자체가 없는 것은 건드리지
+    않는다 — 그건 validate()가 잡아 지금처럼 실패로 끝난다."""
+    blanked = []
+    for item in items:
+        for field, empty in _BLANKABLE.items():
+            if field not in item:
+                continue
+            validator = Draft202012Validator(_ITEM_SCHEMA["properties"][field])
+            reasons = []
+            for e in validator.iter_errors(item[field]):
+                e.path.appendleft(field)
+                reasons.append(_short_reason(e))
+            if not reasons:
+                continue
+            item[field] = empty()
+            # 둘 다 비면 화면이 AI 항목에 "AI 검토 결과 당사 해당사항 없음"을 띄운다(site/app.js) — 사실이 아니다.
+            if item.get("ai_generated") and not item.get("summary") and not item.get("impact"):
+                item["ai_generated"] = False
+            blanked.append({"id": str(item.get("id")), "title": str(item.get("title")),
+                            "field": field, "reason": reasons[0]})
+    return blanked
 
 
 def validate(data: dict) -> list[str]:

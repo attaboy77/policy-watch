@@ -17,7 +17,7 @@ from datetime import datetime, timezone, timedelta
 
 from . import _excluded_log, _first_seen, _gap_log, _source_health
 from ._config import CATEGORIES, COLLECT_WINDOW_DAYS, DISABLED_SOURCES, SOURCE_LABELS
-from ._schema import validate as validate_schema
+from ._schema import blank_invalid_text, validate as validate_schema
 from ._summarize import summarize
 from .current_standards import build_current_standards
 from ._utils import (apply_applicability_gate, apply_blog_community_filter,
@@ -479,6 +479,12 @@ def build_data_json(items: list[dict], prior_news_urls: dict[str, str] | None = 
         finalized = [it for it in finalized if id(it) not in drop]
         _log_stage("구글 원문 URL 복원 실패 제외 후", finalized, n)
 
+    # 2027-01-02: 요약·영향 칸만 스키마에 어긋난 항목은 그 칸만 비운다(한 건 때문에 전체가 멈추지 않게).
+    # 일정 설명이 impact를 가져다 쓰므로 build_schedules()보다 먼저 한다.
+    blanked = blank_invalid_text(finalized)
+    for b in blanked:
+        print(f"  ⚠ 스키마에 안 맞아 {b['field']} 칸을 비움: {b['title']!r} (id {b['id']}) — {b['reason']}")
+
     schedules = build_schedules(finalized)
 
     counts_by_category = {c: 0 for c in CATEGORIES}
@@ -500,6 +506,7 @@ def build_data_json(items: list[dict], prior_news_urls: dict[str, str] | None = 
         "schedules": schedules,
         "current_standards": current_standards,
         "_counts_by_category": counts_by_category,  # main()에서 meta 조립용, 최종 출력엔 안 들어감
+        "_blanked_fields": blanked,  # 위와 같음 — meta.blanked_fields로 옮긴다
     }
 
 
@@ -553,6 +560,7 @@ def main() -> None:
 
     built = build_data_json(raw_items, google_news.prior_news_urls(_load_previous_data()))  # 내부에서 google_news.resolve_finalized_urls() 호출
     counts_by_category = built.pop("_counts_by_category")
+    blanked_fields = built.pop("_blanked_fields")
     stamp_first_seen(built["items"], _now_kst_iso()[:10])
     # 2026-09-08: build_data_json()이 방금 채운 모듈 전역 통계를 읽어온다 —
     # collect_all()처럼 반환값 시그니처를 바꾸면 기존 테스트가 깨지므로 피한다.
@@ -568,6 +576,7 @@ def main() -> None:
             "sources_ok": sources_ok,
             "sources_failed": sources_failed,
             "google_decode_stats": google_decode_stats,
+            "blanked_fields": blanked_fields,
         },
         **built,
     }
