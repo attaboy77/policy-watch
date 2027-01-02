@@ -585,6 +585,7 @@ class TestRunGating:
         monkeypatch.setenv("GMAIL_APP_PASSWORD", "pw")
         monkeypatch.setenv("MAIL_TO", "a@x.com")
         monkeypatch.setenv("FORCE_MAIL", "true")
+        monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")  # 2027-01-02: 강제 발송은 수동 실행만
         current = tmp_path / "current.json"
         prev = tmp_path / "prev.json"
         self._write_data(current, [_item(id="a")])
@@ -602,6 +603,7 @@ class TestRunGating:
         monkeypatch.setenv("GMAIL_APP_PASSWORD", "pw")
         monkeypatch.setenv("MAIL_TO", "a@x.com")
         monkeypatch.setenv("FORCE_MAIL", "true")
+        monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")  # 2027-01-02: 강제 발송은 수동 실행만
         current = tmp_path / "current.json"
         self._write_data(current, [_item(id="a")])
         monkeypatch.setenv("CURRENT_DATA_JSON", str(current))
@@ -779,6 +781,7 @@ class TestRunGating:
         monkeypatch.setenv("GMAIL_APP_PASSWORD", "pw")
         monkeypatch.setenv("MAIL_TO", "a@x.com")
         monkeypatch.setenv("FORCE_MAIL", "true")
+        monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")  # 2027-01-02: 강제 발송은 수동 실행만
         current = tmp_path / "current.json"
         self._write_data(current, [_item(id="a")])
         monkeypatch.setenv("CURRENT_DATA_JSON", str(current))

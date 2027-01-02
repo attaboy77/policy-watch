@@ -8,8 +8,10 @@
   PREV_DATA_JSON      수집 실행 "전"에 백업해둔 이전 data.json 경로(신규 판정
                        기준점). 워크플로가 채워준다 — 없으면 신규 판정을 못 해
                        스킵(단, FORCE_MAIL이면 "신규 0건"으로 간주하고 진행).
-  FORCE_MAIL          "true"면 신규가 없어도 발송(테스트용).
-                       workflow_dispatch 입력값을 워크플로가 여기로 전달한다.
+  GITHUB_EVENT_NAME   "schedule"이면 예약 실행(GitHub Actions가 자동으로 채운다). 없거나 다른 값이면
+                       예약 실행이 아닌 것으로 보고 관리자에게만 "[확인용]" 메일을 보낸다.
+  FORCE_MAIL          "true"면 신규가 없어도 관리자에게 [확인용] 메일 발송(테스트용).
+                       workflow_dispatch 입력값을 워크플로가 여기로 전달한다. 예약 실행에서는 무시한다.
   GMAIL_USER          발신 Gmail 계정
   GMAIL_APP_PASSWORD  Gmail 앱 비밀번호
   MAIL_TO             수신자. 쉼표로 구분하면 여러 명(향후 확장 대비, 2026-09-02 지시)
@@ -49,12 +51,16 @@
 보다 안전장치).
 
 2026-12-03 사용자 지시 — 신규 항목 메일은 하루(KST) 한 통: cron 3회화(12-01) 뒤 하루 두 통씩
-오던 것을 막는다. 수집 횟수는 그대로. 규칙(`mail_hold_reason()`):
-  - 08:00(MAIL_EARLIEST_HOUR_KST) 전 실행, 또는 그날 이미 신규 항목 메일을 보낸 뒤의 실행은
-    보내지 않고 이번 신규를 data/ops_state.json의 `mail_pending`에 쌓아 둔다.
-  - 08:00 이후이고 오늘 아직 안 보냈으면 `mail_pending` + 이번 신규를 한 통으로 보낸다.
-    (08:00 이후 첫 실행에 신규가 0건이면 그날 다음 실행이 보낼 수 있다 — 하루 한 통은 그대로.)
-  - 보낸 날짜는 ops_state의 `last_mail_date`. 없으면 sent_log의 마지막 날짜로 대신한다.
+오던 것을 막는다. 수집 횟수는 그대로.
+2027-01-02 사용자 지시 — MAIL_TO 전원에게는 "그날 08:00 이후 첫 예약 실행" 한 번만. 규칙:
+  - 예약 실행(`is_scheduled_run()`, `mail_hold_reason()`): 08:00(MAIL_EARLIEST_HOUR_KST) 전이거나 그날
+    기회를 이미 썼으면 이번 신규를 data/ops_state.json의 `mail_pending`에 쌓기만 한다. 아니면
+    `mail_pending` + 이번 신규를 한 통으로 보낸다. 신규가 0건이어도 기회는 쓴 것이다(`mail_chance_date`).
+    발송에 실패하면 날짜를 남기지 않아 다음 예약 실행이 다시 시도한다.
+  - 예약 실행이 아닌 경우(push, workflow_dispatch): 이번 실행에서 새로 잡힌 항목만 관리자에게 "[확인용]"
+    메일로 보낸다. 발송 기록(sent_log·sent_keys·last_mail_date·mail_chance_date)은 바꾸지 않고 항목은
+    `mail_pending`에 남겨 다음 전원 메일에 싣는다.
+  - 실제로 보낸 날짜는 ops_state의 `last_mail_date`. 없으면 sent_log의 마지막 날짜로 대신한다.
 **왜 `mail_pending`이 필요한가**: 신규 판정은 "직전 실행의 data.json(PREV_DATA_JSON)에 없던 id"라서,
 보류한 실행 다음 실행에선 그 항목이 이미 직전 data.json에 있어 신규로 다시 안 잡힌다. sent_log만
 안 쓰면 그 항목은 영영 메일로 안 나간다 — 그래서 보류분을 따로 들고 있는다.
@@ -487,6 +493,10 @@ def quiet_alert_lines(last_mail, today, runs: list[str], health: dict) -> list[s
 
 # ── 신규 항목 메일 하루 한 통 (2026-12-03 사용자 지시, 모듈 docstring 참고) ─────
 MAIL_EARLIEST_HOUR_KST = 8
+# 2027-01-02 사용자 지시: 이 날짜에는 예약 실행도 전원에게 보내지 않고 보류만 한다. 연휴 뒤 이틀만의
+# 예외이지 주말 규칙이 아니다 — 지난 날짜라 2027-01-04부터는 아무 효과가 없다(지워도 된다).
+MAIL_HOLD_DATES = frozenset({"2027-01-02", "2027-01-03"})
+PREVIEW_SUBJECT_PREFIX = "[확인용]"
 # 보류분(mail_pending)을 이보다 오래 들고 있지 않는다 — 08:00 이후 실행이 며칠 연속 없을 때의 안전장치.
 MAIL_PENDING_KEEP_DAYS = 7
 
@@ -498,13 +508,22 @@ def mail_sent_date(ops_state: dict, sent_log: dict[str, str]):
     return max(dates) if dates else None
 
 
+def is_scheduled_run() -> bool:
+    """예약 실행인지(2027-01-02). 값이 없거나 다르면 아니다 — 모르면 전원에게 보내지 않는 쪽으로."""
+    return os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+
+
 def mail_hold_reason(now: datetime, ops_state: dict, sent_log: dict[str, str]) -> str | None:
-    """이번 실행에서 신규 항목 메일을 보류할 이유. 보내도 되면 None."""
+    """이번 예약 실행에서 전원 메일을 보류할 이유. 보내도 되면 None."""
     now = now.astimezone(_KST)
+    if now.date().isoformat() in MAIL_HOLD_DATES:
+        return f"{now.date().isoformat()}은 보류만 하기로 한 날"
     if now.hour < MAIL_EARLIEST_HOUR_KST:
         return f"{MAIL_EARLIEST_HOUR_KST:02d}:00 전 실행"
     if mail_sent_date(ops_state, sent_log) == now.date():
         return "오늘 이미 신규 항목 메일을 보냄"
+    if ops_state.get("mail_chance_date") == now.date().isoformat():
+        return "오늘 첫 예약 실행이 이미 지나감(신규 0건)"
     return None
 
 
@@ -731,7 +750,9 @@ def _run() -> None:
     admins = admin_recipients(os.environ.get("MAIL_TO_ADMIN"), mail_to)
     dashboard_url = os.environ.get("DASHBOARD_URL", DEFAULT_DASHBOARD_URL)
 
-    forced = os.environ.get("FORCE_MAIL", "").strip().lower() == "true"
+    # 2027-01-02: 전원 메일은 예약 실행만. 그 외(push·수동)는 관리자에게만 [확인용].
+    preview = not is_scheduled_run()
+    forced = preview and os.environ.get("FORCE_MAIL", "").strip().lower() == "true"
     current_path = os.environ.get("CURRENT_DATA_JSON", "site/data.json")
     prev_path = os.environ.get("PREV_DATA_JSON")
     sent_log_path = os.environ.get("SENT_LOG_PATH", _sent_log.PATH)
@@ -755,7 +776,8 @@ def _run() -> None:
         _now_kst().date())
     if linked:
         print(f"[notify_mail] 정책브리핑 옛 id로 이미 보낸 자료 {linked}건의 새 id를 발송 이력에 이었습니다.")
-    _sent_log.save(sent_log, sent_log_path)
+    if not preview:  # 예약 실행이 아니면 발송 이력 파일을 건드리지 않는다(정리·잇기는 다음 예약 실행이 다시 한다)
+        _sent_log.save(sent_log, sent_log_path)
 
     # 2026-11-24: 운영 상태(수집 실행 이력·조용함 알림 발송 기록). 이번 실행을 먼저 기록한다.
     current_meta = load_meta(current_path)
@@ -764,13 +786,13 @@ def _run() -> None:
     now = _now_kst()
     record_run(ops_state, current_meta.get("generated_at") or now.isoformat(timespec="seconds"), now)
 
-    # 2026-12-03: 하루 한 통. 강제 발송(테스트)은 이 규칙을 건너뛴다.
-    hold_reason = None if forced else mail_hold_reason(now, ops_state, sent_log)
+    # 2026-12-03: 하루 한 통. [확인용] 메일은 관리자에게만 가므로 이 규칙과 무관하다.
+    hold_reason = None if preview else mail_hold_reason(now, ops_state, sent_log)
     silent_ids = seed_fss_aux(ops_state, current_items, current_meta, now.date())
     try:
         sent_count = _send_new_items_mail(
             current_items=current_items, prev_path=prev_path, sent_log=sent_log, sent_log_path=sent_log_path,
-            forced=forced, recipients=recipients, gmail_user=gmail_user, gmail_password=gmail_password,
+            forced=forced, preview=preview, recipients=admins if preview else recipients, gmail_user=gmail_user, gmail_password=gmail_password,
             dashboard_url=dashboard_url, ops_state=ops_state, hold_reason=hold_reason, today=now.date(),
             silent_ids=silent_ids)
     except Exception as exc:  # noqa: BLE001 - 신규 메일이 실패해도 운영 알림은 보낸다
@@ -815,8 +837,11 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
                          sent_log_path: str, forced: bool, recipients: list[str], gmail_user: str,
                          gmail_password: str, dashboard_url: str, ops_state: dict | None = None,
                          hold_reason: str | None = None, today=None,
-                         silent_ids: set[str] | None = None) -> int:
+                         silent_ids: set[str] | None = None, preview: bool = False) -> int:
     """신규 항목 메일(MAIL_TO 전원). 메일에 실린 항목 수를 돌려준다(안 보냈으면 0).
+
+    2027-01-02: `preview`면 이번 실행에서 새로 잡힌 항목만 [확인용]으로 보내고(recipients는 호출부가
+    관리자로 넘긴다) 0을 돌려준다 — 발송 기록은 그대로 두고 항목은 mail_pending에 남긴다.
 
     2026-12-03: `hold_reason`이 있으면 보내지 않고 후보를 ops_state["mail_pending"]에 쌓아 둔다
     (sent_log는 안 쓴다). 보내는 실행은 보류분까지 합쳐 한 통으로 보낸다."""
@@ -841,7 +866,10 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
 
     # 2026-12-03: 보류분과 합친다. 보류 실행이면 여기서 끝 — 발송도 sent_log 기록도 없다.
     # 언론 발행일 필터는 보내는 실행에서 적용한다(그날 기준 어제·오늘).
+    held_before = set(ops_state.get("mail_pending") or {})
     new_items = merge_pending(ops_state, new_items, current_items, skip_ids, today)
+    if preview:  # 전에 보류한 것은 빼고 이번 실행에서 새로 잡힌 것만
+        new_items = [it for it in new_items if it.get("id") not in held_before]
     if hold_reason:
         print(f"[notify_mail] 메일 보류({hold_reason}) — 신규 후보 {len(new_items)}건은 다음 발송 때 함께 보냅니다.")
         return 0
@@ -880,7 +908,12 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
         print(f"[notify_mail] 이미 보낸 기사와 같은 기사라 메일에서 제외: {it.get('title')!r} "
               f"(id {it.get('id')} ≈ {other.get('date', '이번 메일')} {other.get('title')!r})")
 
+    if preview and not new_official and not new_news and not forced:
+        print("[notify_mail] 예약 실행이 아니고 이번에 새로 잡힌 항목이 없어 [확인용] 메일을 보내지 않습니다.")
+        return 0
     if not new_official and not new_news and not forced:
+        # 2027-01-02: 0건이어도 오늘 기회는 쓴 것 — 이후 예약 실행은 보류만 한다.
+        ops_state["mail_chance_date"] = today.isoformat()
         # 남은 후보는 발행일 지난 언론뿐 — 앞으로도 실릴 일이 없으니 보류분을 비운다.
         ops_state["mail_pending"] = {}
         print("[notify_mail] 신규 항목이 없어 메일을 보내지 않습니다.")
@@ -893,13 +926,18 @@ def _send_new_items_mail(*, current_items: list[dict], prev_path: str | None, se
         print(f"[notify_mail] 신규 {total}건 중 {omitted}건은 상한({MAIL_MAX_ITEMS}건)으로 본문에서 생략")
 
     # 운영 경고는 관리자 [점검] 메일로 따로 보낸다 — 전원에게 가는 본문엔 안 붙인다.
-    subject = build_subject(total)
+    subject = f"{PREVIEW_SUBJECT_PREFIX} {build_subject(total)}" if preview else build_subject(total)
     text_body = build_body_text(new_official, new_news, dashboard_url, forced=forced,
                                 total=total, omitted=omitted)
     html_body = build_body_html(new_official, new_news, dashboard_url, forced=forced,
                                 total=total, omitted=omitted)
 
     send_via_gmail(subject, text_body, html_body, recipients, gmail_user, gmail_password)
+    if preview:
+        print(f"[notify_mail] [확인용] 메일 발송: {total}건 → 관리자 {len(recipients)}명 "
+              f"(보류분 {len(ops_state['mail_pending'])}건은 다음 전원 메일에 싣습니다)")
+        return 0
+    ops_state["mail_chance_date"] = today.isoformat()  # 발송에 실패하면 위에서 예외 — 날짜가 안 남아 다시 시도한다
     print(f"[notify_mail] 메일 발송 완료: 공식 {len(new_official)}건, 언론 {len(new_news)}건 → {len(recipients)}명")
 
     # 2026-09-10: 실제로 메일에 실린 id만 발송 이력에 남긴다(발송 자체가

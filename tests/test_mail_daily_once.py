@@ -116,10 +116,15 @@ def test_three_runs_a_day_at_most_one_mail(h):
     assert set(h.state()["mail_pending"]) == {"d"}
 
 
-def test_first_post_8_run_empty_later_run_can_send(h):
+def test_first_post_8_run_empty_uses_the_day(h):
+    # 2027-01-02 규칙 변경: 신규 0건이어도 그날 기회는 쓴 것 — 오후 신규는 다음 날 나간다.
     h.items = [_item("a")]
     assert h.run("10:37", [_item("a")]) == []
-    assert len(h.run("14:37", [_item("a"), _item("b")])) == 1
+    assert h.state()["mail_chance_date"] == "2026-12-03" and "last_mail_date" not in h.state()
+    assert h.run("14:37", [_item("a"), _item("b")]) == []
+    assert set(h.state()["mail_pending"]) == {"b"}
+    mails = h.run("10:37", [_item("a"), _item("b")], day_offset=1)
+    assert len(mails) == 1 and "제목 b" in mails[0][1] and mails[0][3] == ["a@x.com", "b@x.com"]
 
 
 def test_bootstrap_uses_sent_log_date_when_last_mail_date_missing(h):
@@ -164,13 +169,14 @@ def test_send_failure_keeps_pending(h, monkeypatch):
     h.items = []
     h.run("10:37", [_item("a")])
     assert h.sent_log() == {} and set(h.state()["mail_pending"]) == {"a"}
-    assert "last_mail_date" not in h.state()
+    assert "last_mail_date" not in h.state() and "mail_chance_date" not in h.state()
 
 
-def test_force_mail_bypasses_hold(h, monkeypatch):
+def test_force_mail_ignored_on_scheduled_run(h, monkeypatch):
+    # 2027-01-02: 강제 발송은 관리자 [확인용] 전용 — 예약 실행의 하루 한 번 규칙을 깨지 않는다.
     monkeypatch.setenv("FORCE_MAIL", "true")
     h.items = [_item("a")]
-    assert len(h.run("06:00", [_item("a"), _item("b")])) == 1
+    assert h.run("06:00", [_item("a"), _item("b")]) == []
 
 
 def test_mail_hold_reason_unit():
