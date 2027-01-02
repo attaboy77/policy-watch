@@ -82,7 +82,9 @@ _ITEM_SCHEMA = {
         # minItems 0: 본문도 없고 카드에 없는 추가 사실(첨부파일·시행일)도 없으면
         # 제목·출처 반복을 피하려고 빈 요약을 그대로 둔다(2026-08-28 피드백 반영,
         # 프론트는 빈 배열이면 요약 영역 자체를 렌더링하지 않는다).
-        "summary": {"type": "array", "items": {"type": "string"}, "minItems": 0, "maxItems": 3},
+        # maxItems 6(2027-01-02): 법제처 항목은 주요내용 3줄(_law_summary.MAX_ITEMS) + "외 N개 항목" 1줄 +
+        # 사실 줄 최대 2줄(_summarize._fact_lines: 첨부파일·시행일). 3이던 동안 1/1~1/2 수집이 4회 연속 실패했다.
+        "summary": {"type": "array", "items": {"type": "string"}, "minItems": 0, "maxItems": 6},
         "impact": {"type": ["string", "null"]},
         "published_at": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"},
         "collected_at": {"type": "string"},

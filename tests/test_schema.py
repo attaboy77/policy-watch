@@ -107,9 +107,11 @@ class TestValidate:
         data["items"][0]["stage"] = "시행예정"
         assert validate(data) != []
 
-    def test_summary_more_than_3_items_fails(self):
+    def test_summary_more_than_6_items_fails(self):
         data = copy.deepcopy(_VALID_DATA)
-        data["items"][0]["summary"] = ["a", "b", "c", "d"]
+        data["items"][0]["summary"] = ["a", "b", "c", "d", "e", "f"]
+        assert validate(data) == []
+        data["items"][0]["summary"].append("g")
         assert validate(data) != []
 
     def test_bad_date_format_fails(self):

@@ -1,7 +1,13 @@
 # -*- coding: utf-8 -*-
 """sources/_law_summary.py — 법제처 항목 요약을 개정이유에서 뽑는 규칙 (2026-12-04)."""
+import copy
+
+import pytest
+
 from sources import _law_summary
+from sources._schema import validate
 from sources._summarize import summarize
+from test_schema import _VALID_DATA
 
 SEPARATE = """[일부개정]
 ◇ 개정이유
@@ -137,3 +143,15 @@ def test_cached_summary_wins():
     item = dict(_law_item(SEPARATE), id="x1")
     r = summarize(item, cache={"x1": {"summary": ["손으로 쓴 요약"], "impact": "영향"}})
     assert r == {"summary": ["손으로 쓴 요약"], "impact": "영향", "ai_generated": True}
+
+
+@pytest.mark.parametrize("attachments, n_lines", [(None, 5), ([{"name": "개정문.hwpx", "url": "https://law.go.kr/f"}], 6)])
+def test_partial_revision_with_many_headings_passes_schema(attachments, n_lines):
+    """2027-01-01: 항목 5개 이상인 일부개정이 요약 5줄이 돼 스키마(당시 최대 3줄)에 걸려 수집이 멈췄다.
+    첨부까지 있으면 이 규칙이 낼 수 있는 최대인 6줄이다."""
+    item = dict(_law_item(SEPARATE), attachments=attachments)
+    result = summarize(item)
+    assert len(result["summary"]) == n_lines
+    data = copy.deepcopy(_VALID_DATA)
+    data["items"][0].update(result, attachments=attachments)
+    assert validate(data) == []
